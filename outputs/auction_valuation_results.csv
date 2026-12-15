@@ -1,0 +1,132 @@
+player_name,auction_year,team,role,nationality,price_cr,norm_price_cr,total_varp,batting_varp,bowling_varp,price_efficiency,valuation_category
+Jos Buttler,2025,GT,Wicketkeeper-Batter,Overseas,15.75,15.75,2763.1,2763.1,290.4,175.43,Elite Blue Chip
+KL Rahul,2025,DC,Wicketkeeper-Batter,Indian,14.0,14.0,2350.3,2350.3,155.1,167.88,Elite Blue Chip
+Deepak Chahar,2025,MI,Bowler,Indian,9.25,9.25,-80.0,0.5,-62.1,-8.65,Overpriced (Avoid)
+Rasikh Dar,2025,RCB,Bowler,Indian,6.0,6.0,493.1,493.1,20.6,82.18,Elite Blue Chip
+Maheesh Theekshana,2025,RR,Bowler,Overseas,4.4,4.4,-277.4,-154.1,-123.3,-63.05,Fair Value
+Glenn Maxwell,2025,PBKS,All-Rounder,Overseas,4.2,4.2,867.3,1141.9,-274.6,206.5,Undervalued (Steal)
+Suyash Sharma,2025,RCB,Bowler,Indian,2.6,2.6,2017.3,2012.4,141.4,775.88,Undervalued (Steal)
+Harpreet Brar,2025,PBKS,All-Rounder,Indian,1.5,1.5,-23.9,26.7,0.0,-15.93,Fair Value
+Simarjeet Singh,2025,SRH,Bowler,Indian,1.5,1.5,1701.5,1038.4,984.6,1134.33,Undervalued (Steal)
+Gurnoor Brar,2025,GT,Bowler,Indian,1.3,1.3,-46.8,26.7,-73.5,-36.0,Fair Value
+Karn Sharma,2025,MI,Bowler,Indian,0.5,0.5,2017.3,2012.4,141.4,4034.6,Undervalued (Steal)
+Yash Dayal,2024,RCB,Bowler,Indian,5.0,5.0,-6.9,0.0,0.0,-1.38,Fair Value
+Vishwanath Pratap Singh,2024,PBKS,All-Rounder,Indian,0.2,0.2,1701.5,1038.4,984.6,8507.5,Undervalued (Steal)
+Axar Patel,2024,DC,All-Rounder,Indian,9.0,9.0,689.4,490.0,656.7,76.6,Elite Blue Chip
+Sanju Samson,2024,RR,Wicketkeeper-Batter,Indian,14.0,14.0,1595.7,1595.7,9.2,113.98,Elite Blue Chip
+Anrich Nortje,2025,KKR,Bowler,Overseas,6.5,6.5,-155.4,0.0,-155.4,-23.91,Fair Value
+Ruturaj Gaikwad,2024,CSK,Batter,Indian,6.0,6.0,933.6,933.6,0.0,155.6,Elite Blue Chip
+Mohammed Siraj,2025,GT,Bowler,Indian,12.25,12.25,148.3,71.5,98.8,12.11,Elite Blue Chip
+Bhuvneshwar Kumar,2025,RCB,Bowler,Indian,10.75,10.75,117.1,96.7,106.1,10.89,Elite Blue Chip
+Tushar Deshpande,2025,RR,Bowler,Indian,6.5,6.5,-451.4,0.0,-451.4,-69.45,Fair Value
+Khaleel Ahmed,2025,CSK,Bowler,Indian,4.8,4.8,520.5,525.2,165.5,108.44,Undervalued (Steal)
+Ashutosh Sharma,2025,DC,Finisher,Indian,3.8,3.8,2017.3,2012.4,141.4,530.87,Undervalued (Steal)
+Sam Curran,2025,CSK,All-Rounder,Overseas,2.4,2.4,1595.7,1595.7,184.4,664.88,Undervalued (Steal)
+Sai Kishore,2025,GT,Bowler,Indian,2.0,2.0,920.4,920.4,169.5,460.2,Undervalued (Steal)
+Fazalhaq Farooqi,2025,RR,Bowler,Overseas,2.0,2.0,46.4,0.0,46.4,23.2,Undervalued (Steal)
+Vijaykumar Vyshak,2025,PBKS,Bowler,Indian,1.8,1.8,-40.2,0.0,-40.2,-22.33,Fair Value
+Ryan Rickelton,2025,MI,Wicketkeeper-Batter,Overseas,1.0,1.0,344.9,344.9,23.4,344.9,Undervalued (Steal)
+Manish Pandey,2025,KKR,Batter,Indian,0.75,0.75,801.5,801.5,0.0,1068.67,Undervalued (Steal)
+Umran Malik,2025,KKR,Bowler,Indian,0.75,0.75,572.1,529.4,43.9,762.8,Undervalued (Steal)
+Jayant Yadav,2025,GT,All-Rounder,Indian,0.75,0.75,2282.5,2282.5,191.3,3043.33,Undervalued (Steal)
+Mayank Markande,2025,KKR,Bowler,Indian,0.3,0.3,-78.6,0.0,-78.6,-262.0,Fair Value
+Alzarri Joseph,2024,RCB,Bowler,Overseas,11.5,11.5,-73.0,0.0,0.0,-6.35,Overpriced (Avoid)
+Shivam Mavi,2024,LSG,Bowler,Indian,6.4,6.4,141.4,0.0,141.4,22.09,Elite Blue Chip
+Ramandeep Singh,2024,KKR,All-Rounder,Indian,0.2,0.2,1701.5,1038.4,984.6,8507.5,Undervalued (Steal)
+Shubman Gill,2024,GT,Batter,Indian,8.0,8.0,1527.5,1527.5,347.7,190.94,Elite Blue Chip
+Kuldeep Yadav,2024,DC,Bowler,Indian,2.0,2.0,2282.5,2282.5,191.3,1141.25,Undervalued (Steal)
+Devon Conway,2025,CSK,Batter,Overseas,6.25,6.25,786.0,786.0,0.0,125.76,Elite Blue Chip
+Anshul Kamboj,2025,MI,All-Rounder,Indian,3.4,3.4,-78.2,28.9,-107.1,-23.0,Fair Value
+Heinrich Klaasen,2024,SRH,Finisher,Overseas,5.25,5.25,1028.3,1028.3,0.0,195.87,Elite Blue Chip
+Yashasvi Jaiswal,2024,RR,Batter,Indian,4.0,4.0,880.8,880.8,0.0,220.2,Undervalued (Steal)
+Akash Deep,2025,LSG,Bowler,Indian,8.0,8.0,108.6,108.6,60.7,13.58,Elite Blue Chip
+Rahul Chahar,2025,SRH,Bowler,Indian,3.2,3.2,2350.3,2350.3,0.0,734.47,Undervalued (Steal)
+Glenn Phillips,2025,GT,All-Rounder,Overseas,2.0,2.0,610.1,655.5,-45.4,305.05,Undervalued (Steal)
+Moeen Ali,2025,KKR,All-Rounder,Overseas,2.0,2.0,374.0,328.1,381.0,187.0,Undervalued (Steal)
+Yudhvir Singh,2025,RR,Bowler,Indian,0.35,0.35,1701.5,1038.4,984.6,4861.43,Undervalued (Steal)
+Kumar Kartikeya,2025,RR,Bowler,Indian,0.3,0.3,138.3,254.7,138.3,461.0,Undervalued (Steal)
+Swapnil Singh,2024,RCB,All-Rounder,Indian,0.2,0.2,1701.5,1038.4,984.6,8507.5,Undervalued (Steal)
+Virat Kohli,2024,RCB,Batter,Indian,15.0,15.0,3581.1,3692.4,-111.3,238.74,Elite Blue Chip
+Rinku Singh,2024,KKR,Finisher,Indian,0.55,0.55,1701.5,1038.4,984.6,3093.64,Undervalued (Steal)
+Shreyas Iyer,2025,PBKS,Batter,Indian,26.75,26.75,1520.6,1520.6,20.0,56.84,Elite Blue Chip
+Kagiso Rabada,2025,GT,Bowler,Overseas,10.75,10.75,-271.2,15.4,-286.6,-25.23,Overpriced (Avoid)
+Abhinav Manohar,2025,SRH,Batter,Indian,3.2,3.2,-17.7,-17.7,0.0,-5.53,Fair Value
+Manav Suthar,2025,GT,Bowler,Indian,0.3,0.3,-21.4,0.0,-21.4,-71.33,Fair Value
+T Natarajan,2025,DC,Bowler,Indian,10.75,10.75,2763.1,2763.1,673.2,257.03,Elite Blue Chip
+Trent Boult,2025,MI,Bowler,Overseas,12.5,12.5,-127.3,5.7,-133.0,-10.18,Overpriced (Avoid)
+Mitchell Starc,2025,DC,Bowler,Overseas,11.75,11.75,377.5,393.7,-16.2,32.13,Elite Blue Chip
+Liam Livingstone,2025,RCB,All-Rounder,Overseas,8.75,8.75,1037.2,1020.6,31.1,118.54,Elite Blue Chip
+Krunal Pandya,2025,RCB,All-Rounder,Indian,5.75,5.75,620.3,1213.2,-215.7,107.88,Elite Blue Chip
+Washington Sundar,2025,GT,All-Rounder,Indian,3.2,3.2,212.6,218.0,-5.4,66.44,Undervalued (Steal)
+Mohit Sharma,2025,DC,Bowler,Indian,2.2,2.2,2017.3,2012.4,141.4,916.95,Undervalued (Steal)
+Arshad Khan,2025,GT,All-Rounder,Indian,1.3,1.3,904.2,424.8,991.1,695.54,Undervalued (Steal)
+Shashank Singh,2024,PBKS,Finisher,Indian,0.2,0.2,1701.5,1038.4,984.6,8507.5,Undervalued (Steal)
+Rashid Khan,2024,GT,Bowler,Overseas,15.0,15.0,904.2,424.8,991.1,60.28,Elite Blue Chip
+Abhishek Sharma,2024,SRH,Batter,Indian,6.5,6.5,2017.3,2012.4,141.4,310.35,Elite Blue Chip
+Nicholas Pooran,2024,LSG,Wicketkeeper-Batter,Overseas,16.0,16.0,1078.4,1078.4,0.0,67.4,Elite Blue Chip
+Ravichandran Ashwin,2025,CSK,All-Rounder,Indian,9.75,9.75,600.4,39.8,560.6,61.58,Elite Blue Chip
+Harshal Patel,2025,SRH,Bowler,Indian,8.0,8.0,689.4,490.0,656.7,86.18,Elite Blue Chip
+Mukesh Kumar,2025,DC,Bowler,Indian,8.0,8.0,117.1,96.7,106.1,14.64,Elite Blue Chip
+Naman Dhir,2025,MI,All-Rounder,Indian,5.25,5.25,193.4,213.1,-19.7,36.84,Elite Blue Chip
+Gerald Coetzee,2025,GT,Bowler,Overseas,2.4,2.4,449.2,237.3,430.2,187.17,Undervalued (Steal)
+Shahbaz Ahmed,2025,LSG,All-Rounder,Indian,2.4,2.4,520.5,525.2,181.8,216.88,Undervalued (Steal)
+Rovman Powell,2025,KKR,Batter,Overseas,1.5,1.5,580.6,580.6,0.0,387.07,Undervalued (Steal)
+Brydon Carse,2025,SRH,All-Rounder,Overseas,1.0,1.0,-5.8,0.0,-5.8,-5.8,Fair Value
+Pat Cummins,2024,SRH,All-Rounder,Overseas,20.5,20.5,689.4,785.0,656.7,33.63,Elite Blue Chip
+Ravi Bishnoi,2024,LSG,Bowler,Indian,4.0,4.0,600.4,173.0,560.6,150.1,Undervalued (Steal)
+Shivam Dube,2024,CSK,All-Rounder,Indian,4.0,4.0,635.1,820.9,141.4,158.78,Undervalued (Steal)
+Ishan Kishan,2025,SRH,Wicketkeeper-Batter,Indian,11.25,11.25,1168.5,1168.5,0.0,103.87,Elite Blue Chip
+Rahul Tripathi,2025,CSK,Batter,Indian,3.4,3.4,2350.3,2350.3,0.0,691.26,Undervalued (Steal)
+Venkatesh Iyer,2025,KKR,All-Rounder,Indian,23.75,23.75,1520.6,1520.6,99.4,64.03,Elite Blue Chip
+Josh Hazlewood,2025,RCB,Bowler,Overseas,12.5,12.5,290.4,0.0,290.4,23.23,Elite Blue Chip
+Phil Salt,2025,RCB,Wicketkeeper-Batter,Overseas,11.5,11.5,983.3,983.3,0.0,85.5,Elite Blue Chip
+Mohammed Shami,2025,SRH,Bowler,Indian,10.0,10.0,148.3,71.5,98.8,14.83,Elite Blue Chip
+David Miller,2025,LSG,Batter,Overseas,7.5,7.5,1804.7,1804.7,28.8,240.63,Elite Blue Chip
+Nitish Rana,2025,RR,Batter,Indian,4.2,4.2,459.7,440.9,54.7,109.45,Undervalued (Steal)
+Abdul Samad,2025,LSG,All-Rounder,Indian,4.2,4.2,465.8,308.1,494.7,110.9,Undervalued (Steal)
+Spencer Johnson,2025,KKR,Bowler,Overseas,2.8,2.8,240.7,240.7,75.8,85.96,Undervalued (Steal)
+Vaibhav Arora,2025,KKR,Bowler,Indian,1.8,1.8,15.5,15.5,0.0,8.61,Undervalued (Steal)
+Mohsin Khan,2024,LSG,Bowler,Indian,0.2,0.2,904.2,424.8,991.1,4521.0,Undervalued (Steal)
+Andre Russell,2024,KKR,All-Rounder,Overseas,12.0,12.0,575.7,1138.9,21.1,47.98,Elite Blue Chip
+Rohit Sharma,2024,MI,Batter,Indian,16.0,16.0,2017.3,2012.4,141.4,126.08,Elite Blue Chip
+MS Dhoni,2024,CSK,Wicketkeeper-Batter,Indian,12.0,12.0,2227.1,2227.1,125.2,185.59,Elite Blue Chip
+Matheesha Pathirana,2024,CSK,Bowler,Overseas,0.2,0.2,459.7,440.9,54.7,2298.5,Undervalued (Steal)
+Yuzvendra Chahal,2025,PBKS,Bowler,Indian,18.0,18.0,114.9,0.0,114.9,6.38,Elite Blue Chip
+Marcus Stoinis,2025,PBKS,All-Rounder,Overseas,11.0,11.0,571.5,988.5,-417.0,51.95,Elite Blue Chip
+Quinton de Kock,2025,KKR,Wicketkeeper-Batter,Overseas,3.6,3.6,1270.8,1270.8,0.0,353.0,Undervalued (Steal)
+Jaydev Unadkat,2025,SRH,Bowler,Indian,1.0,1.0,-362.4,17.8,-380.2,-362.4,Fair Value
+Aniket Verma,2025,SRH,Batter,Indian,0.3,0.3,84.4,84.4,0.0,281.33,Undervalued (Steal)
+Aryan Juyal,2025,LSG,Wicketkeeper-Batter,Indian,0.3,0.3,-25.6,-25.6,0.0,-85.33,Fair Value
+Tilak Varma,2024,MI,Batter,Indian,1.7,1.7,1199.2,1199.2,0.0,705.41,Undervalued (Steal)
+Arshdeep Singh,2025,PBKS,Bowler,Indian,18.0,18.0,1701.5,1038.4,984.6,94.53,Elite Blue Chip
+Jofra Archer,2025,RR,Bowler,Overseas,12.5,12.5,-124.7,1.8,-126.5,-9.98,Overpriced (Avoid)
+Noor Ahmad,2025,CSK,Bowler,Overseas,10.0,10.0,365.7,25.6,365.7,36.57,Elite Blue Chip
+Avesh Khan,2025,LSG,Bowler,Indian,9.75,9.75,904.2,424.8,991.1,92.74,Elite Blue Chip
+Will Jacks,2025,MI,All-Rounder,Overseas,5.25,5.25,1037.2,1020.6,31.1,197.56,Elite Blue Chip
+Rachin Ravindra,2025,CSK,All-Rounder,Overseas,4.0,4.0,201.4,110.7,90.7,50.35,Undervalued (Steal)
+Akash Madhwal,2025,RR,Bowler,Indian,1.2,1.2,35.4,49.3,60.7,29.5,Undervalued (Steal)
+Vijay Shankar,2025,CSK,All-Rounder,Indian,1.2,1.2,394.5,218.6,490.3,328.75,Undervalued (Steal)
+Ishant Sharma,2025,GT,Bowler,Indian,0.75,0.75,2017.3,2012.4,141.4,2689.73,Undervalued (Steal)
+Mitchell Starc,2024,KKR,Bowler,Overseas,24.75,24.75,377.5,393.7,-16.2,15.25,Elite Blue Chip
+Sunil Narine,2024,KKR,All-Rounder,Overseas,6.0,6.0,777.5,158.6,618.9,129.58,Elite Blue Chip
+Rishabh Pant,2025,LSG,Wicketkeeper-Batter,Indian,27.0,27.0,1156.9,1156.9,0.0,42.85,Elite Blue Chip
+Nehal Wadhera,2025,PBKS,Batter,Indian,4.2,4.2,103.5,103.5,0.0,24.64,Undervalued (Steal)
+Faf du Plessis,2025,DC,Batter,Overseas,2.0,2.0,1523.5,1523.5,0.0,761.75,Undervalued (Steal)
+Vaibhav Suryavanshi,2025,RR,Batter,Indian,1.1,1.1,561.9,561.9,0.0,510.82,Undervalued (Steal)
+Jitesh Sharma,2025,RCB,Wicketkeeper-Batter,Indian,11.0,11.0,2017.3,2012.4,141.4,183.39,Elite Blue Chip
+Prasidh Krishna,2025,GT,Bowler,Indian,9.5,9.5,15.9,0.0,15.9,1.67,Fair Value
+Mitchell Marsh,2025,DC,All-Rounder,Overseas,3.4,3.4,1132.0,1070.8,61.2,332.94,Undervalued (Steal)
+Sherfane Rutherford,2025,GT,Finisher,Overseas,2.6,2.6,365.3,381.1,0.0,140.5,Undervalued (Steal)
+Adam Zampa,2025,SRH,Bowler,Overseas,2.4,2.4,320.7,49.4,320.7,133.63,Undervalued (Steal)
+Shubham Dubey,2025,RR,Batter,Indian,0.8,0.8,73.8,73.8,33.2,92.25,Undervalued (Steal)
+Kamindu Mendis,2025,SRH,All-Rounder,Overseas,0.75,0.75,391.7,391.7,151.2,522.27,Undervalued (Steal)
+Robin Minz,2025,MI,Wicketkeeper-Batter,Indian,0.65,0.65,101.7,101.7,65.6,156.46,Undervalued (Steal)
+Digvesh Rathi,2025,LSG,Bowler,Indian,0.3,0.3,384.4,0.0,384.4,1281.33,Undervalued (Steal)
+Sandeep Sharma,2024,RR,Bowler,Indian,0.5,0.5,2017.3,2012.4,141.4,4034.6,Undervalued (Steal)
+Shivalik Sharma,2024,MI,Batter,Indian,0.2,0.2,2017.3,2012.4,141.4,10086.5,Undervalued (Steal)
+Jasprit Bumrah,2024,MI,Bowler,Indian,12.0,12.0,866.7,0.0,866.7,72.23,Elite Blue Chip
+Suryakumar Yadav,2024,MI,Batter,Indian,8.0,8.0,2282.5,2282.5,191.3,285.31,Elite Blue Chip
+Hardik Pandya,2024,MI,All-Rounder,Indian,15.0,15.0,620.3,1213.2,-215.7,41.35,Elite Blue Chip
+Ravindra Jadeja,2024,CSK,All-Rounder,Indian,16.0,16.0,487.3,831.0,90.7,30.46,Elite Blue Chip
+Travis Head,2024,SRH,Batter,Overseas,6.8,6.8,704.6,729.3,19.9,103.62,Elite Blue Chip
+Rahmanullah Gurbaz,2025,KKR,Wicketkeeper-Batter,Overseas,2.0,2.0,4.5,4.5,0.0,2.25,Fair Value

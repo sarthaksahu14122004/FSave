@@ -1,0 +1,18 @@
+# Node.js executable
+node/node.exe
+
+# DuckDB database files
+*.duckdb
+*.db
+
+# Node modules
+node_modules/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Environment variables
+.env
+.env.*
+!.env.example

@@ -1,0 +1,274 @@
+2026-11-17 17:00:13 [INFO] ============================================================
+2026-11-17 17:00:13 [INFO] FSAVE AUTOMATED UPDATE TRIGGERED at 2026-11-17T17:00:13.087887
+2026-11-17 17:00:13 [INFO] ============================================================
+2026-11-17 17:00:13 [INFO] ==> Starting Step: Check & Fetch Latest Match Records
+2026-11-17 17:00:13 [INFO] Checking for new match data...
+2026-11-17 17:00:13 [WARNING] Remote mirror check skipped (offline or sandbox): <urlopen error [Errno 11001] getaddrinfo failed>. Processing existing and local incoming matches.
+2026-11-17 17:00:13 [INFO] ✔ Completed Step: Check & Fetch Latest Match Records in 0.53s
+2026-11-17 17:00:13 [INFO] ==> Starting Step: Compute Situations, VARP & Latest 2025 Pricing
+2026-11-17 17:00:13 [INFO] Executing pipeline script: d:\crick\src\features\update_comprehensive_data.py
+2026-11-17 17:00:17 [INFO] Pipeline stdout summary:
+ituation bowl_defend_6_last_3: 80 players.
+Situation bowl_first_over_powerplay: 80 players.
+Situation bowl_middle_rrr_under_8: 80 players.
+Successfully wrote d:/crick/outputs/app_data.json (456 auction items, 250 top VARP, 12 situations)
+Successfully wrote d:/crick/frontend/src/data/app_data.json (456 auction items, 250 top VARP, 12 situations)
+All Data Successfully Updated & Mirrored to Frontend!
+2026-11-17 17:00:17 [INFO] ✔ Completed Step: Compute Situations, VARP & Latest 2025 Pricing in 4.15s
+2026-11-17 17:00:17 [INFO] ==> Starting Step: Rebuild Web Application
+2026-11-17 17:00:17 [INFO] Rebuilding frontend production bundle with updated dataset...
+2026-11-17 17:00:37 [INFO] ✔ Frontend bundle rebuilt successfully!
+2026-11-17 17:00:37 [INFO] ✔ Completed Step: Rebuild Web Application in 19.38s
+2026-11-17 17:00:37 [INFO] ALL PIPELINE STEPS COMPLETED SUCCESSFULLY! Database & Dashboard are 100% up to date.
+2026-11-25 11:44:37 [INFO] ============================================================
+2026-11-25 11:44:37 [INFO] FSAVE AUTOMATED UPDATE TRIGGERED at 2026-11-25T11:44:37.148388
+2026-11-25 11:44:37 [INFO] ============================================================
+2026-11-25 11:44:37 [INFO] ==> Starting Step: Check & Fetch Latest Match Records
+2026-11-25 11:44:37 [INFO] Checking for new match data...
+2026-11-25 11:44:37 [WARNING] Remote mirror check skipped (offline or sandbox): <urlopen error [Errno 11001] getaddrinfo failed>. Processing existing and local incoming matches.
+2026-11-25 11:44:37 [INFO] ✔ Completed Step: Check & Fetch Latest Match Records in 0.43s
+2026-11-25 11:44:37 [INFO] ==> Starting Step: Compute Situations, VARP & Latest 2025 Pricing
+2026-11-25 11:44:37 [INFO] Executing pipeline script: d:\crick\src\features\update_comprehensive_data.py
+2026-11-25 11:44:45 [INFO] Pipeline stdout summary:
+ official 2027 retention, release, and traded squad records.
+Cleaned 2024 Auction: 82 Sold, 260 Unsold.
+Total Valuation Records: 432.
+Successfully wrote d:/crick/outputs/app_data.json (432 auction items, 250 top VARP, 12 situations)
+Successfully wrote d:/crick/frontend/src/data/app_data.json (432 auction items, 250 top VARP, 12 situations)
+✔ Complete 2027 Retention & Trade Engine Update Succeeded!
+2026-11-25 11:44:45 [INFO] ✔ Completed Step: Compute Situations, VARP & Latest 2025 Pricing in 7.80s
+2026-11-25 11:44:45 [INFO] ==> Starting Step: Rebuild Web Application
+2026-11-25 11:44:45 [INFO] Rebuilding frontend production bundle with updated dataset...
+2026-11-25 11:44:50 [INFO] ✔ Frontend bundle rebuilt successfully!
+2026-11-25 11:44:50 [INFO] ✔ Completed Step: Rebuild Web Application in 4.75s
+2026-11-25 11:44:50 [INFO] ALL PIPELINE STEPS COMPLETED SUCCESSFULLY! Database & Dashboard are 100% up to date.
+2026-11-30 02:35:16 [INFO] ============================================================
+2026-11-30 02:35:16 [INFO] FSAVE AUTOMATED UPDATE TRIGGERED at 2026-11-30T02:35:16.480559
+2026-11-30 02:35:16 [INFO] ============================================================
+2026-11-30 02:35:16 [INFO] ==> Starting Step: Check & Fetch Latest Match Records
+2026-11-30 02:35:16 [INFO] Checking for new match data...
+2026-11-30 02:35:16 [WARNING] Remote mirror check skipped (offline or sandbox): <urlopen error [Errno 11001] getaddrinfo failed>. Processing existing and local incoming matches.
+2026-11-30 02:35:16 [INFO] ✔ Completed Step: Check & Fetch Latest Match Records in 0.34s
+2026-11-30 02:35:16 [INFO] ==> Starting Step: Compute Situations, VARP & Latest 2025 Pricing
+2026-11-30 02:35:16 [INFO] Executing pipeline script: d:\crick\src\features\update_comprehensive_data.py
+2026-11-30 02:35:20 [INFO] Pipeline stdout summary:
+s.
+Cleaned 2024 Auction: 82 Sold, 260 Unsold.
+Total 2026 Roster & Free Agent Pool: 475 players.
+Total Valuation Records: 817.
+Successfully wrote d:/crick/outputs/app_data.json (817 auction items, 250 top VARP, 12 situations)
+Successfully wrote d:/crick/frontend/src/data/app_data.json (817 auction items, 250 top VARP, 12 situations)
+✔ Complete 2026 Abu Dhabi Auction & Trade Engine Update Succeeded!
+2026-11-30 02:35:20 [INFO] ✔ Completed Step: Compute Situations, VARP & Latest 2025 Pricing in 3.81s
+2026-11-30 02:35:20 [INFO] ==> Starting Step: Rebuild Web Application
+2026-11-30 02:35:20 [INFO] Rebuilding frontend production bundle with updated dataset...
+2026-11-30 04:06:15 [INFO] ✔ Frontend bundle rebuilt successfully!
+2026-11-30 04:06:15 [INFO] ✔ Completed Step: Rebuild Web Application in 5455.29s
+2026-11-30 04:06:15 [INFO] ALL PIPELINE STEPS COMPLETED SUCCESSFULLY! Database & Dashboard are 100% up to date.
+2026-12-01 15:30:36 [INFO] ============================================================
+2026-12-01 15:30:36 [INFO] FSAVE AUTOMATED UPDATE TRIGGERED at 2026-12-01T15:30:36.603965
+2026-12-01 15:30:36 [INFO] ============================================================
+2026-12-01 15:30:36 [INFO] ==> Starting Step: Check & Fetch Latest Match Records
+2026-12-01 15:30:36 [INFO] Checking for new match data...
+2026-12-01 15:30:36 [WARNING] Remote mirror check skipped (offline or sandbox): <urlopen error [Errno 11001] getaddrinfo failed>. Processing existing and local incoming matches.
+2026-12-01 15:30:36 [INFO] ✔ Completed Step: Check & Fetch Latest Match Records in 0.12s
+2026-12-01 15:30:36 [INFO] ==> Starting Step: Compute Situations, VARP & Latest 2026 Pricing
+2026-12-01 15:30:36 [INFO] Executing pipeline script: d:\crick\src\features\update_comprehensive_data.py
+2026-12-01 15:30:40 [INFO] Pipeline stdout summary:
+s.
+Cleaned 2024 Auction: 82 Sold, 260 Unsold.
+Total 2026 Roster & Free Agent Pool: 475 players.
+Total Valuation Records: 817.
+Successfully wrote d:/crick/outputs/app_data.json (817 auction items, 250 top VARP, 12 situations)
+Successfully wrote d:/crick/frontend/src/data/app_data.json (817 auction items, 250 top VARP, 12 situations)
+✔ Complete 2026 Abu Dhabi Auction & Trade Engine Update Succeeded!
+2026-12-01 15:30:40 [INFO] ✔ Completed Step: Compute Situations, VARP & Latest 2026 Pricing in 3.28s
+2026-12-01 15:30:40 [INFO] ==> Starting Step: Rebuild Web Application
+2026-12-01 15:30:40 [INFO] Rebuilding frontend production bundle with updated dataset...
+2026-12-01 15:30:42 [INFO] ✔ Frontend bundle rebuilt successfully!
+2026-12-01 15:30:42 [INFO] ✔ Completed Step: Rebuild Web Application in 2.13s
+2026-12-01 15:30:42 [INFO] ALL PIPELINE STEPS COMPLETED SUCCESSFULLY! Database & Dashboard are 100% up to date.
+2026-12-01 15:33:52 [INFO] ============================================================
+2026-12-01 15:33:52 [INFO] FSAVE AUTOMATED UPDATE TRIGGERED at 2026-12-01T15:33:52.032750
+2026-12-01 15:33:52 [INFO] ============================================================
+2026-12-01 15:33:52 [INFO] ==> Starting Step: Check & Fetch Latest Match Records
+2026-12-01 15:33:52 [INFO] Checking for new match data...
+2026-12-01 15:33:52 [WARNING] Remote mirror check skipped (offline or sandbox): <urlopen error [Errno 11001] getaddrinfo failed>. Processing existing and local incoming matches.
+2026-12-01 15:33:52 [INFO] ✔ Completed Step: Check & Fetch Latest Match Records in 0.10s
+2026-12-01 15:33:52 [INFO] ==> Starting Step: Compute Situations, VARP & Latest 2026 Pricing
+2026-12-01 15:33:52 [INFO] Executing pipeline script: d:\crick\src\features\update_comprehensive_data.py
+2026-12-01 15:33:55 [INFO] Pipeline stdout summary:
+s.
+Cleaned 2024 Auction: 82 Sold, 260 Unsold.
+Total 2026 Roster & Free Agent Pool: 475 players.
+Total Valuation Records: 817.
+Successfully wrote d:/crick/outputs/app_data.json (817 auction items, 250 top VARP, 12 situations)
+Successfully wrote d:/crick/frontend/src/data/app_data.json (817 auction items, 250 top VARP, 12 situations)
+✔ Complete 2026 Abu Dhabi Auction & Trade Engine Update Succeeded!
+2026-12-01 15:33:55 [INFO] ✔ Completed Step: Compute Situations, VARP & Latest 2026 Pricing in 3.03s
+2026-12-01 15:33:55 [INFO] ==> Starting Step: Rebuild Web Application
+2026-12-01 15:33:55 [INFO] Rebuilding frontend production bundle with updated dataset...
+2026-12-01 15:33:57 [INFO] ✔ Frontend bundle rebuilt successfully!
+2026-12-01 15:33:57 [INFO] ✔ Completed Step: Rebuild Web Application in 2.20s
+2026-12-01 15:33:57 [INFO] ALL PIPELINE STEPS COMPLETED SUCCESSFULLY! Database & Dashboard are 100% up to date.
+2026-12-01 15:37:11 [INFO] ============================================================
+2026-12-01 15:37:11 [INFO] FSAVE AUTOMATED UPDATE TRIGGERED at 2026-12-01T15:37:11.876695
+2026-12-01 15:37:11 [INFO] ============================================================
+2026-12-01 15:37:11 [INFO] ==> Starting Step: Check & Fetch Latest Match Records
+2026-12-01 15:37:11 [INFO] Checking for new match data...
+2026-12-01 15:37:11 [WARNING] Remote mirror check skipped (offline or sandbox): <urlopen error [Errno 11001] getaddrinfo failed>. Processing existing and local incoming matches.
+2026-12-01 15:37:11 [INFO] ✔ Completed Step: Check & Fetch Latest Match Records in 0.11s
+2026-12-01 15:37:11 [INFO] ==> Starting Step: Compute Situations, VARP & Latest 2026 Pricing
+2026-12-01 15:37:11 [INFO] Executing pipeline script: d:\crick\src\features\update_comprehensive_data.py
+2026-12-01 15:37:14 [INFO] Pipeline stdout summary:
+s.
+Cleaned 2024 Auction: 82 Sold, 260 Unsold.
+Total 2026 Roster & Free Agent Pool: 475 players.
+Total Valuation Records: 817.
+Successfully wrote d:/crick/outputs/app_data.json (817 auction items, 250 top VARP, 12 situations)
+Successfully wrote d:/crick/frontend/src/data/app_data.json (817 auction items, 250 top VARP, 12 situations)
+✔ Complete 2026 Abu Dhabi Auction & Trade Engine Update Succeeded!
+2026-12-01 15:37:14 [INFO] ✔ Completed Step: Compute Situations, VARP & Latest 2026 Pricing in 2.93s
+2026-12-01 15:37:14 [INFO] ==> Starting Step: Rebuild Web Application
+2026-12-01 15:37:14 [INFO] Rebuilding frontend production bundle with updated dataset...
+2026-12-01 15:37:17 [INFO] ✔ Frontend bundle rebuilt successfully!
+2026-12-01 15:37:17 [INFO] ✔ Completed Step: Rebuild Web Application in 2.38s
+2026-12-01 15:37:17 [INFO] ALL PIPELINE STEPS COMPLETED SUCCESSFULLY! Database & Dashboard are 100% up to date.
+2026-12-02 11:34:35 [INFO] ============================================================
+2026-12-02 11:34:35 [INFO] FSAVE AUTOMATED UPDATE TRIGGERED at 2026-12-02T11:34:35.604168
+2026-12-02 11:34:35 [INFO] ============================================================
+2026-12-02 11:34:35 [INFO] ==> Starting Step: Check & Fetch Latest Match Records
+2026-12-02 11:34:35 [INFO] Checking for new match data...
+2026-12-02 11:34:35 [WARNING] Remote mirror check skipped (offline or sandbox): <urlopen error [Errno 11001] getaddrinfo failed>. Processing existing and local incoming matches.
+2026-12-02 11:34:35 [INFO] ✔ Completed Step: Check & Fetch Latest Match Records in 0.17s
+2026-12-02 11:34:35 [INFO] ==> Starting Step: Compute Situations, VARP & Latest 2026 Pricing
+2026-12-02 11:34:35 [INFO] Executing pipeline script: d:\crick\src\features\update_comprehensive_data.py
+2026-12-02 11:34:44 [INFO] Pipeline stdout summary:
+s.
+Cleaned 2024 Auction: 82 Sold, 260 Unsold.
+Total 2026 Roster & Free Agent Pool: 475 players.
+Total Valuation Records: 817.
+Successfully wrote d:/crick/outputs/app_data.json (817 auction items, 250 top VARP, 12 situations)
+Successfully wrote d:/crick/frontend/src/data/app_data.json (817 auction items, 250 top VARP, 12 situations)
+✔ Complete 2026 Abu Dhabi Auction & Trade Engine Update Succeeded!
+2026-12-02 11:34:44 [INFO] ✔ Completed Step: Compute Situations, VARP & Latest 2026 Pricing in 8.75s
+2026-12-02 11:34:44 [INFO] ==> Starting Step: Rebuild Web Application
+2026-12-02 11:34:44 [INFO] Rebuilding frontend production bundle with updated dataset...
+2026-12-02 11:35:13 [INFO] ✔ Frontend bundle rebuilt successfully!
+2026-12-02 11:35:13 [INFO] ✔ Completed Step: Rebuild Web Application in 28.55s
+2026-12-02 11:35:13 [INFO] ALL PIPELINE STEPS COMPLETED SUCCESSFULLY! Database & Dashboard are 100% up to date.
+2026-12-06 11:27:05 [INFO] ============================================================
+2026-12-06 11:27:05 [INFO] FSAVE AUTOMATED UPDATE TRIGGERED at 2026-12-06T11:27:05.063946
+2026-12-06 11:27:05 [INFO] ============================================================
+2026-12-06 11:27:05 [INFO] ==> Starting Step: Check & Fetch Latest Match Records
+2026-12-06 11:27:05 [INFO] Checking for new match data...
+2026-12-06 11:27:05 [WARNING] Remote mirror check skipped (offline or sandbox): <urlopen error [Errno 11001] getaddrinfo failed>. Processing existing and local incoming matches.
+2026-12-06 11:27:05 [INFO] ✔ Completed Step: Check & Fetch Latest Match Records in 0.50s
+2026-12-06 11:27:05 [INFO] ==> Starting Step: Compute Situations, VARP & Latest 2026 Pricing
+2026-12-06 11:27:05 [INFO] Executing pipeline script: d:\crick\src\features\update_comprehensive_data.py
+2026-12-06 11:27:12 [INFO] Pipeline stdout summary:
+s.
+Cleaned 2024 Auction: 82 Sold, 260 Unsold.
+Total 2026 Roster & Free Agent Pool: 475 players.
+Total Valuation Records: 817.
+Successfully wrote d:/crick/outputs/app_data.json (817 auction items, 250 top VARP, 12 situations)
+Successfully wrote d:/crick/frontend/src/data/app_data.json (817 auction items, 250 top VARP, 12 situations)
+✔ Complete 2026 Abu Dhabi Auction & Trade Engine Update Succeeded!
+2026-12-06 11:27:12 [INFO] ✔ Completed Step: Compute Situations, VARP & Latest 2026 Pricing in 7.05s
+2026-12-06 11:27:12 [INFO] ==> Starting Step: Rebuild Web Application
+2026-12-06 11:27:12 [INFO] Rebuilding frontend production bundle with updated dataset...
+2026-12-06 11:27:49 [INFO] ✔ Frontend bundle rebuilt successfully!
+2026-12-06 11:27:49 [INFO] ✔ Completed Step: Rebuild Web Application in 37.03s
+2026-12-06 11:27:49 [INFO] ALL PIPELINE STEPS COMPLETED SUCCESSFULLY! Database & Dashboard are 100% up to date.
+2026-12-07 10:44:41 [INFO] ============================================================
+2026-12-07 10:44:41 [INFO] FSAVE AUTOMATED UPDATE TRIGGERED at 2026-12-07T10:44:41.334810
+2026-12-07 10:44:41 [INFO] ============================================================
+2026-12-07 10:44:41 [INFO] ==> Starting Step: Check & Fetch Latest Match Records
+2026-12-07 10:44:41 [INFO] Checking for new match data...
+2026-12-07 10:44:41 [WARNING] Remote mirror check skipped (offline or sandbox): <urlopen error [Errno 11001] getaddrinfo failed>. Processing existing and local incoming matches.
+2026-12-07 10:44:41 [INFO] ✔ Completed Step: Check & Fetch Latest Match Records in 0.33s
+2026-12-07 10:44:41 [INFO] ==> Starting Step: Compute Situations, VARP & Latest 2026 Pricing
+2026-12-07 10:44:41 [INFO] Executing pipeline script: d:\crick\src\features\update_comprehensive_data.py
+2026-12-07 10:44:45 [INFO] Pipeline stdout summary:
+s.
+Cleaned 2024 Auction: 82 Sold, 260 Unsold.
+Total 2026 Roster & Free Agent Pool: 475 players.
+Total Valuation Records: 817.
+Successfully wrote d:/crick/outputs/app_data.json (817 auction items, 250 top VARP, 12 situations)
+Successfully wrote d:/crick/frontend/src/data/app_data.json (817 auction items, 250 top VARP, 12 situations)
+✔ Complete 2026 Abu Dhabi Auction & Trade Engine Update Succeeded!
+2026-12-07 10:44:45 [INFO] ✔ Completed Step: Compute Situations, VARP & Latest 2026 Pricing in 4.28s
+2026-12-07 10:44:45 [INFO] ==> Starting Step: Rebuild Web Application
+2026-12-07 10:44:45 [INFO] Rebuilding frontend production bundle with updated dataset...
+2026-12-07 10:45:17 [INFO] ✔ Frontend bundle rebuilt successfully!
+2026-12-07 10:45:17 [INFO] ✔ Completed Step: Rebuild Web Application in 31.18s
+2026-12-07 10:45:17 [INFO] ALL PIPELINE STEPS COMPLETED SUCCESSFULLY! Database & Dashboard are 100% up to date.
+2026-12-09 00:33:31 [INFO] ============================================================
+2026-12-09 00:33:31 [INFO] FSAVE AUTOMATED UPDATE TRIGGERED at 2026-12-09T00:33:31.047061
+2026-12-09 00:33:31 [INFO] ============================================================
+2026-12-09 00:33:31 [INFO] ==> Starting Step: Check & Fetch Latest Match Records
+2026-12-09 00:33:31 [INFO] Checking for new match data...
+2026-12-09 00:33:31 [WARNING] Remote mirror check skipped (offline or sandbox): <urlopen error [Errno 11001] getaddrinfo failed>. Processing existing and local incoming matches.
+2026-12-09 00:33:31 [INFO] ✔ Completed Step: Check & Fetch Latest Match Records in 0.21s
+2026-12-09 00:33:31 [INFO] ==> Starting Step: Compute Situations, VARP & Latest 2026 Pricing
+2026-12-09 00:33:31 [INFO] Executing pipeline script: d:\crick\src\features\update_comprehensive_data.py
+2026-12-09 00:33:35 [INFO] Pipeline stdout summary:
+s.
+Cleaned 2024 Auction: 82 Sold, 260 Unsold.
+Total 2026 Roster & Free Agent Pool: 475 players.
+Total Valuation Records: 817.
+Successfully wrote d:/crick/outputs/app_data.json (817 auction items, 250 top VARP, 12 situations)
+Successfully wrote d:/crick/frontend/src/data/app_data.json (817 auction items, 250 top VARP, 12 situations)
+✔ Complete 2026 Abu Dhabi Auction & Trade Engine Update Succeeded!
+2026-12-09 00:33:35 [INFO] ✔ Completed Step: Compute Situations, VARP & Latest 2026 Pricing in 4.43s
+2026-12-09 00:33:35 [INFO] ==> Starting Step: Rebuild Web Application
+2026-12-09 00:33:35 [INFO] Rebuilding frontend production bundle with updated dataset...
+2026-12-09 00:34:11 [INFO] ✔ Frontend bundle rebuilt successfully!
+2026-12-09 00:34:11 [INFO] ✔ Completed Step: Rebuild Web Application in 35.87s
+2026-12-09 00:34:11 [INFO] ALL PIPELINE STEPS COMPLETED SUCCESSFULLY! Database & Dashboard are 100% up to date.
+2026-12-15 01:22:53 [INFO] ============================================================
+2026-12-15 01:22:53 [INFO] FSAVE AUTOMATED UPDATE TRIGGERED at 2026-12-15T01:22:53.928734
+2026-12-15 01:22:53 [INFO] ============================================================
+2026-12-15 01:22:53 [INFO] ==> Starting Step: Check & Fetch Latest Match Records
+2026-12-15 01:22:53 [INFO] Checking for new match data...
+2026-12-15 01:22:54 [WARNING] Remote mirror check skipped (offline or sandbox): <urlopen error [Errno 11001] getaddrinfo failed>. Processing existing and local incoming matches.
+2026-12-15 01:22:54 [INFO] ✔ Completed Step: Check & Fetch Latest Match Records in 0.38s
+2026-12-15 01:22:54 [INFO] ==> Starting Step: Compute Situations, VARP & Latest 2026 Pricing
+2026-12-15 01:22:54 [INFO] Executing pipeline script: d:\crick\src\features\update_comprehensive_data.py
+2026-12-15 01:23:03 [INFO] Pipeline stdout summary:
+s.
+Cleaned 2024 Auction: 82 Sold, 260 Unsold.
+Total 2026 Roster & Free Agent Pool: 475 players.
+Total Valuation Records: 817.
+Successfully wrote d:/crick/outputs/app_data.json (817 auction items, 250 top VARP, 12 situations)
+Successfully wrote d:/crick/frontend/src/data/app_data.json (817 auction items, 250 top VARP, 12 situations)
+✔ Complete 2026 Abu Dhabi Auction & Trade Engine Update Succeeded!
+2026-12-15 01:23:03 [INFO] ✔ Completed Step: Compute Situations, VARP & Latest 2026 Pricing in 9.38s
+2026-12-15 01:23:03 [INFO] ==> Starting Step: Rebuild Web Application
+2026-12-15 01:23:03 [INFO] Rebuilding frontend production bundle with updated dataset...
+2026-12-15 01:23:29 [INFO] ✔ Frontend bundle rebuilt successfully!
+2026-12-15 01:23:29 [INFO] ✔ Completed Step: Rebuild Web Application in 25.61s
+2026-12-15 01:23:29 [INFO] ALL PIPELINE STEPS COMPLETED SUCCESSFULLY! Database & Dashboard are 100% up to date.
+2026-12-15 02:01:17 [INFO] ============================================================
+2026-12-15 02:01:17 [INFO] FSAVE AUTOMATED UPDATE TRIGGERED at 2026-12-15T02:01:17.736944
+2026-12-15 02:01:17 [INFO] ============================================================
+2026-12-15 02:01:17 [INFO] ==> Starting Step: Check & Fetch Latest Match Records
+2026-12-15 02:01:17 [INFO] Checking for new match data...
+2026-12-15 02:01:18 [WARNING] Remote mirror check skipped (offline or sandbox): <urlopen error [Errno 11001] getaddrinfo failed>. Processing existing and local incoming matches.
+2026-12-15 02:01:18 [INFO] ✔ Completed Step: Check & Fetch Latest Match Records in 0.35s
+2026-12-15 02:01:18 [INFO] ==> Starting Step: Compute Situations, VARP & Latest 2026 Pricing
+2026-12-15 02:01:18 [INFO] Executing pipeline script: d:\crick\src\features\update_comprehensive_data.py
+2026-12-15 02:01:25 [INFO] Pipeline stdout summary:
+s.
+Cleaned 2024 Auction: 82 Sold, 260 Unsold.
+Total 2026 Roster & Free Agent Pool: 475 players.
+Total Valuation Records: 817.
+Successfully wrote d:/crick/outputs/app_data.json (817 auction items, 250 top VARP, 12 situations)
+Successfully wrote d:/crick/frontend/src/data/app_data.json (817 auction items, 250 top VARP, 12 situations)
+✔ Complete 2026 Abu Dhabi Auction & Trade Engine Update Succeeded!
+2026-12-15 02:01:25 [INFO] ✔ Completed Step: Compute Situations, VARP & Latest 2026 Pricing in 7.32s
+2026-12-15 02:01:25 [INFO] ==> Starting Step: Rebuild Web Application
+2026-12-15 02:01:25 [INFO] Rebuilding frontend production bundle with updated dataset...
+2026-12-15 02:01:30 [INFO] ✔ Frontend bundle rebuilt successfully!
+2026-12-15 02:01:30 [INFO] ✔ Completed Step: Rebuild Web Application in 4.84s
+2026-12-15 02:01:30 [INFO] ALL PIPELINE STEPS COMPLETED SUCCESSFULLY! Database & Dashboard are 100% up to date.

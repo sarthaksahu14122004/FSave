@@ -1,0 +1,125 @@
+# Franchise Scouting and Auction Valuation Engine (FSAVE)
+# High-Pressure Situation Library Configuration
+# Format: YAML - easily extensible without hardcoding logic
+
+situations:
+  bowling:
+    - id: "bowl_defend_11_last_over"
+      name: "Defend 11 in the last over"
+      description: "Bowler defending in the 20th over when required runs were 11 or fewer"
+      phase: "Death"
+      over: 19
+      innings: 2
+      runs_required_max: 11
+      success_criterion: "concede_le_10"
+      success_description: "Concede 10 or fewer runs in the 20th over"
+
+    - id: "bowl_defend_6_last_3"
+      name: "Defend 6 off the last 3 balls"
+      description: "Bowler bowling balls 4-6 of the 20th over with 6 or fewer runs required"
+      phase: "Death"
+      over: 19
+      innings: 2
+      balls_remaining_max: 3
+      runs_required_max: 6
+      success_criterion: "concede_le_5"
+      success_description: "Concede 5 or fewer runs in the final 3 deliveries"
+
+    - id: "bowl_defend_20_last_2_overs"
+      name: "Defend 20 off the last 2 overs"
+      description: "Bowler involved in overs 19 or 20 when target required <= 20 off 12 balls"
+      phase: "Death"
+      over_min: 18
+      innings: 2
+      runs_required_max: 20
+      success_criterion: "bowling_team_wins"
+      success_description: "Bowling team successfully defends the total and wins match"
+
+    - id: "bowl_first_over_powerplay"
+      name: "First over of the Powerplay"
+      description: "Bowler bowling the very first over of an innings"
+      phase: "Powerplay"
+      over: 0
+      innings_any: true
+      success_criterion: "wicket_or_le_6"
+      success_description: "Takes at least 1 wicket OR concedes 6 or fewer runs in over 1"
+
+    - id: "bowl_death_vs_set_batter"
+      name: "Death overs against a set batter"
+      description: "Bowling in overs 16-20 to a batter who has scored >= 25 runs"
+      phase: "Death"
+      over_min: 15
+      set_batter_min_runs: 25
+      success_criterion: "economy_below_league_avg"
+      success_description: "Concedes fewer than 9.5 runs in the over (below death league avg)"
+
+    - id: "bowl_middle_rrr_under_8"
+      name: "Middle overs when RRR is under 8"
+      description: "Bowling in overs 7-15 of chase when opposition required run rate is < 8.0"
+      phase: "Middle"
+      over_min: 6
+      over_max: 14
+      innings: 2
+      rrr_max: 8.0
+      success_criterion: "wicket_or_le_6"
+      success_description: "Takes at least 1 wicket OR concedes 6 or fewer runs in the over"
+
+  batting:
+    - id: "bat_chase_14_last_over"
+      name: "Chase 14 in the last over"
+      description: "Batting in the 20th over needing 14 or more runs to win"
+      phase: "Death"
+      over: 19
+      innings: 2
+      runs_required_min: 14
+      success_criterion: "batting_team_wins"
+      success_description: "Batting team scores required runs and wins the match"
+
+    - id: "bat_need_30_last_3_overs"
+      name: "Need 30+ off the last 3 overs"
+      description: "Batting in overs 18-20 needing 30 or more runs to win"
+      phase: "Death"
+      over_min: 17
+      innings: 2
+      runs_required_min: 30
+      success_criterion: "batting_team_wins"
+      success_description: "Batting team achieves target from high-RRR position"
+
+    - id: "bat_walk_in_3_down_inside_8"
+      name: "Walk in at 3 down inside first 8 overs"
+      description: "Batter entering crease after top-order collapse (>= 3 wickets down in overs 1-8)"
+      phase: "Powerplay/Middle"
+      over_max: 7
+      wickets_fallen_min: 3
+      success_criterion: "runs_25_sr_130"
+      success_description: "Batter scores 25+ runs at strike rate above 130.0"
+
+    - id: "bat_finisher_last_2_overs"
+      name: "Finisher in the last 2 overs"
+      description: "Batter facing deliveries in overs 19 or 20"
+      phase: "Death"
+      over_min: 18
+      success_criterion: "runs_15_balls_le_8"
+      success_description: "Scores 15+ runs off 8 or fewer balls faced in the death overs"
+
+    - id: "bat_tail_wickets_le_2"
+      name: "Bat with 2 or fewer wickets in hand"
+      description: "Batting when batting team has 2 or fewer wickets remaining (wickets down >= 8)"
+      wickets_in_hand_max: 2
+      success_criterion: "sr_ge_130_or_runs_15"
+      success_description: "Batter strikes at >= 130.0 or adds 15+ vital runs without getting out cheaply"
+
+    - id: "bat_death_sr_vs_top4"
+      name: "Death-over strike rate against top 4 opposition"
+      description: "Batter facing top 4 opposition bowling attack in overs 16-20"
+      phase: "Death"
+      over_min: 15
+      opposition_top4_only: true
+      success_criterion: "sr_above_league_avg"
+      success_description: "Strikes at >= 165.0 against top 4 opposition in death overs (min 8 balls)"
+
+bayesian_shrinkage:
+  k_factor: 10
+  confidence_level: 0.95
+  min_attempts_split: 10
+  min_attempts_overall_rank: 15

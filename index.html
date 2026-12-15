@@ -1,0 +1,1479 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FSAVE | T20 Franchise Scouting & Auction Valuation Engine</title>
+  
+  <!-- Fonts: Space Grotesk & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Space Grotesk"', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            brand: {
+              cyan: '#06B6D4',
+              lime: '#84CC16',
+              orange: '#F97316',
+              rose: '#F43F5E',
+              amber: '#F59E0B',
+            },
+            darkBg: '#070B14',
+            darkSurface: '#0E1626',
+            darkCard: 'rgba(18, 28, 48, 0.75)',
+            lightBg: '#F8FAFC',
+            lightSurface: '#FFFFFF',
+            lightCard: 'rgba(255, 255, 255, 0.95)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Lucide Icons & D3.js & Chart.js -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <style>
+    /* Custom Scrollbar & Glassmorphism */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.2); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(148, 163, 184, 0.4); }
+
+    .glass-panel {
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    .glow-cyan:hover {
+      box-shadow: 0 0 25px -4px rgba(6, 182, 212, 0.35);
+      border-color: rgba(6, 182, 212, 0.5);
+    }
+    .glow-lime:hover {
+      box-shadow: 0 0 25px -4px rgba(132, 204, 22, 0.35);
+      border-color: rgba(132, 204, 22, 0.5);
+    }
+
+    /* Modal Animation */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.97) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .animate-modal {
+      animation: fadeIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    
+    /* Radial Wagon Wheel Pulse */
+    .wagon-sector {
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+    .wagon-sector:hover {
+      filter: brightness(1.3);
+      stroke-width: 2.5px;
+    }
+  </style>
+
+  <script>
+    window.EMPIRICAL_DATA = {"situations": {"bat_chase_14_last_over": [{"situation_id": "bat_chase_14_last_over", "situation_name": "Chase 14 in last over", "situation_type": "batting", "player": "DA Miller", "attempts": 12, "successes": 4, "raw_pct": 33.33, "shrunk_pct": 19.42, "wilson_ci_lower": 13.81, "wilson_ci_upper": 60.94, "travel_gap": NaN, "team_win_pct": 33.33, "is_ranked": false}, {"situation_id": "bat_chase_14_last_over", "situation_name": "Chase 14 in last over", "situation_type": "batting", "player": "DJ Bravo", "attempts": 5, "successes": 2, "raw_pct": 40.0, "shrunk_pct": 15.15, "wilson_ci_lower": 11.76, "wilson_ci_upper": 76.93, "travel_gap": NaN, "team_win_pct": 40.0, "is_ranked": false}, {"situation_id": "bat_chase_14_last_over", "situation_name": "Chase 14 in last over", "situation_type": "batting", "player": "RG Sharma", "attempts": 5, "successes": 2, "raw_pct": 40.0, "shrunk_pct": 15.15, "wilson_ci_lower": 11.76, "wilson_ci_upper": 76.93, "travel_gap": NaN, "team_win_pct": 40.0, "is_ranked": false}, {"situation_id": "bat_chase_14_last_over", "situation_name": "Chase 14 in last over", "situation_type": "batting", "player": "R Tewatia", "attempts": 7, "successes": 2, "raw_pct": 28.57, "shrunk_pct": 13.37, "wilson_ci_lower": 8.22, "wilson_ci_upper": 64.11, "travel_gap": NaN, "team_win_pct": 28.57, "is_ranked": false}, {"situation_id": "bat_chase_14_last_over", "situation_name": "Chase 14 in last over", "situation_type": "batting", "player": "SL Malinga", "attempts": 12, "successes": 2, "raw_pct": 16.67, "shrunk_pct": 10.33, "wilson_ci_lower": 4.7, "wilson_ci_upper": 44.8, "travel_gap": NaN, "team_win_pct": 16.67, "is_ranked": false}, {"situation_id": "bat_chase_14_last_over", "situation_name": "Chase 14 in last over", "situation_type": "batting", "player": "MS Dhoni", "attempts": 24, "successes": 3, "raw_pct": 12.5, "shrunk_pct": 9.63, "wilson_ci_lower": 4.34, "wilson_ci_upper": 31.0, "travel_gap": NaN, "team_win_pct": 12.5, "is_ranked": true}, {"situation_id": "bat_chase_14_last_over", "situation_name": "Chase 14 in last over", "situation_type": "batting", "player": "TH David", "attempts": 5, "successes": 1, "raw_pct": 20.0, "shrunk_pct": 8.49, "wilson_ci_lower": 3.62, "wilson_ci_upper": 62.45, "travel_gap": NaN, "team_win_pct": 20.0, "is_ranked": false}, {"situation_id": "bat_chase_14_last_over", "situation_name": "Chase 14 in last over", "situation_type": "batting", "player": "R Trumpelmann", "attempts": 5, "successes": 1, "raw_pct": 20.0, "shrunk_pct": 8.49, "wilson_ci_lower": 3.62, "wilson_ci_upper": 62.45, "travel_gap": NaN, "team_win_pct": 20.0, "is_ranked": false}, {"situation_id": "bat_chase_14_last_over", "situation_name": "Chase 14 in last over", "situation_type": "batting", "player": "V Kohli", "attempts": 5, "successes": 1, "raw_pct": 20.0, "shrunk_pct": 8.49, "wilson_ci_lower": 3.62, "wilson_ci_upper": 62.45, "travel_gap": NaN, "team_win_pct": 20.0, "is_ranked": false}, {"situation_id": "bat_chase_14_last_over", "situation_name": "Chase 14 in last over", "situation_type": "batting", "player": "Mandeep Singh", "attempts": 5, "successes": 1, "raw_pct": 20.0, "shrunk_pct": 8.49, "wilson_ci_lower": 3.62, "wilson_ci_upper": 62.45, "travel_gap": NaN, "team_win_pct": 20.0, "is_ranked": false}, {"situation_id": "bat_chase_14_last_over", "situation_name": "Chase 14 in last over", "situation_type": "batting", "player": "KD Karthik", "attempts": 5, "successes": 1, "raw_pct": 20.0, "shrunk_pct": 8.49, "wilson_ci_lower": 3.62, "wilson_ci_upper": 62.45, "travel_gap": NaN, "team_win_pct": 20.0, "is_ranked": false}, {"situation_id": "bat_chase_14_last_over", "situation_name": "Chase 14 in last over", "situation_type": "batting", "player": "Ashwin Vinod", "attempts": 5, "successes": 1, "raw_pct": 20.0, "shrunk_pct": 8.49, "wilson_ci_lower": 3.62, "wilson_ci_upper": 62.45, "travel_gap": NaN, "team_win_pct": 20.0, "is_ranked": false}, {"situation_id": "bat_chase_14_last_over", "situation_name": "Chase 14 in last over", "situation_type": "batting", "player": "HH Pandya", "attempts": 5, "successes": 1, "raw_pct": 20.0, "shrunk_pct": 8.49, "wilson_ci_lower": 3.62, "wilson_ci_upper": 62.45, "travel_gap": NaN, "team_win_pct": 20.0, "is_ranked": false}, {"situation_id": "bat_chase_14_last_over", "situation_name": "Chase 14 in last over", "situation_type": "batting", "player": "D Pretorius", "attempts": 5, "successes": 1, "raw_pct": 20.0, "shrunk_pct": 8.49, "wilson_ci_lower": 3.62, "wilson_ci_upper": 62.45, "travel_gap": NaN, "team_win_pct": 20.0, "is_ranked": false}, {"situation_id": "bat_chase_14_last_over", "situation_name": "Chase 14 in last over", "situation_type": "batting", "player": "SS Tiwary", "attempts": 5, "successes": 1, "raw_pct": 20.0, "shrunk_pct": 8.49, "wilson_ci_lower": 3.62, "wilson_ci_upper": 62.45, "travel_gap": NaN, "team_win_pct": 20.0, "is_ranked": false}], "bat_death_sr_vs_top4": [{"situation_id": "bat_death_sr_vs_top4", "situation_name": "Death SR vs Top 4 Opposition", "situation_type": "batting", "player": "AB de Villiers", "attempts": 27, "successes": 21, "raw_pct": 77.78, "shrunk_pct": 66.4, "wilson_ci_lower": 59.24, "wilson_ci_upper": 89.39, "travel_gap": NaN, "team_win_pct": 66.67, "is_ranked": true}, {"situation_id": "bat_death_sr_vs_top4", "situation_name": "Death SR vs Top 4 Opposition", "situation_type": "batting", "player": "AD Russell", "attempts": 20, "successes": 15, "raw_pct": 75.0, "shrunk_pct": 61.89, "wilson_ci_lower": 53.13, "wilson_ci_upper": 88.81, "travel_gap": NaN, "team_win_pct": 30.0, "is_ranked": true}, {"situation_id": "bat_death_sr_vs_top4", "situation_name": "Death SR vs Top 4 Opposition", "situation_type": "batting", "player": "F du Plessis", "attempts": 11, "successes": 9, "raw_pct": 81.82, "shrunk_pct": 59.85, "wilson_ci_lower": 52.3, "wilson_ci_upper": 94.86, "travel_gap": NaN, "team_win_pct": 63.64, "is_ranked": false}, {"situation_id": "bat_death_sr_vs_top4", "situation_name": "Death SR vs Top 4 Opposition", "situation_type": "batting", "player": "JC Buttler", "attempts": 17, "successes": 12, "raw_pct": 70.59, "shrunk_pct": 57.66, "wilson_ci_lower": 46.87, "wilson_ci_upper": 86.72, "travel_gap": NaN, "team_win_pct": 52.94, "is_ranked": true}, {"situation_id": "bat_death_sr_vs_top4", "situation_name": "Death SR vs Top 4 Opposition", "situation_type": "batting", "player": "RR Pant", "attempts": 17, "successes": 12, "raw_pct": 70.59, "shrunk_pct": 57.66, "wilson_ci_lower": 46.87, "wilson_ci_upper": 86.72, "travel_gap": NaN, "team_win_pct": 35.29, "is_ranked": true}, {"situation_id": "bat_death_sr_vs_top4", "situation_name": "Death SR vs Top 4 Opposition", "situation_type": "batting", "player": "V Kohli", "attempts": 31, "successes": 20, "raw_pct": 64.52, "shrunk_pct": 57.48, "wilson_ci_lower": 46.95, "wilson_ci_upper": 78.88, "travel_gap": NaN, "team_win_pct": 45.16, "is_ranked": true}, {"situation_id": "bat_death_sr_vs_top4", "situation_name": "Death SR vs Top 4 Opposition", "situation_type": "batting", "player": "RM Patidar", "attempts": 5, "successes": 5, "raw_pct": 100.0, "shrunk_pct": 57.12, "wilson_ci_lower": 56.55, "wilson_ci_upper": 100.0, "travel_gap": NaN, "team_win_pct": 60.0, "is_ranked": false}, {"situation_id": "bat_death_sr_vs_top4", "situation_name": "Death SR vs Top 4 Opposition", "situation_type": "batting", "player": "Mohammad Hafeez", "attempts": 5, "successes": 5, "raw_pct": 100.0, "shrunk_pct": 57.12, "wilson_ci_lower": 56.55, "wilson_ci_upper": 100.0, "travel_gap": NaN, "team_win_pct": 40.0, "is_ranked": false}, {"situation_id": "bat_death_sr_vs_top4", "situation_name": "Death SR vs Top 4 Opposition", "situation_type": "batting", "player": "GJ Maxwell", "attempts": 14, "successes": 10, "raw_pct": 71.43, "shrunk_pct": 56.53, "wilson_ci_lower": 45.35, "wilson_ci_upper": 88.28, "travel_gap": NaN, "team_win_pct": 57.14, "is_ranked": false}, {"situation_id": "bat_death_sr_vs_top4", "situation_name": "Death SR vs Top 4 Opposition", "situation_type": "batting", "player": "SA Yadav", "attempts": 11, "successes": 8, "raw_pct": 72.73, "shrunk_pct": 55.09, "wilson_ci_lower": 43.44, "wilson_ci_upper": 90.25, "travel_gap": NaN, "team_win_pct": 54.55, "is_ranked": false}, {"situation_id": "bat_death_sr_vs_top4", "situation_name": "Death SR vs Top 4 Opposition", "situation_type": "batting", "player": "RK Singh", "attempts": 11, "successes": 8, "raw_pct": 72.73, "shrunk_pct": 55.09, "wilson_ci_lower": 43.44, "wilson_ci_upper": 90.25, "travel_gap": NaN, "team_win_pct": 45.45, "is_ranked": false}, {"situation_id": "bat_death_sr_vs_top4", "situation_name": "Death SR vs Top 4 Opposition", "situation_type": "batting", "player": "DJ Bravo", "attempts": 15, "successes": 10, "raw_pct": 66.67, "shrunk_pct": 54.27, "wilson_ci_lower": 41.71, "wilson_ci_upper": 84.82, "travel_gap": NaN, "team_win_pct": 33.33, "is_ranked": true}, {"situation_id": "bat_death_sr_vs_top4", "situation_name": "Death SR vs Top 4 Opposition", "situation_type": "batting", "player": "EJG Morgan", "attempts": 17, "successes": 11, "raw_pct": 64.71, "shrunk_pct": 53.96, "wilson_ci_lower": 41.3, "wilson_ci_upper": 82.69, "travel_gap": NaN, "team_win_pct": 41.18, "is_ranked": true}, {"situation_id": "bat_death_sr_vs_top4", "situation_name": "Death SR vs Top 4 Opposition", "situation_type": "batting", "player": "JH Kallis", "attempts": 8, "successes": 6, "raw_pct": 75.0, "shrunk_pct": 53.16, "wilson_ci_lower": 40.93, "wilson_ci_upper": 92.85, "travel_gap": NaN, "team_win_pct": 75.0, "is_ranked": false}, {"situation_id": "bat_death_sr_vs_top4", "situation_name": "Death SR vs Top 4 Opposition", "situation_type": "batting", "player": "SV Samson", "attempts": 8, "successes": 6, "raw_pct": 75.0, "shrunk_pct": 53.16, "wilson_ci_lower": 40.93, "wilson_ci_upper": 92.85, "travel_gap": NaN, "team_win_pct": 62.5, "is_ranked": false}], "bat_finisher_last_2_overs": [{"situation_id": "bat_finisher_last_2_overs", "situation_name": "Finisher in last 2 overs", "situation_type": "batting", "player": "AB de Villiers", "attempts": 61, "successes": 23, "raw_pct": 37.7, "shrunk_pct": 33.61, "wilson_ci_lower": 26.61, "wilson_ci_upper": 50.25, "travel_gap": 3.34, "team_win_pct": 68.85, "is_ranked": true}, {"situation_id": "bat_finisher_last_2_overs", "situation_name": "Finisher in last 2 overs", "situation_type": "batting", "player": "BB McCullum", "attempts": 14, "successes": 7, "raw_pct": 50.0, "shrunk_pct": 32.76, "wilson_ci_lower": 26.8, "wilson_ci_upper": 73.2, "travel_gap": NaN, "team_win_pct": 64.29, "is_ranked": false}, {"situation_id": "bat_finisher_last_2_overs", "situation_name": "Finisher in last 2 overs", "situation_type": "batting", "player": "AD Russell", "attempts": 65, "successes": 22, "raw_pct": 33.85, "shrunk_pct": 30.48, "wilson_ci_lower": 23.53, "wilson_ci_upper": 45.96, "travel_gap": 24.36, "team_win_pct": 58.46, "is_ranked": true}, {"situation_id": "bat_finisher_last_2_overs", "situation_name": "Finisher in last 2 overs", "situation_type": "batting", "player": "RK Singh", "attempts": 52, "successes": 18, "raw_pct": 34.62, "shrunk_pct": 30.42, "wilson_ci_lower": 23.15, "wilson_ci_upper": 48.2, "travel_gap": -8.75, "team_win_pct": 65.38, "is_ranked": true}, {"situation_id": "bat_finisher_last_2_overs", "situation_name": "Finisher in last 2 overs", "situation_type": "batting", "player": "CJ Anderson", "attempts": 16, "successes": 7, "raw_pct": 43.75, "shrunk_pct": 30.24, "wilson_ci_lower": 23.1, "wilson_ci_upper": 66.82, "travel_gap": NaN, "team_win_pct": 56.25, "is_ranked": true}, {"situation_id": "bat_finisher_last_2_overs", "situation_name": "Finisher in last 2 overs", "situation_type": "batting", "player": "RR Patel", "attempts": 16, "successes": 7, "raw_pct": 43.75, "shrunk_pct": 30.24, "wilson_ci_lower": 23.1, "wilson_ci_upper": 66.82, "travel_gap": NaN, "team_win_pct": 75.0, "is_ranked": true}, {"situation_id": "bat_finisher_last_2_overs", "situation_name": "Finisher in last 2 overs", "situation_type": "batting", "player": "RG Sharma", "attempts": 57, "successes": 19, "raw_pct": 33.33, "shrunk_pct": 29.64, "wilson_ci_lower": 22.49, "wilson_ci_upper": 46.28, "travel_gap": 5.14, "team_win_pct": 73.68, "is_ranked": true}, {"situation_id": "bat_finisher_last_2_overs", "situation_name": "Finisher in last 2 overs", "situation_type": "batting", "player": "DS Airee", "attempts": 31, "successes": 11, "raw_pct": 35.48, "shrunk_pct": 28.93, "wilson_ci_lower": 21.12, "wilson_ci_upper": 53.05, "travel_gap": NaN, "team_win_pct": 70.97, "is_ranked": true}, {"situation_id": "bat_finisher_last_2_overs", "situation_name": "Finisher in last 2 overs", "situation_type": "batting", "player": "Bilal Muhammad", "attempts": 8, "successes": 4, "raw_pct": 50.0, "shrunk_pct": 27.01, "wilson_ci_lower": 21.52, "wilson_ci_upper": 78.48, "travel_gap": NaN, "team_win_pct": 37.5, "is_ranked": false}, {"situation_id": "bat_finisher_last_2_overs", "situation_name": "Finisher in last 2 overs", "situation_type": "batting", "player": "MS Dhoni", "attempts": 192, "successes": 53, "raw_pct": 27.6, "shrunk_pct": 26.66, "wilson_ci_lower": 21.77, "wilson_ci_upper": 34.32, "travel_gap": 1.34, "team_win_pct": 57.29, "is_ranked": true}, {"situation_id": "bat_finisher_last_2_overs", "situation_name": "Finisher in last 2 overs", "situation_type": "batting", "player": "V Kohli", "attempts": 70, "successes": 20, "raw_pct": 28.57, "shrunk_pct": 26.08, "wilson_ci_lower": 19.32, "wilson_ci_upper": 40.05, "travel_gap": 27.1, "team_win_pct": 60.0, "is_ranked": true}, {"situation_id": "bat_finisher_last_2_overs", "situation_name": "Finisher in last 2 overs", "situation_type": "batting", "player": "D Ferreira", "attempts": 9, "successes": 4, "raw_pct": 44.44, "shrunk_pct": 25.59, "wilson_ci_lower": 18.88, "wilson_ci_upper": 73.33, "travel_gap": NaN, "team_win_pct": 44.44, "is_ranked": false}, {"situation_id": "bat_finisher_last_2_overs", "situation_name": "Finisher in last 2 overs", "situation_type": "batting", "player": "Ishan Kishan", "attempts": 17, "successes": 6, "raw_pct": 35.29, "shrunk_pct": 25.41, "wilson_ci_lower": 17.31, "wilson_ci_upper": 58.7, "travel_gap": NaN, "team_win_pct": 64.71, "is_ranked": true}, {"situation_id": "bat_finisher_last_2_overs", "situation_name": "Finisher in last 2 overs", "situation_type": "batting", "player": "E Chigumbura", "attempts": 21, "successes": 7, "raw_pct": 33.33, "shrunk_pct": 25.36, "wilson_ci_lower": 17.19, "wilson_ci_upper": 54.63, "travel_gap": NaN, "team_win_pct": 28.57, "is_ranked": true}, {"situation_id": "bat_finisher_last_2_overs", "situation_name": "Finisher in last 2 overs", "situation_type": "batting", "player": "MP Stoinis", "attempts": 57, "successes": 16, "raw_pct": 28.07, "shrunk_pct": 25.17, "wilson_ci_lower": 18.08, "wilson_ci_upper": 40.83, "travel_gap": 10.61, "team_win_pct": 54.39, "is_ranked": true}], "bat_need_30_last_3_overs": [{"situation_id": "bat_need_30_last_3_overs", "situation_name": "Need 30+ off last 3 overs", "situation_type": "batting", "player": "SK Raina", "attempts": 5, "successes": 5, "raw_pct": 100.0, "shrunk_pct": 39.04, "wilson_ci_lower": 56.55, "wilson_ci_upper": 100.0, "travel_gap": NaN, "team_win_pct": 100.0, "is_ranked": false}, {"situation_id": "bat_need_30_last_3_overs", "situation_name": "Need 30+ off last 3 overs", "situation_type": "batting", "player": "AB de Villiers", "attempts": 9, "successes": 6, "raw_pct": 66.67, "shrunk_pct": 36.08, "wilson_ci_lower": 35.42, "wilson_ci_upper": 87.94, "travel_gap": NaN, "team_win_pct": 66.67, "is_ranked": false}, {"situation_id": "bat_need_30_last_3_overs", "situation_name": "Need 30+ off last 3 overs", "situation_type": "batting", "player": "HH Pandya", "attempts": 23, "successes": 11, "raw_pct": 47.83, "shrunk_pct": 35.93, "wilson_ci_lower": 29.24, "wilson_ci_upper": 67.04, "travel_gap": NaN, "team_win_pct": 47.83, "is_ranked": true}, {"situation_id": "bat_need_30_last_3_overs", "situation_name": "Need 30+ off last 3 overs", "situation_type": "batting", "player": "R Parag", "attempts": 7, "successes": 5, "raw_pct": 71.43, "shrunk_pct": 34.45, "wilson_ci_lower": 35.89, "wilson_ci_upper": 91.78, "travel_gap": NaN, "team_win_pct": 71.43, "is_ranked": false}, {"situation_id": "bat_need_30_last_3_overs", "situation_name": "Need 30+ off last 3 overs", "situation_type": "batting", "player": "DA Miller", "attempts": 25, "successes": 11, "raw_pct": 44.0, "shrunk_pct": 33.87, "wilson_ci_lower": 26.67, "wilson_ci_upper": 62.93, "travel_gap": NaN, "team_win_pct": 44.0, "is_ranked": true}, {"situation_id": "bat_need_30_last_3_overs", "situation_name": "Need 30+ off last 3 overs", "situation_type": "batting", "player": "DJ Bravo", "attempts": 23, "successes": 10, "raw_pct": 43.48, "shrunk_pct": 32.9, "wilson_ci_lower": 25.63, "wilson_ci_upper": 63.19, "travel_gap": NaN, "team_win_pct": 43.48, "is_ranked": true}, {"situation_id": "bat_need_30_last_3_overs", "situation_name": "Need 30+ off last 3 overs", "situation_type": "batting", "player": "RG Sharma", "attempts": 15, "successes": 7, "raw_pct": 46.67, "shrunk_pct": 31.42, "wilson_ci_lower": 24.81, "wilson_ci_upper": 69.88, "travel_gap": NaN, "team_win_pct": 46.67, "is_ranked": true}, {"situation_id": "bat_need_30_last_3_overs", "situation_name": "Need 30+ off last 3 overs", "situation_type": "batting", "player": "MS Dhoni", "attempts": 54, "successes": 19, "raw_pct": 35.19, "shrunk_pct": 31.03, "wilson_ci_lower": 23.82, "wilson_ci_upper": 48.52, "travel_gap": 5.56, "team_win_pct": 35.19, "is_ranked": true}, {"situation_id": "bat_need_30_last_3_overs", "situation_name": "Need 30+ off last 3 overs", "situation_type": "batting", "player": "JA Fitzgerald", "attempts": 6, "successes": 4, "raw_pct": 66.67, "shrunk_pct": 30.35, "wilson_ci_lower": 30.0, "wilson_ci_upper": 90.32, "travel_gap": NaN, "team_win_pct": 66.67, "is_ranked": false}, {"situation_id": "bat_need_30_last_3_overs", "situation_name": "Need 30+ off last 3 overs", "situation_type": "batting", "player": "AT Rayudu", "attempts": 13, "successes": 6, "raw_pct": 46.15, "shrunk_pct": 29.81, "wilson_ci_lower": 23.21, "wilson_ci_upper": 70.86, "travel_gap": NaN, "team_win_pct": 46.15, "is_ranked": false}, {"situation_id": "bat_need_30_last_3_overs", "situation_name": "Need 30+ off last 3 overs", "situation_type": "batting", "player": "R Tewatia", "attempts": 19, "successes": 7, "raw_pct": 36.84, "shrunk_pct": 27.09, "wilson_ci_lower": 19.15, "wilson_ci_upper": 58.96, "travel_gap": NaN, "team_win_pct": 36.84, "is_ranked": true}, {"situation_id": "bat_need_30_last_3_overs", "situation_name": "Need 30+ off last 3 overs", "situation_type": "batting", "player": "Ashutosh Sharma", "attempts": 8, "successes": 4, "raw_pct": 50.0, "shrunk_pct": 26.98, "wilson_ci_lower": 21.52, "wilson_ci_upper": 78.48, "travel_gap": NaN, "team_win_pct": 50.0, "is_ranked": false}, {"situation_id": "bat_need_30_last_3_overs", "situation_name": "Need 30+ off last 3 overs", "situation_type": "batting", "player": "KD Karthik", "attempts": 16, "successes": 6, "raw_pct": 37.5, "shrunk_pct": 26.37, "wilson_ci_lower": 18.48, "wilson_ci_upper": 61.36, "travel_gap": NaN, "team_win_pct": 37.5, "is_ranked": true}, {"situation_id": "bat_need_30_last_3_overs", "situation_name": "Need 30+ off last 3 overs", "situation_type": "batting", "player": "JDS Neesham", "attempts": 5, "successes": 3, "raw_pct": 60.0, "shrunk_pct": 25.71, "wilson_ci_lower": 23.07, "wilson_ci_upper": 88.24, "travel_gap": NaN, "team_win_pct": 60.0, "is_ranked": false}, {"situation_id": "bat_need_30_last_3_overs", "situation_name": "Need 30+ off last 3 overs", "situation_type": "batting", "player": "CH Morris", "attempts": 13, "successes": 5, "raw_pct": 38.46, "shrunk_pct": 25.46, "wilson_ci_lower": 17.71, "wilson_ci_upper": 64.48, "travel_gap": NaN, "team_win_pct": 38.46, "is_ranked": false}], "bat_tail_wickets_le_2": [{"situation_id": "bat_tail_wickets_le_2", "situation_name": "Bat with <= 2 wickets in hand", "situation_type": "batting", "player": "AD Russell", "attempts": 6, "successes": 6, "raw_pct": 100.0, "shrunk_pct": 56.07, "wilson_ci_lower": 60.97, "wilson_ci_upper": 100.0, "travel_gap": NaN, "team_win_pct": 0.0, "is_ranked": false}, {"situation_id": "bat_tail_wickets_le_2", "situation_name": "Bat with <= 2 wickets in hand", "situation_type": "batting", "player": "R Shepherd", "attempts": 8, "successes": 7, "raw_pct": 87.5, "shrunk_pct": 55.4, "wilson_ci_lower": 52.91, "wilson_ci_upper": 97.76, "travel_gap": NaN, "team_win_pct": 12.5, "is_ranked": false}, {"situation_id": "bat_tail_wickets_le_2", "situation_name": "Bat with <= 2 wickets in hand", "situation_type": "batting", "player": "Khalid Ahmadi", "attempts": 5, "successes": 5, "raw_pct": 100.0, "shrunk_pct": 53.15, "wilson_ci_lower": 56.55, "wilson_ci_upper": 100.0, "travel_gap": NaN, "team_win_pct": 40.0, "is_ranked": false}, {"situation_id": "bat_tail_wickets_le_2", "situation_name": "Bat with <= 2 wickets in hand", "situation_type": "batting", "player": "PJ Cummins", "attempts": 7, "successes": 6, "raw_pct": 85.71, "shrunk_pct": 52.78, "wilson_ci_lower": 48.69, "wilson_ci_upper": 97.43, "travel_gap": NaN, "team_win_pct": 0.0, "is_ranked": false}, {"situation_id": "bat_tail_wickets_le_2", "situation_name": "Bat with <= 2 wickets in hand", "situation_type": "batting", "player": "BJ McCarthy", "attempts": 11, "successes": 8, "raw_pct": 72.73, "shrunk_pct": 52.25, "wilson_ci_lower": 43.44, "wilson_ci_upper": 90.25, "travel_gap": NaN, "team_win_pct": 0.0, "is_ranked": false}, {"situation_id": "bat_tail_wickets_le_2", "situation_name": "Bat with <= 2 wickets in hand", "situation_type": "batting", "player": "AJ Hosein", "attempts": 10, "successes": 7, "raw_pct": 70.0, "shrunk_pct": 49.86, "wilson_ci_lower": 39.68, "wilson_ci_upper": 89.22, "travel_gap": NaN, "team_win_pct": 10.0, "is_ranked": false}, {"situation_id": "bat_tail_wickets_le_2", "situation_name": "Bat with <= 2 wickets in hand", "situation_type": "batting", "player": "Karan KC", "attempts": 6, "successes": 5, "raw_pct": 83.33, "shrunk_pct": 49.82, "wilson_ci_lower": 43.65, "wilson_ci_upper": 96.99, "travel_gap": NaN, "team_win_pct": 0.0, "is_ranked": false}, {"situation_id": "bat_tail_wickets_le_2", "situation_name": "Bat with <= 2 wickets in hand", "situation_type": "batting", "player": "R Ashwin", "attempts": 9, "successes": 6, "raw_pct": 66.67, "shrunk_pct": 47.22, "wilson_ci_lower": 35.42, "wilson_ci_upper": 87.94, "travel_gap": NaN, "team_win_pct": 0.0, "is_ranked": false}, {"situation_id": "bat_tail_wickets_le_2", "situation_name": "Bat with <= 2 wickets in hand", "situation_type": "batting", "player": "MJ Santner", "attempts": 7, "successes": 5, "raw_pct": 71.43, "shrunk_pct": 46.89, "wilson_ci_lower": 35.89, "wilson_ci_upper": 91.78, "travel_gap": NaN, "team_win_pct": 0.0, "is_ranked": false}, {"situation_id": "bat_tail_wickets_le_2", "situation_name": "Bat with <= 2 wickets in hand", "situation_type": "batting", "player": "PP Chawla", "attempts": 7, "successes": 5, "raw_pct": 71.43, "shrunk_pct": 46.89, "wilson_ci_lower": 35.89, "wilson_ci_upper": 91.78, "travel_gap": NaN, "team_win_pct": 14.29, "is_ranked": false}, {"situation_id": "bat_tail_wickets_le_2", "situation_name": "Bat with <= 2 wickets in hand", "situation_type": "batting", "player": "MRJ Watt", "attempts": 5, "successes": 4, "raw_pct": 80.0, "shrunk_pct": 46.48, "wilson_ci_lower": 37.55, "wilson_ci_upper": 96.38, "travel_gap": NaN, "team_win_pct": 40.0, "is_ranked": false}, {"situation_id": "bat_tail_wickets_le_2", "situation_name": "Bat with <= 2 wickets in hand", "situation_type": "batting", "player": "JE Taylor", "attempts": 5, "successes": 4, "raw_pct": 80.0, "shrunk_pct": 46.48, "wilson_ci_lower": 37.55, "wilson_ci_upper": 96.38, "travel_gap": NaN, "team_win_pct": 0.0, "is_ranked": false}, {"situation_id": "bat_tail_wickets_le_2", "situation_name": "Bat with <= 2 wickets in hand", "situation_type": "batting", "player": "LM Jongwe", "attempts": 5, "successes": 4, "raw_pct": 80.0, "shrunk_pct": 46.48, "wilson_ci_lower": 37.55, "wilson_ci_upper": 96.38, "travel_gap": NaN, "team_win_pct": 20.0, "is_ranked": false}, {"situation_id": "bat_tail_wickets_le_2", "situation_name": "Bat with <= 2 wickets in hand", "situation_type": "batting", "player": "DL Chahar", "attempts": 5, "successes": 4, "raw_pct": 80.0, "shrunk_pct": 46.48, "wilson_ci_lower": 37.55, "wilson_ci_upper": 96.38, "travel_gap": NaN, "team_win_pct": 0.0, "is_ranked": false}, {"situation_id": "bat_tail_wickets_le_2", "situation_name": "Bat with <= 2 wickets in hand", "situation_type": "batting", "player": "MS Dhoni", "attempts": 10, "successes": 6, "raw_pct": 60.0, "shrunk_pct": 44.86, "wilson_ci_lower": 31.27, "wilson_ci_upper": 83.18, "travel_gap": NaN, "team_win_pct": 0.0, "is_ranked": false}], "bat_walk_in_3_down_inside_8": [{"situation_id": "bat_walk_in_3_down_inside_8", "situation_name": "Walk in at 3 down inside 8 overs", "situation_type": "batting", "player": "SE Rutherford", "attempts": 20, "successes": 4, "raw_pct": 20.0, "shrunk_pct": 13.68, "wilson_ci_lower": 8.07, "wilson_ci_upper": 41.6, "travel_gap": NaN, "team_win_pct": 30.0, "is_ranked": true}, {"situation_id": "bat_walk_in_3_down_inside_8", "situation_name": "Walk in at 3 down inside 8 overs", "situation_type": "batting", "player": "DMW Rawlins", "attempts": 15, "successes": 3, "raw_pct": 20.0, "shrunk_pct": 12.42, "wilson_ci_lower": 7.05, "wilson_ci_upper": 45.19, "travel_gap": NaN, "team_win_pct": 46.67, "is_ranked": true}, {"situation_id": "bat_walk_in_3_down_inside_8", "situation_name": "Walk in at 3 down inside 8 overs", "situation_type": "batting", "player": "D Ferreira", "attempts": 8, "successes": 2, "raw_pct": 25.0, "shrunk_pct": 11.69, "wilson_ci_lower": 7.15, "wilson_ci_upper": 59.07, "travel_gap": NaN, "team_win_pct": 12.5, "is_ranked": false}, {"situation_id": "bat_walk_in_3_down_inside_8", "situation_name": "Walk in at 3 down inside 8 overs", "situation_type": "batting", "player": "TP Ura", "attempts": 10, "successes": 2, "raw_pct": 20.0, "shrunk_pct": 10.52, "wilson_ci_lower": 5.67, "wilson_ci_upper": 50.98, "travel_gap": NaN, "team_win_pct": 40.0, "is_ranked": false}, {"situation_id": "bat_walk_in_3_down_inside_8", "situation_name": "Walk in at 3 down inside 8 overs", "situation_type": "batting", "player": "H Singh", "attempts": 23, "successes": 3, "raw_pct": 13.04, "shrunk_pct": 9.41, "wilson_ci_lower": 4.54, "wilson_ci_upper": 32.13, "travel_gap": NaN, "team_win_pct": 56.52, "is_ranked": true}, {"situation_id": "bat_walk_in_3_down_inside_8", "situation_name": "Walk in at 3 down inside 8 overs", "situation_type": "batting", "player": "Fayaz Khan", "attempts": 5, "successes": 1, "raw_pct": 20.0, "shrunk_pct": 7.36, "wilson_ci_lower": 3.62, "wilson_ci_upper": 62.45, "travel_gap": NaN, "team_win_pct": 40.0, "is_ranked": false}, {"situation_id": "bat_walk_in_3_down_inside_8", "situation_name": "Walk in at 3 down inside 8 overs", "situation_type": "batting", "player": "TB Robinson", "attempts": 5, "successes": 1, "raw_pct": 20.0, "shrunk_pct": 7.36, "wilson_ci_lower": 3.62, "wilson_ci_upper": 62.45, "travel_gap": NaN, "team_win_pct": 40.0, "is_ranked": false}, {"situation_id": "bat_walk_in_3_down_inside_8", "situation_name": "Walk in at 3 down inside 8 overs", "situation_type": "batting", "player": "R Davson", "attempts": 5, "successes": 1, "raw_pct": 20.0, "shrunk_pct": 7.36, "wilson_ci_lower": 3.62, "wilson_ci_upper": 62.45, "travel_gap": NaN, "team_win_pct": 60.0, "is_ranked": false}, {"situation_id": "bat_walk_in_3_down_inside_8", "situation_name": "Walk in at 3 down inside 8 overs", "situation_type": "batting", "player": "Sahil Chauhan", "attempts": 5, "successes": 1, "raw_pct": 20.0, "shrunk_pct": 7.36, "wilson_ci_lower": 3.62, "wilson_ci_upper": 62.45, "travel_gap": NaN, "team_win_pct": 60.0, "is_ranked": false}, {"situation_id": "bat_walk_in_3_down_inside_8", "situation_name": "Walk in at 3 down inside 8 overs", "situation_type": "batting", "player": "D Johnson", "attempts": 5, "successes": 1, "raw_pct": 20.0, "shrunk_pct": 7.36, "wilson_ci_lower": 3.62, "wilson_ci_upper": 62.45, "travel_gap": NaN, "team_win_pct": 40.0, "is_ranked": false}, {"situation_id": "bat_walk_in_3_down_inside_8", "situation_name": "Walk in at 3 down inside 8 overs", "situation_type": "batting", "player": "Zada Sher", "attempts": 6, "successes": 1, "raw_pct": 16.67, "shrunk_pct": 6.9, "wilson_ci_lower": 3.01, "wilson_ci_upper": 56.35, "travel_gap": NaN, "team_win_pct": 16.67, "is_ranked": false}, {"situation_id": "bat_walk_in_3_down_inside_8", "situation_name": "Walk in at 3 down inside 8 overs", "situation_type": "batting", "player": "Zeeshan Kukikhel", "attempts": 6, "successes": 1, "raw_pct": 16.67, "shrunk_pct": 6.9, "wilson_ci_lower": 3.01, "wilson_ci_upper": 56.35, "travel_gap": NaN, "team_win_pct": 16.67, "is_ranked": false}, {"situation_id": "bat_walk_in_3_down_inside_8", "situation_name": "Walk in at 3 down inside 8 overs", "situation_type": "batting", "player": "DR Smith", "attempts": 7, "successes": 1, "raw_pct": 14.29, "shrunk_pct": 6.49, "wilson_ci_lower": 2.57, "wilson_ci_upper": 51.31, "travel_gap": NaN, "team_win_pct": 14.29, "is_ranked": false}, {"situation_id": "bat_walk_in_3_down_inside_8", "situation_name": "Walk in at 3 down inside 8 overs", "situation_type": "batting", "player": "MS Wade", "attempts": 8, "successes": 1, "raw_pct": 12.5, "shrunk_pct": 6.13, "wilson_ci_lower": 2.24, "wilson_ci_upper": 47.09, "travel_gap": NaN, "team_win_pct": 12.5, "is_ranked": false}, {"situation_id": "bat_walk_in_3_down_inside_8", "situation_name": "Walk in at 3 down inside 8 overs", "situation_type": "batting", "player": "R Sandaruwan", "attempts": 8, "successes": 1, "raw_pct": 12.5, "shrunk_pct": 6.13, "wilson_ci_lower": 2.24, "wilson_ci_upper": 47.09, "travel_gap": NaN, "team_win_pct": 25.0, "is_ranked": false}], "bowl_death_vs_set_batter": [{"situation_id": "bowl_death_vs_set_batter", "situation_name": "Death overs vs set batter", "situation_type": "bowling", "player": "P Aho", "attempts": 24, "successes": 23, "raw_pct": 95.83, "shrunk_pct": 87.94, "wilson_ci_lower": 79.76, "wilson_ci_upper": 99.26, "travel_gap": NaN, "team_win_pct": 33.33, "is_ranked": true}, {"situation_id": "bowl_death_vs_set_batter", "situation_name": "Death overs vs set batter", "situation_type": "bowling", "player": "Habib Khan", "attempts": 15, "successes": 15, "raw_pct": 100.0, "shrunk_pct": 87.59, "wilson_ci_lower": 79.61, "wilson_ci_upper": 100.0, "travel_gap": NaN, "team_win_pct": 46.67, "is_ranked": true}, {"situation_id": "bowl_death_vs_set_batter", "situation_name": "Death overs vs set batter", "situation_type": "bowling", "player": "WB Rankin", "attempts": 15, "successes": 15, "raw_pct": 100.0, "shrunk_pct": 87.59, "wilson_ci_lower": 79.61, "wilson_ci_upper": 100.0, "travel_gap": NaN, "team_win_pct": 40.0, "is_ranked": true}, {"situation_id": "bowl_death_vs_set_batter", "situation_name": "Death overs vs set batter", "situation_type": "bowling", "player": "SA Ahmad", "attempts": 23, "successes": 22, "raw_pct": 95.65, "shrunk_pct": 87.57, "wilson_ci_lower": 79.01, "wilson_ci_upper": 99.23, "travel_gap": NaN, "team_win_pct": 65.22, "is_ranked": true}, {"situation_id": "bowl_death_vs_set_batter", "situation_name": "Death overs vs set batter", "situation_type": "bowling", "player": "Mohammad Naveed", "attempts": 14, "successes": 14, "raw_pct": 100.0, "shrunk_pct": 87.08, "wilson_ci_lower": 78.47, "wilson_ci_upper": 100.0, "travel_gap": NaN, "team_win_pct": 71.43, "is_ranked": false}, {"situation_id": "bowl_death_vs_set_batter", "situation_name": "Death overs vs set batter", "situation_type": "bowling", "player": "Atif Mehmood", "attempts": 14, "successes": 14, "raw_pct": 100.0, "shrunk_pct": 87.08, "wilson_ci_lower": 78.47, "wilson_ci_upper": 100.0, "travel_gap": NaN, "team_win_pct": 71.43, "is_ranked": false}, {"situation_id": "bowl_death_vs_set_batter", "situation_name": "Death overs vs set batter", "situation_type": "bowling", "player": "SC Williams", "attempts": 14, "successes": 14, "raw_pct": 100.0, "shrunk_pct": 87.08, "wilson_ci_lower": 78.47, "wilson_ci_upper": 100.0, "travel_gap": NaN, "team_win_pct": 42.86, "is_ranked": false}, {"situation_id": "bowl_death_vs_set_batter", "situation_name": "Death overs vs set batter", "situation_type": "bowling", "player": "AC Agar", "attempts": 14, "successes": 14, "raw_pct": 100.0, "shrunk_pct": 87.08, "wilson_ci_lower": 78.47, "wilson_ci_upper": 100.0, "travel_gap": NaN, "team_win_pct": 57.14, "is_ranked": false}, {"situation_id": "bowl_death_vs_set_batter", "situation_name": "Death overs vs set batter", "situation_type": "bowling", "player": "H Rathod", "attempts": 12, "successes": 12, "raw_pct": 100.0, "shrunk_pct": 85.9, "wilson_ci_lower": 75.75, "wilson_ci_upper": 100.0, "travel_gap": NaN, "team_win_pct": 25.0, "is_ranked": false}, {"situation_id": "bowl_death_vs_set_batter", "situation_name": "Death overs vs set batter", "situation_type": "bowling", "player": "R Hashu", "attempts": 18, "successes": 17, "raw_pct": 94.44, "shrunk_pct": 85.35, "wilson_ci_lower": 74.24, "wilson_ci_upper": 99.01, "travel_gap": NaN, "team_win_pct": 77.78, "is_ranked": true}, {"situation_id": "bowl_death_vs_set_batter", "situation_name": "Death overs vs set batter", "situation_type": "bowling", "player": "Muhammad Amir", "attempts": 17, "successes": 16, "raw_pct": 94.12, "shrunk_pct": 84.81, "wilson_ci_lower": 73.02, "wilson_ci_upper": 98.95, "travel_gap": NaN, "team_win_pct": 58.82, "is_ranked": true}, {"situation_id": "bowl_death_vs_set_batter", "situation_name": "Death overs vs set batter", "situation_type": "bowling", "player": "S Ravichandran", "attempts": 23, "successes": 21, "raw_pct": 91.3, "shrunk_pct": 84.54, "wilson_ci_lower": 73.2, "wilson_ci_upper": 97.58, "travel_gap": NaN, "team_win_pct": 47.83, "is_ranked": true}, {"situation_id": "bowl_death_vs_set_batter", "situation_name": "Death overs vs set batter", "situation_type": "bowling", "player": "N Madziva", "attempts": 10, "successes": 10, "raw_pct": 100.0, "shrunk_pct": 84.49, "wilson_ci_lower": 72.25, "wilson_ci_upper": 100.0, "travel_gap": NaN, "team_win_pct": 50.0, "is_ranked": false}, {"situation_id": "bowl_death_vs_set_batter", "situation_name": "Death overs vs set batter", "situation_type": "bowling", "player": "K Juma", "attempts": 10, "successes": 10, "raw_pct": 100.0, "shrunk_pct": 84.49, "wilson_ci_lower": 72.25, "wilson_ci_upper": 100.0, "travel_gap": NaN, "team_win_pct": 70.0, "is_ranked": false}, {"situation_id": "bowl_death_vs_set_batter", "situation_name": "Death overs vs set batter", "situation_type": "bowling", "player": "Virandeep Singh", "attempts": 47, "successes": 41, "raw_pct": 87.23, "shrunk_pct": 84.03, "wilson_ci_lower": 74.83, "wilson_ci_upper": 94.02, "travel_gap": NaN, "team_win_pct": 53.19, "is_ranked": true}], "bowl_defend_11_last_over": [{"situation_id": "bowl_defend_11_last_over", "situation_name": "Defend 11 in last over", "situation_type": "bowling", "player": "M Pathirana", "attempts": 5, "successes": 5, "raw_pct": 100.0, "shrunk_pct": 78.89, "wilson_ci_lower": 56.55, "wilson_ci_upper": 100.0, "travel_gap": NaN, "team_win_pct": 20.0, "is_ranked": false}, {"situation_id": "bowl_defend_11_last_over", "situation_name": "Defend 11 in last over", "situation_type": "bowling", "player": "P Kumar", "attempts": 5, "successes": 5, "raw_pct": 100.0, "shrunk_pct": 78.89, "wilson_ci_lower": 56.55, "wilson_ci_upper": 100.0, "travel_gap": NaN, "team_win_pct": 40.0, "is_ranked": false}, {"situation_id": "bowl_defend_11_last_over", "situation_name": "Defend 11 in last over", "situation_type": "bowling", "player": "SL Malinga", "attempts": 9, "successes": 8, "raw_pct": 88.89, "shrunk_pct": 78.07, "wilson_ci_lower": 56.5, "wilson_ci_upper": 98.01, "travel_gap": NaN, "team_win_pct": 55.56, "is_ranked": false}, {"situation_id": "bowl_defend_11_last_over", "situation_name": "Defend 11 in last over", "situation_type": "bowling", "player": "SM Sharif", "attempts": 11, "successes": 9, "raw_pct": 81.82, "shrunk_pct": 75.4, "wilson_ci_lower": 52.3, "wilson_ci_upper": 94.86, "travel_gap": NaN, "team_win_pct": 45.45, "is_ranked": false}, {"situation_id": "bowl_defend_11_last_over", "situation_name": "Defend 11 in last over", "situation_type": "bowling", "player": "NLTC Perera", "attempts": 10, "successes": 8, "raw_pct": 80.0, "shrunk_pct": 74.17, "wilson_ci_lower": 49.02, "wilson_ci_upper": 94.33, "travel_gap": NaN, "team_win_pct": 20.0, "is_ranked": false}, {"situation_id": "bowl_defend_11_last_over", "situation_name": "Defend 11 in last over", "situation_type": "bowling", "player": "MM Sharma", "attempts": 6, "successes": 5, "raw_pct": 83.33, "shrunk_pct": 73.96, "wilson_ci_lower": 43.65, "wilson_ci_upper": 96.99, "travel_gap": NaN, "team_win_pct": 50.0, "is_ranked": false}, {"situation_id": "bowl_defend_11_last_over", "situation_name": "Defend 11 in last over", "situation_type": "bowling", "player": "HH Pandya", "attempts": 6, "successes": 5, "raw_pct": 83.33, "shrunk_pct": 73.96, "wilson_ci_lower": 43.65, "wilson_ci_upper": 96.99, "travel_gap": NaN, "team_win_pct": 50.0, "is_ranked": false}, {"situation_id": "bowl_defend_11_last_over", "situation_name": "Defend 11 in last over", "situation_type": "bowling", "player": "SM Curran", "attempts": 6, "successes": 5, "raw_pct": 83.33, "shrunk_pct": 73.96, "wilson_ci_lower": 43.65, "wilson_ci_upper": 96.99, "travel_gap": NaN, "team_win_pct": 66.67, "is_ranked": false}, {"situation_id": "bowl_defend_11_last_over", "situation_name": "Defend 11 in last over", "situation_type": "bowling", "player": "WD Parnell", "attempts": 6, "successes": 5, "raw_pct": 83.33, "shrunk_pct": 73.96, "wilson_ci_lower": 43.65, "wilson_ci_upper": 96.99, "travel_gap": NaN, "team_win_pct": 33.33, "is_ranked": false}, {"situation_id": "bowl_defend_11_last_over", "situation_name": "Defend 11 in last over", "situation_type": "bowling", "player": "MA Starc", "attempts": 5, "successes": 4, "raw_pct": 80.0, "shrunk_pct": 72.22, "wilson_ci_lower": 37.55, "wilson_ci_upper": 96.38, "travel_gap": NaN, "team_win_pct": 40.0, "is_ranked": false}, {"situation_id": "bowl_defend_11_last_over", "situation_name": "Defend 11 in last over", "situation_type": "bowling", "player": "PP Chawla", "attempts": 5, "successes": 4, "raw_pct": 80.0, "shrunk_pct": 72.22, "wilson_ci_lower": 37.55, "wilson_ci_upper": 96.38, "travel_gap": NaN, "team_win_pct": 20.0, "is_ranked": false}, {"situation_id": "bowl_defend_11_last_over", "situation_name": "Defend 11 in last over", "situation_type": "bowling", "player": "IO Okpe", "attempts": 5, "successes": 4, "raw_pct": 80.0, "shrunk_pct": 72.22, "wilson_ci_lower": 37.55, "wilson_ci_upper": 96.38, "travel_gap": NaN, "team_win_pct": 20.0, "is_ranked": false}, {"situation_id": "bowl_defend_11_last_over", "situation_name": "Defend 11 in last over", "situation_type": "bowling", "player": "SR Watson", "attempts": 8, "successes": 6, "raw_pct": 75.0, "shrunk_pct": 71.29, "wilson_ci_lower": 40.93, "wilson_ci_upper": 92.85, "travel_gap": NaN, "team_win_pct": 25.0, "is_ranked": false}, {"situation_id": "bowl_defend_11_last_over", "situation_name": "Defend 11 in last over", "situation_type": "bowling", "player": "R Vinay Kumar", "attempts": 13, "successes": 9, "raw_pct": 69.23, "shrunk_pct": 68.84, "wilson_ci_lower": 42.37, "wilson_ci_upper": 87.32, "travel_gap": NaN, "team_win_pct": 30.77, "is_ranked": false}, {"situation_id": "bowl_defend_11_last_over", "situation_name": "Defend 11 in last over", "situation_type": "bowling", "player": "AD Mathews", "attempts": 6, "successes": 4, "raw_pct": 66.67, "shrunk_pct": 67.71, "wilson_ci_lower": 30.0, "wilson_ci_upper": 90.32, "travel_gap": NaN, "team_win_pct": 16.67, "is_ranked": false}], "bowl_defend_20_last_2_overs": [{"situation_id": "bowl_defend_20_last_2_overs", "situation_name": "Defend 20 off last 2 overs", "situation_type": "bowling", "player": "CW Perchard", "attempts": 5, "successes": 4, "raw_pct": 80.0, "shrunk_pct": 47.95, "wilson_ci_lower": 37.55, "wilson_ci_upper": 96.38, "travel_gap": NaN, "team_win_pct": 80.0, "is_ranked": false}, {"situation_id": "bowl_defend_20_last_2_overs", "situation_name": "Defend 20 off last 2 overs", "situation_type": "bowling", "player": "DJ Bravo", "attempts": 26, "successes": 14, "raw_pct": 53.85, "shrunk_pct": 47.76, "wilson_ci_lower": 35.46, "wilson_ci_upper": 71.24, "travel_gap": NaN, "team_win_pct": 53.85, "is_ranked": true}, {"situation_id": "bowl_defend_20_last_2_overs", "situation_name": "Defend 20 off last 2 overs", "situation_type": "bowling", "player": "LM Jongwe", "attempts": 8, "successes": 5, "raw_pct": 62.5, "shrunk_pct": 45.51, "wilson_ci_lower": 30.57, "wilson_ci_upper": 86.32, "travel_gap": NaN, "team_win_pct": 62.5, "is_ranked": false}, {"situation_id": "bowl_defend_20_last_2_overs", "situation_name": "Defend 20 off last 2 overs", "situation_type": "bowling", "player": "MR Adair", "attempts": 8, "successes": 5, "raw_pct": 62.5, "shrunk_pct": 45.51, "wilson_ci_lower": 30.57, "wilson_ci_upper": 86.32, "travel_gap": NaN, "team_win_pct": 62.5, "is_ranked": false}, {"situation_id": "bowl_defend_20_last_2_overs", "situation_name": "Defend 20 off last 2 overs", "situation_type": "bowling", "player": "Ehsan Khan", "attempts": 8, "successes": 5, "raw_pct": 62.5, "shrunk_pct": 45.51, "wilson_ci_lower": 30.57, "wilson_ci_upper": 86.32, "travel_gap": NaN, "team_win_pct": 62.5, "is_ranked": false}, {"situation_id": "bowl_defend_20_last_2_overs", "situation_name": "Defend 20 off last 2 overs", "situation_type": "bowling", "player": "A Nehra", "attempts": 8, "successes": 5, "raw_pct": 62.5, "shrunk_pct": 45.51, "wilson_ci_lower": 30.57, "wilson_ci_upper": 86.32, "travel_gap": NaN, "team_win_pct": 62.5, "is_ranked": false}, {"situation_id": "bowl_defend_20_last_2_overs", "situation_name": "Defend 20 off last 2 overs", "situation_type": "bowling", "player": "Bilal Hassun", "attempts": 6, "successes": 4, "raw_pct": 66.67, "shrunk_pct": 44.95, "wilson_ci_lower": 30.0, "wilson_ci_upper": 90.32, "travel_gap": NaN, "team_win_pct": 66.67, "is_ranked": false}, {"situation_id": "bowl_defend_20_last_2_overs", "situation_name": "Defend 20 off last 2 overs", "situation_type": "bowling", "player": "MM Patel", "attempts": 6, "successes": 4, "raw_pct": 66.67, "shrunk_pct": 44.95, "wilson_ci_lower": 30.0, "wilson_ci_upper": 90.32, "travel_gap": NaN, "team_win_pct": 66.67, "is_ranked": false}, {"situation_id": "bowl_defend_20_last_2_overs", "situation_name": "Defend 20 off last 2 overs", "situation_type": "bowling", "player": "Saeed Ajmal", "attempts": 6, "successes": 4, "raw_pct": 66.67, "shrunk_pct": 44.95, "wilson_ci_lower": 30.0, "wilson_ci_upper": 90.32, "travel_gap": NaN, "team_win_pct": 66.67, "is_ranked": false}, {"situation_id": "bowl_defend_20_last_2_overs", "situation_name": "Defend 20 off last 2 overs", "situation_type": "bowling", "player": "JA Duffy", "attempts": 6, "successes": 4, "raw_pct": 66.67, "shrunk_pct": 44.95, "wilson_ci_lower": 30.0, "wilson_ci_upper": 90.32, "travel_gap": NaN, "team_win_pct": 66.67, "is_ranked": false}, {"situation_id": "bowl_defend_20_last_2_overs", "situation_name": "Defend 20 off last 2 overs", "situation_type": "bowling", "player": "CJ Jordan", "attempts": 15, "successes": 8, "raw_pct": 53.33, "shrunk_pct": 44.77, "wilson_ci_lower": 30.12, "wilson_ci_upper": 75.19, "travel_gap": NaN, "team_win_pct": 53.33, "is_ranked": true}, {"situation_id": "bowl_defend_20_last_2_overs", "situation_name": "Defend 20 off last 2 overs", "situation_type": "bowling", "player": "P Kumar", "attempts": 13, "successes": 7, "raw_pct": 53.85, "shrunk_pct": 44.31, "wilson_ci_lower": 29.14, "wilson_ci_upper": 76.79, "travel_gap": NaN, "team_win_pct": 53.85, "is_ranked": false}, {"situation_id": "bowl_defend_20_last_2_overs", "situation_name": "Defend 20 off last 2 overs", "situation_type": "bowling", "player": "BA Stokes", "attempts": 7, "successes": 4, "raw_pct": 57.14, "shrunk_pct": 42.31, "wilson_ci_lower": 25.05, "wilson_ci_upper": 84.18, "travel_gap": NaN, "team_win_pct": 57.14, "is_ranked": false}, {"situation_id": "bowl_defend_20_last_2_overs", "situation_name": "Defend 20 off last 2 overs", "situation_type": "bowling", "player": "Rizwan Butt", "attempts": 7, "successes": 4, "raw_pct": 57.14, "shrunk_pct": 42.31, "wilson_ci_lower": 25.05, "wilson_ci_upper": 84.18, "travel_gap": NaN, "team_win_pct": 57.14, "is_ranked": false}, {"situation_id": "bowl_defend_20_last_2_overs", "situation_name": "Defend 20 off last 2 overs", "situation_type": "bowling", "player": "MJ Henry", "attempts": 5, "successes": 3, "raw_pct": 60.0, "shrunk_pct": 41.28, "wilson_ci_lower": 23.07, "wilson_ci_upper": 88.24, "travel_gap": NaN, "team_win_pct": 60.0, "is_ranked": false}], "bowl_defend_6_last_3": [{"situation_id": "bowl_defend_6_last_3", "situation_name": "Defend 6 off last 3 balls", "situation_type": "bowling", "player": "Avesh Khan", "attempts": 5, "successes": 3, "raw_pct": 60.0, "shrunk_pct": 50.69, "wilson_ci_lower": 23.07, "wilson_ci_upper": 88.24, "travel_gap": NaN, "team_win_pct": 20.0, "is_ranked": false}, {"situation_id": "bowl_defend_6_last_3", "situation_name": "Defend 6 off last 3 balls", "situation_type": "bowling", "player": "IK Pathan", "attempts": 9, "successes": 5, "raw_pct": 55.56, "shrunk_pct": 50.54, "wilson_ci_lower": 26.67, "wilson_ci_upper": 81.12, "travel_gap": NaN, "team_win_pct": 11.11, "is_ranked": false}, {"situation_id": "bowl_defend_6_last_3", "situation_name": "Defend 6 off last 3 balls", "situation_type": "bowling", "player": "K Rabada", "attempts": 6, "successes": 3, "raw_pct": 50.0, "shrunk_pct": 47.52, "wilson_ci_lower": 18.76, "wilson_ci_upper": 81.24, "travel_gap": NaN, "team_win_pct": 16.67, "is_ranked": false}, {"situation_id": "bowl_defend_6_last_3", "situation_name": "Defend 6 off last 3 balls", "situation_type": "bowling", "player": "NLTC Perera", "attempts": 6, "successes": 3, "raw_pct": 50.0, "shrunk_pct": 47.52, "wilson_ci_lower": 18.76, "wilson_ci_upper": 81.24, "travel_gap": NaN, "team_win_pct": 16.67, "is_ranked": false}, {"situation_id": "bowl_defend_6_last_3", "situation_name": "Defend 6 off last 3 balls", "situation_type": "bowling", "player": "SL Malinga", "attempts": 5, "successes": 2, "raw_pct": 40.0, "shrunk_pct": 44.02, "wilson_ci_lower": 11.76, "wilson_ci_upper": 76.93, "travel_gap": NaN, "team_win_pct": 60.0, "is_ranked": false}, {"situation_id": "bowl_defend_6_last_3", "situation_name": "Defend 6 off last 3 balls", "situation_type": "bowling", "player": "S Kaul", "attempts": 5, "successes": 2, "raw_pct": 40.0, "shrunk_pct": 44.02, "wilson_ci_lower": 11.76, "wilson_ci_upper": 76.93, "travel_gap": NaN, "team_win_pct": 20.0, "is_ranked": false}, {"situation_id": "bowl_defend_6_last_3", "situation_name": "Defend 6 off last 3 balls", "situation_type": "bowling", "player": "Arshdeep Singh", "attempts": 5, "successes": 2, "raw_pct": 40.0, "shrunk_pct": 44.02, "wilson_ci_lower": 11.76, "wilson_ci_upper": 76.93, "travel_gap": NaN, "team_win_pct": 20.0, "is_ranked": false}, {"situation_id": "bowl_defend_6_last_3", "situation_name": "Defend 6 off last 3 balls", "situation_type": "bowling", "player": "R Vinay Kumar", "attempts": 8, "successes": 3, "raw_pct": 37.5, "shrunk_pct": 42.24, "wilson_ci_lower": 13.68, "wilson_ci_upper": 69.43, "travel_gap": NaN, "team_win_pct": 25.0, "is_ranked": false}, {"situation_id": "bowl_defend_6_last_3", "situation_name": "Defend 6 off last 3 balls", "situation_type": "bowling", "player": "MP Stoinis", "attempts": 6, "successes": 2, "raw_pct": 33.33, "shrunk_pct": 41.27, "wilson_ci_lower": 9.68, "wilson_ci_upper": 70.0, "travel_gap": NaN, "team_win_pct": 16.67, "is_ranked": false}, {"situation_id": "bowl_defend_6_last_3", "situation_name": "Defend 6 off last 3 balls", "situation_type": "bowling", "player": "TG Southee", "attempts": 6, "successes": 2, "raw_pct": 33.33, "shrunk_pct": 41.27, "wilson_ci_lower": 9.68, "wilson_ci_upper": 70.0, "travel_gap": NaN, "team_win_pct": 33.33, "is_ranked": false}, {"situation_id": "bowl_defend_6_last_3", "situation_name": "Defend 6 off last 3 balls", "situation_type": "bowling", "player": "B Kumar", "attempts": 9, "successes": 3, "raw_pct": 33.33, "shrunk_pct": 40.02, "wilson_ci_lower": 12.06, "wilson_ci_upper": 64.58, "travel_gap": NaN, "team_win_pct": 44.44, "is_ranked": false}, {"situation_id": "bowl_defend_6_last_3", "situation_name": "Defend 6 off last 3 balls", "situation_type": "bowling", "player": "SR Watson", "attempts": 7, "successes": 2, "raw_pct": 28.57, "shrunk_pct": 38.84, "wilson_ci_lower": 8.22, "wilson_ci_upper": 64.11, "travel_gap": NaN, "team_win_pct": 14.29, "is_ranked": false}, {"situation_id": "bowl_defend_6_last_3", "situation_name": "Defend 6 off last 3 balls", "situation_type": "bowling", "player": "DJ Bravo", "attempts": 8, "successes": 2, "raw_pct": 25.0, "shrunk_pct": 36.68, "wilson_ci_lower": 7.15, "wilson_ci_upper": 59.07, "travel_gap": NaN, "team_win_pct": 62.5, "is_ranked": false}, {"situation_id": "bowl_defend_6_last_3", "situation_name": "Defend 6 off last 3 balls", "situation_type": "bowling", "player": "JD Unadkat", "attempts": 6, "successes": 1, "raw_pct": 16.67, "shrunk_pct": 35.02, "wilson_ci_lower": 3.01, "wilson_ci_upper": 56.35, "travel_gap": NaN, "team_win_pct": 50.0, "is_ranked": false}, {"situation_id": "bowl_defend_6_last_3", "situation_name": "Defend 6 off last 3 balls", "situation_type": "bowling", "player": "TK Curran", "attempts": 5, "successes": 0, "raw_pct": 0.0, "shrunk_pct": 30.69, "wilson_ci_lower": 0.0, "wilson_ci_upper": 43.45, "travel_gap": NaN, "team_win_pct": 60.0, "is_ranked": false}], "bowl_first_over_powerplay": [{"situation_id": "bowl_first_over_powerplay", "situation_name": "First over of Powerplay", "situation_type": "bowling", "player": "D Klein", "attempts": 17, "successes": 17, "raw_pct": 100.0, "shrunk_pct": 86.59, "wilson_ci_lower": 81.57, "wilson_ci_upper": 100.0, "travel_gap": NaN, "team_win_pct": 47.06, "is_ranked": true}, {"situation_id": "bowl_first_over_powerplay", "situation_name": "First over of Powerplay", "situation_type": "bowling", "player": "C Pengkumta", "attempts": 11, "successes": 11, "raw_pct": 100.0, "shrunk_pct": 82.76, "wilson_ci_lower": 74.12, "wilson_ci_upper": 100.0, "travel_gap": NaN, "team_win_pct": 27.27, "is_ranked": false}, {"situation_id": "bowl_first_over_powerplay", "situation_name": "First over of Powerplay", "situation_type": "bowling", "player": "Bilal Khan", "attempts": 68, "successes": 57, "raw_pct": 83.82, "shrunk_pct": 81.26, "wilson_ci_lower": 73.31, "wilson_ci_upper": 90.72, "travel_gap": 9.8, "team_win_pct": 47.06, "is_ranked": true}, {"situation_id": "bowl_first_over_powerplay", "situation_name": "First over of Powerplay", "situation_type": "bowling", "player": "C Hinze", "attempts": 9, "successes": 9, "raw_pct": 100.0, "shrunk_pct": 80.95, "wilson_ci_lower": 70.09, "wilson_ci_upper": 100.0, "travel_gap": NaN, "team_win_pct": 44.44, "is_ranked": false}, {"situation_id": "bowl_first_over_powerplay", "situation_name": "First over of Powerplay", "situation_type": "bowling", "player": "C Udekwe", "attempts": 9, "successes": 9, "raw_pct": 100.0, "shrunk_pct": 80.95, "wilson_ci_lower": 70.09, "wilson_ci_upper": 100.0, "travel_gap": NaN, "team_win_pct": 77.78, "is_ranked": false}, {"situation_id": "bowl_first_over_powerplay", "situation_name": "First over of Powerplay", "situation_type": "bowling", "player": "J Little", "attempts": 14, "successes": 13, "raw_pct": 92.86, "shrunk_pct": 80.75, "wilson_ci_lower": 68.53, "wilson_ci_upper": 98.73, "travel_gap": NaN, "team_win_pct": 28.57, "is_ranked": false}, {"situation_id": "bowl_first_over_powerplay", "situation_name": "First over of Powerplay", "situation_type": "bowling", "player": "MA Leask", "attempts": 7, "successes": 7, "raw_pct": 100.0, "shrunk_pct": 78.71, "wilson_ci_lower": 64.57, "wilson_ci_upper": 100.0, "travel_gap": NaN, "team_win_pct": 57.14, "is_ranked": false}, {"situation_id": "bowl_first_over_powerplay", "situation_name": "First over of Powerplay", "situation_type": "bowling", "player": "K Santokie", "attempts": 7, "successes": 7, "raw_pct": 100.0, "shrunk_pct": 78.71, "wilson_ci_lower": 64.57, "wilson_ci_upper": 100.0, "travel_gap": NaN, "team_win_pct": 57.14, "is_ranked": false}, {"situation_id": "bowl_first_over_powerplay", "situation_name": "First over of Powerplay", "situation_type": "bowling", "player": "Tanzim Hasan Sakib", "attempts": 7, "successes": 7, "raw_pct": 100.0, "shrunk_pct": 78.71, "wilson_ci_lower": 64.57, "wilson_ci_upper": 100.0, "travel_gap": NaN, "team_win_pct": 57.14, "is_ranked": false}, {"situation_id": "bowl_first_over_powerplay", "situation_name": "First over of Powerplay", "situation_type": "bowling", "player": "Saqib Anwar", "attempts": 7, "successes": 7, "raw_pct": 100.0, "shrunk_pct": 78.71, "wilson_ci_lower": 64.57, "wilson_ci_upper": 100.0, "travel_gap": NaN, "team_win_pct": 42.86, "is_ranked": false}, {"situation_id": "bowl_first_over_powerplay", "situation_name": "First over of Powerplay", "situation_type": "bowling", "player": "Pratik Singh Bais", "attempts": 25, "successes": 21, "raw_pct": 84.0, "shrunk_pct": 78.23, "wilson_ci_lower": 65.35, "wilson_ci_upper": 93.6, "travel_gap": NaN, "team_win_pct": 44.0, "is_ranked": true}, {"situation_id": "bowl_first_over_powerplay", "situation_name": "First over of Powerplay", "situation_type": "bowling", "player": "AC Thomas", "attempts": 11, "successes": 10, "raw_pct": 90.91, "shrunk_pct": 78.0, "wilson_ci_lower": 62.26, "wilson_ci_upper": 98.38, "travel_gap": NaN, "team_win_pct": 27.27, "is_ranked": false}, {"situation_id": "bowl_first_over_powerplay", "situation_name": "First over of Powerplay", "situation_type": "bowling", "player": "B Shikongo", "attempts": 11, "successes": 10, "raw_pct": 90.91, "shrunk_pct": 78.0, "wilson_ci_lower": 62.26, "wilson_ci_upper": 98.38, "travel_gap": NaN, "team_win_pct": 63.64, "is_ranked": false}, {"situation_id": "bowl_first_over_powerplay", "situation_name": "First over of Powerplay", "situation_type": "bowling", "player": "E Sebareme", "attempts": 6, "successes": 6, "raw_pct": 100.0, "shrunk_pct": 77.38, "wilson_ci_lower": 60.97, "wilson_ci_upper": 100.0, "travel_gap": NaN, "team_win_pct": 16.67, "is_ranked": false}, {"situation_id": "bowl_first_over_powerplay", "situation_name": "First over of Powerplay", "situation_type": "bowling", "player": "Junaid Siddique (2)", "attempts": 6, "successes": 6, "raw_pct": 100.0, "shrunk_pct": 77.38, "wilson_ci_lower": 60.97, "wilson_ci_upper": 100.0, "travel_gap": NaN, "team_win_pct": 50.0, "is_ranked": false}], "bowl_middle_rrr_under_8": [{"situation_id": "bowl_middle_rrr_under_8", "situation_name": "Middle overs when RRR under 8", "situation_type": "bowling", "player": "S Ravichandran", "attempts": 36, "successes": 33, "raw_pct": 91.67, "shrunk_pct": 84.45, "wilson_ci_lower": 78.17, "wilson_ci_upper": 97.13, "travel_gap": NaN, "team_win_pct": 52.78, "is_ranked": true}, {"situation_id": "bowl_middle_rrr_under_8", "situation_name": "Middle overs when RRR under 8", "situation_type": "bowling", "player": "Namgay Thinley", "attempts": 24, "successes": 22, "raw_pct": 91.67, "shrunk_pct": 81.9, "wilson_ci_lower": 74.15, "wilson_ci_upper": 97.68, "travel_gap": NaN, "team_win_pct": 45.83, "is_ranked": true}, {"situation_id": "bowl_middle_rrr_under_8", "situation_name": "Middle overs when RRR under 8", "situation_type": "bowling", "player": "Vraj Patel", "attempts": 29, "successes": 26, "raw_pct": 89.66, "shrunk_pct": 81.65, "wilson_ci_lower": 73.61, "wilson_ci_upper": 96.42, "travel_gap": NaN, "team_win_pct": 17.24, "is_ranked": true}, {"situation_id": "bowl_middle_rrr_under_8", "situation_name": "Middle overs when RRR under 8", "situation_type": "bowling", "player": "S Yeshi", "attempts": 27, "successes": 24, "raw_pct": 88.89, "shrunk_pct": 80.66, "wilson_ci_lower": 71.94, "wilson_ci_upper": 96.15, "travel_gap": NaN, "team_win_pct": 40.74, "is_ranked": true}, {"situation_id": "bowl_middle_rrr_under_8", "situation_name": "Middle overs when RRR under 8", "situation_type": "bowling", "player": "K Hinds", "attempts": 26, "successes": 23, "raw_pct": 88.46, "shrunk_pct": 80.12, "wilson_ci_lower": 71.02, "wilson_ci_upper": 96.0, "travel_gap": NaN, "team_win_pct": 73.08, "is_ranked": true}, {"situation_id": "bowl_middle_rrr_under_8", "situation_name": "Middle overs when RRR under 8", "situation_type": "bowling", "player": "J Kariko", "attempts": 15, "successes": 14, "raw_pct": 93.33, "shrunk_pct": 79.38, "wilson_ci_lower": 70.18, "wilson_ci_upper": 98.81, "travel_gap": NaN, "team_win_pct": 6.67, "is_ranked": true}, {"situation_id": "bowl_middle_rrr_under_8", "situation_name": "Middle overs when RRR under 8", "situation_type": "bowling", "player": "A Natubhai Ahir", "attempts": 24, "successes": 21, "raw_pct": 87.5, "shrunk_pct": 78.96, "wilson_ci_lower": 69.0, "wilson_ci_upper": 95.66, "travel_gap": NaN, "team_win_pct": 50.0, "is_ranked": true}, {"situation_id": "bowl_middle_rrr_under_8", "situation_name": "Middle overs when RRR under 8", "situation_type": "bowling", "player": "Aqib Ilyas", "attempts": 23, "successes": 20, "raw_pct": 86.96, "shrunk_pct": 78.32, "wilson_ci_lower": 67.87, "wilson_ci_upper": 95.46, "travel_gap": NaN, "team_win_pct": 17.39, "is_ranked": true}, {"situation_id": "bowl_middle_rrr_under_8", "situation_name": "Middle overs when RRR under 8", "situation_type": "bowling", "player": "M Kpaka", "attempts": 8, "successes": 8, "raw_pct": 100.0, "shrunk_pct": 76.92, "wilson_ci_lower": 67.56, "wilson_ci_upper": 100.0, "travel_gap": NaN, "team_win_pct": 25.0, "is_ranked": false}, {"situation_id": "bowl_middle_rrr_under_8", "situation_name": "Middle overs when RRR under 8", "situation_type": "bowling", "player": "Asif Javed", "attempts": 8, "successes": 8, "raw_pct": 100.0, "shrunk_pct": 76.92, "wilson_ci_lower": 67.56, "wilson_ci_upper": 100.0, "travel_gap": NaN, "team_win_pct": 50.0, "is_ranked": false}, {"situation_id": "bowl_middle_rrr_under_8", "situation_name": "Middle overs when RRR under 8", "situation_type": "bowling", "player": "AC Agar", "attempts": 12, "successes": 11, "raw_pct": 91.67, "shrunk_pct": 76.57, "wilson_ci_lower": 64.61, "wilson_ci_upper": 98.51, "travel_gap": NaN, "team_win_pct": 0.0, "is_ranked": false}, {"situation_id": "bowl_middle_rrr_under_8", "situation_name": "Middle overs when RRR under 8", "situation_type": "bowling", "player": "Huzaifa Mohammed", "attempts": 12, "successes": 11, "raw_pct": 91.67, "shrunk_pct": 76.57, "wilson_ci_lower": 64.61, "wilson_ci_upper": 98.51, "travel_gap": NaN, "team_win_pct": 25.0, "is_ranked": false}, {"situation_id": "bowl_middle_rrr_under_8", "situation_name": "Middle overs when RRR under 8", "situation_type": "bowling", "player": "R Baaleri", "attempts": 12, "successes": 11, "raw_pct": 91.67, "shrunk_pct": 76.57, "wilson_ci_lower": 64.61, "wilson_ci_upper": 98.51, "travel_gap": NaN, "team_win_pct": 0.0, "is_ranked": false}, {"situation_id": "bowl_middle_rrr_under_8", "situation_name": "Middle overs when RRR under 8", "situation_type": "bowling", "player": "Raza Iqbal", "attempts": 16, "successes": 14, "raw_pct": 87.5, "shrunk_pct": 76.33, "wilson_ci_lower": 63.98, "wilson_ci_upper": 96.5, "travel_gap": NaN, "team_win_pct": 18.75, "is_ranked": true}, {"situation_id": "bowl_middle_rrr_under_8", "situation_name": "Middle overs when RRR under 8", "situation_type": "bowling", "player": "P Kumbhare", "attempts": 7, "successes": 7, "raw_pct": 100.0, "shrunk_pct": 75.56, "wilson_ci_lower": 64.57, "wilson_ci_upper": 100.0, "travel_gap": NaN, "team_win_pct": 0.0, "is_ranked": false}]}, "baselines": [{"situation_id": "bowl_death_vs_set_batter", "total_attempts": 26131, "total_successes": 18025.0, "global_baseline_pct": 68.98, "sub_baseline_pct": 66.27, "outside_baseline_pct": 70.79}, {"situation_id": "bat_chase_14_last_over", "total_attempts": 3080, "total_successes": 84.0, "global_baseline_pct": 2.73, "sub_baseline_pct": 2.86, "outside_baseline_pct": 2.64}, {"situation_id": "bat_finisher_last_2_overs", "total_attempts": 21183, "total_successes": 1826.0, "global_baseline_pct": 8.62, "sub_baseline_pct": 10.74, "outside_baseline_pct": 7.39}, {"situation_id": "bowl_defend_11_last_over", "total_attempts": 1080, "total_successes": 738.0, "global_baseline_pct": 68.33, "sub_baseline_pct": 64.78, "outside_baseline_pct": 71.14}, {"situation_id": "bowl_middle_rrr_under_8", "total_attempts": 17736, "total_successes": 10367.0, "global_baseline_pct": 58.45, "sub_baseline_pct": 55.2, "outside_baseline_pct": 59.97}, {"situation_id": "bat_walk_in_3_down_inside_8", "total_attempts": 12161, "total_successes": 126.0, "global_baseline_pct": 1.04, "sub_baseline_pct": 1.41, "outside_baseline_pct": 0.89}, {"situation_id": "bat_tail_wickets_le_2", "total_attempts": 4135, "total_successes": 1229.0, "global_baseline_pct": 29.72, "sub_baseline_pct": 35.86, "outside_baseline_pct": 27.62}, {"situation_id": "bat_need_30_last_3_overs", "total_attempts": 6265, "total_successes": 536.0, "global_baseline_pct": 8.56, "sub_baseline_pct": 12.59, "outside_baseline_pct": 5.94}, {"situation_id": "bat_death_sr_vs_top4", "total_attempts": 3131, "total_successes": 1117.0, "global_baseline_pct": 35.68, "sub_baseline_pct": 40.5, "outside_baseline_pct": 28.91}, {"situation_id": "bowl_defend_6_last_3", "total_attempts": 680, "total_successes": 313.0, "global_baseline_pct": 46.03, "sub_baseline_pct": 44.44, "outside_baseline_pct": 47.26}, {"situation_id": "bowl_defend_20_last_2_overs", "total_attempts": 2691, "total_successes": 859.0, "global_baseline_pct": 31.92, "sub_baseline_pct": 28.83, "outside_baseline_pct": 34.3}, {"situation_id": "bowl_first_over_powerplay", "total_attempts": 9823, "total_successes": 6267.0, "global_baseline_pct": 63.8, "sub_baseline_pct": 63.22, "outside_baseline_pct": 64.1}], "auction": [{"player_name": "Mitchell Starc", "auction_year": 2024, "team": "KKR", "role": "Bowler", "nationality": "Overseas", "price_cr": 24.75, "norm_price_cr": 24.75, "total_varp": -66.0, "batting_varp": -15.6, "bowling_varp": -50.4, "price_efficiency": -2.67, "valuation_category": "Overpriced (Avoid)"}, {"player_name": "Pat Cummins", "auction_year": 2024, "team": "SH", "role": "All-Rounder", "nationality": "Overseas", "price_cr": 20.5, "norm_price_cr": 20.5, "total_varp": -303.0, "batting_varp": 90.1, "bowling_varp": -393.1, "price_efficiency": -14.78, "valuation_category": "Overpriced (Avoid)"}, {"player_name": "Daryl Mitchell", "auction_year": 2024, "team": "CSK", "role": "All-Rounder", "nationality": "Overseas", "price_cr": 14.0, "norm_price_cr": 14.0, "total_varp": 377.5, "batting_varp": 393.7, "bowling_varp": -16.2, "price_efficiency": 26.96, "valuation_category": "Elite Blue Chip"}, {"player_name": "Harshal Patel", "auction_year": 2024, "team": "PK", "role": "All-Rounder", "nationality": "Indian", "price_cr": 11.75, "norm_price_cr": 11.75, "total_varp": 689.4, "batting_varp": 490.0, "bowling_varp": 656.7, "price_efficiency": 58.67, "valuation_category": "Elite Blue Chip"}, {"player_name": "Alzarri Joseph", "auction_year": 2024, "team": "RCB", "role": "Bowler", "nationality": "Overseas", "price_cr": 11.5, "norm_price_cr": 11.5, "total_varp": -73.0, "batting_varp": 0.0, "bowling_varp": 0.0, "price_efficiency": -6.35, "valuation_category": "Overpriced (Avoid)"}, {"player_name": "Spencer Johnson", "auction_year": 2024, "team": "GT", "role": "Bowler", "nationality": "Overseas", "price_cr": 10.0, "norm_price_cr": 10.0, "total_varp": 240.7, "batting_varp": 240.7, "bowling_varp": 75.8, "price_efficiency": 24.07, "valuation_category": "Elite Blue Chip"}, {"player_name": "Sameer Rizvi", "auction_year": 2024, "team": "CSK", "role": "Batter", "nationality": "Indian", "price_cr": 8.4, "norm_price_cr": 8.4, "total_varp": 100.6, "batting_varp": 100.6, "bowling_varp": 0.0, "price_efficiency": 11.98, "valuation_category": "Elite Blue Chip"}, {"player_name": "Rilee Rossouw", "auction_year": 2024, "team": "PK", "role": "Batter", "nationality": "Overseas", "price_cr": 8.0, "norm_price_cr": 8.0, "total_varp": 329.1, "batting_varp": 329.1, "bowling_varp": 0.0, "price_efficiency": 41.14, "valuation_category": "Elite Blue Chip"}, {"player_name": "Rovman Powell", "auction_year": 2024, "team": "RR", "role": "Batter", "nationality": "Indian", "price_cr": 7.4, "norm_price_cr": 7.4, "total_varp": 580.6, "batting_varp": 580.6, "bowling_varp": 0.0, "price_efficiency": 78.46, "valuation_category": "Elite Blue Chip"}, {"player_name": "Shahrukh Khan", "auction_year": 2024, "team": "GT", "role": "All-Rounder", "nationality": "Indian", "price_cr": 7.4, "norm_price_cr": 7.4, "total_varp": 904.2, "batting_varp": 424.8, "bowling_varp": 991.1, "price_efficiency": 122.19, "valuation_category": "Elite Blue Chip"}, {"player_name": "Rovman Powell", "auction_year": 2024, "team": "RR", "role": "Batter", "nationality": "Overseas", "price_cr": 7.4, "norm_price_cr": 7.4, "total_varp": 580.6, "batting_varp": 580.6, "bowling_varp": 0.0, "price_efficiency": 78.46, "valuation_category": "Elite Blue Chip"}, {"player_name": "Shahrukh Khan", "auction_year": 2024, "team": "GT", "role": "All-Rounder", "nationality": "Overseas", "price_cr": 7.4, "norm_price_cr": 7.4, "total_varp": 904.2, "batting_varp": 424.8, "bowling_varp": 991.1, "price_efficiency": 122.19, "valuation_category": "Elite Blue Chip"}, {"player_name": "Travis Head", "auction_year": 2024, "team": "SH", "role": "Batter", "nationality": "Overseas", "price_cr": 6.8, "norm_price_cr": 6.8, "total_varp": 704.6, "batting_varp": 729.3, "bowling_varp": 19.9, "price_efficiency": 103.62, "valuation_category": "Elite Blue Chip"}, {"player_name": "Shivam Mavi", "auction_year": 2024, "team": "LSG", "role": "Bowler", "nationality": "Indian", "price_cr": 6.4, "norm_price_cr": 6.4, "total_varp": -91.4, "batting_varp": 0.0, "bowling_varp": -91.4, "price_efficiency": -14.28, "valuation_category": "Fair Value"}, {"player_name": "Shubham Dubey", "auction_year": 2024, "team": "RR", "role": "Batter", "nationality": "Indian", "price_cr": 5.8, "norm_price_cr": 5.8, "total_varp": 39.3, "batting_varp": 39.3, "bowling_varp": 33.2, "price_efficiency": 6.78, "valuation_category": "Elite Blue Chip"}, {"player_name": "Umesh Yadav", "auction_year": 2024, "team": "GT", "role": "Bowler", "nationality": "Indian", "price_cr": 5.8, "norm_price_cr": 5.8, "total_varp": 2282.5, "batting_varp": 2282.5, "bowling_varp": 191.3, "price_efficiency": 393.53, "valuation_category": "Elite Blue Chip"}, {"player_name": "Yash Dayal", "auction_year": 2024, "team": "RCB", "role": "Bowler", "nationality": "Indian", "price_cr": 5.0, "norm_price_cr": 5.0, "total_varp": -70.7, "batting_varp": 0.0, "bowling_varp": -12.3, "price_efficiency": -14.14, "valuation_category": "Fair Value"}, {"player_name": "Jhye Richardson", "auction_year": 2024, "team": "DC", "role": "Bowler", "nationality": "Overseas", "price_cr": 5.0, "norm_price_cr": 5.0, "total_varp": 58.5, "batting_varp": 28.3, "bowling_varp": 63.9, "price_efficiency": 11.7, "valuation_category": "Undervalued (Steal)"}, {"player_name": "Gerald Coetzee", "auction_year": 2024, "team": "MI", "role": "All-Rounder", "nationality": "Overseas", "price_cr": 5.0, "norm_price_cr": 5.0, "total_varp": 449.2, "batting_varp": 29.0, "bowling_varp": 430.2, "price_efficiency": 89.84, "valuation_category": "Undervalued (Steal)"}, {"player_name": "Nuwan Thushara", "auction_year": 2024, "team": "MI", "role": "Bowler", "nationality": "Overseas", "price_cr": 4.8, "norm_price_cr": 4.8, "total_varp": 15.4, "batting_varp": 0.0, "bowling_varp": 15.4, "price_efficiency": 3.21, "valuation_category": "Undervalued (Steal)"}, {"player_name": "Dilshan Madushanka", "auction_year": 2024, "team": "MI", "role": "Bowler", "nationality": "Overseas", "price_cr": 4.6, "norm_price_cr": 4.6, "total_varp": -16.6, "batting_varp": 0.0, "bowling_varp": -16.6, "price_efficiency": -3.61, "valuation_category": "Fair Value"}, {"player_name": "Chris Woakes", "auction_year": 2024, "team": "PK", "role": "All-Rounder", "nationality": "Overseas", "price_cr": 4.2, "norm_price_cr": 4.2, "total_varp": 3.5, "batting_varp": 8.4, "bowling_varp": -4.9, "price_efficiency": 0.83, "valuation_category": "Fair Value"}, {"player_name": "Shardul Thakur", "auction_year": 2024, "team": "CSK", "role": "All-Rounder", "nationality": "Indian", "price_cr": 4.0, "norm_price_cr": 4.0, "total_varp": 144.9, "batting_varp": 35.0, "bowling_varp": 153.4, "price_efficiency": 36.23, "valuation_category": "Undervalued (Steal)"}, {"player_name": "Harry Brook", "auction_year": 2024, "team": "DC", "role": "Batter", "nationality": "Overseas", "price_cr": 4.0, "norm_price_cr": 4.0, "total_varp": 594.8, "batting_varp": 594.8, "bowling_varp": 0.0, "price_efficiency": 148.7, "valuation_category": "Undervalued (Steal)"}, {"player_name": "Sushant Mishra", "auction_year": 2024, "team": "GT", "role": "Bowler", "nationality": "Indian", "price_cr": 2.2, "norm_price_cr": 2.2, "total_varp": 221.8, "batting_varp": 5.7, "bowling_varp": 262.9, "price_efficiency": 100.82, "valuation_category": "Undervalued (Steal)"}, {"player_name": "Josh Hazlewood", "auction_year": 2024, "team": "Un-Sold", "role": "Bowler", "nationality": "Overseas", "price_cr": 2.0, "norm_price_cr": 2.0, "total_varp": 136.7, "batting_varp": 0.0, "bowling_varp": 136.7, "price_efficiency": 68.35, "valuation_category": "Undervalued (Steal)"}, {"player_name": "James Vince", "auction_year": 2024, "team": "Un-Sold", "role": "Batter", "nationality": "Overseas", "price_cr": 2.0, "norm_price_cr": 2.0, "total_varp": 55.5, "batting_varp": 55.5, "bowling_varp": 0.0, "price_efficiency": 27.75, "valuation_category": "Undervalued (Steal)"}, {"player_name": "Adil Rashid", "auction_year": 2024, "team": "Un-Sold", "role": "Bowler", "nationality": "Overseas", "price_cr": 2.0, "norm_price_cr": 2.0, "total_varp": 169.4, "batting_varp": 1.4, "bowling_varp": 168.0, "price_efficiency": 84.7, "valuation_category": "Undervalued (Steal)"}, {"player_name": "Ben Duckett", "auction_year": 2024, "team": "Un-Sold", "role": "Wicket-Keeper", "nationality": "Overseas", "price_cr": 2.0, "norm_price_cr": 2.0, "total_varp": 136.8, "batting_varp": 136.8, "bowling_varp": 0.0, "price_efficiency": 68.4, "valuation_category": "Undervalued (Steal)"}, {"player_name": "Mujeeb Rahman", "auction_year": 2024, "team": "KKR", "role": "Bowler", "nationality": "Overseas", "price_cr": 2.0, "norm_price_cr": 2.0, "total_varp": 266.2, "batting_varp": 91.1, "bowling_varp": 266.2, "price_efficiency": 133.1, "valuation_category": "Undervalued (Steal)"}, {"player_name": "Josh Inglis", "auction_year": 2024, "team": "Un-Sold", "role": "Wicket-Keeper", "nationality": "Overseas", "price_cr": 2.0, "norm_price_cr": 2.0, "total_varp": 444.1, "batting_varp": 444.1, "bowling_varp": 0.0, "price_efficiency": 222.05, "valuation_category": "Undervalued (Steal)"}, {"player_name": "Steve Smith", "auction_year": 2024, "team": "Un-Sold", "role": "Batter", "nationality": "Overseas", "price_cr": 2.0, "norm_price_cr": 2.0, "total_varp": 784.9, "batting_varp": 759.0, "bowling_varp": 185.7, "price_efficiency": 392.45, "valuation_category": "Undervalued (Steal)"}, {"player_name": "Mustafizur Rahman", "auction_year": 2024, "team": "CSK", "role": "Bowler", "nationality": "Overseas", "price_cr": 2.0, "norm_price_cr": 2.0, "total_varp": 266.2, "batting_varp": 91.1, "bowling_varp": 266.2, "price_efficiency": 133.1, "valuation_category": "Undervalued (Steal)"}, {"player_name": "Jamie Overton", "auction_year": 2024, "team": "Un-Sold", "role": "All-Rounder", "nationality": "Overseas", "price_cr": 2.0, "norm_price_cr": 2.0, "total_varp": 42.4, "batting_varp": -30.1, "bowling_varp": 72.5, "price_efficiency": 21.2, "valuation_category": "Undervalued (Steal)"}, {"player_name": "Rassie Van Der Dussen", "auction_year": 2024, "team": "Un-Sold", "role": "Batter", "nationality": "Overseas", "price_cr": 2.0, "norm_price_cr": 2.0, "total_varp": 324.8, "batting_varp": 324.8, "bowling_varp": 0.0, "price_efficiency": 162.4, "valuation_category": "Undervalued (Steal)"}, {"player_name": "Rachin Ravindra", "auction_year": 2024, "team": "CSK", "role": "All-Rounder", "nationality": "Overseas", "price_cr": 1.8, "norm_price_cr": 1.8, "total_varp": 201.4, "batting_varp": 110.7, "bowling_varp": 90.7, "price_efficiency": 111.89, "valuation_category": "Undervalued (Steal)"}, {"player_name": "Tymal Mills", "auction_year": 2024, "team": "Un-Sold", "role": "Bowler", "nationality": "Overseas", "price_cr": 1.5, "norm_price_cr": 1.5, "total_varp": 89.6, "batting_varp": 89.6, "bowling_varp": 0.0, "price_efficiency": 59.73, "valuation_category": "Undervalued (Steal)"}, {"player_name": "Sherfane Rutherford", "auction_year": 2024, "team": "KKR", "role": "Batter", "nationality": "Overseas", "price_cr": 1.5, "norm_price_cr": 1.5, "total_varp": 365.3, "batting_varp": 381.1, "bowling_varp": 0.0, "price_efficiency": 243.53, "valuation_category": "Undervalued (Steal)"}, {"player_name": "Colin Munro", "auction_year": 2024, "team": "Un-Sold", "role": "Batter", "nationality": "Overseas", "price_cr": 1.5, "norm_price_cr": 1.5, "total_varp": 457.4, "batting_varp": 492.4, "bowling_varp": -35.0, "price_efficiency": 304.93, "valuation_category": "Undervalued (Steal)"}, {"player_name": "Philip Salt", "auction_year": 2024, "team": "Un-Sold", "role": "Wicket-Keeper", "nationality": "Overseas", "price_cr": 1.5, "norm_price_cr": 1.5, "total_varp": 983.3, "batting_varp": 983.3, "bowling_varp": 0.0, "price_efficiency": 655.53, "valuation_category": "Undervalued (Steal)"}, {"player_name": "James Neesham", "auction_year": 2024, "team": "Un-Sold", "role": "All-Rounder", "nationality": "Overseas", "price_cr": 1.5, "norm_price_cr": 1.5, "total_varp": 96.0, "batting_varp": 157.4, "bowling_varp": 134.7, "price_efficiency": 64.0, "valuation_category": "Undervalued (Steal)"}, {"player_name": "Michael Bracewell", "auction_year": 2024, "team": "Un-Sold", "role": "All-Rounder", "nationality": "Overseas", "price_cr": 1.0, "norm_price_cr": 1.0, "total_varp": 175.1, "batting_varp": 78.5, "bowling_varp": 96.6, "price_efficiency": 175.1, "valuation_category": "Undervalued (Steal)"}, {"player_name": "Gus Atkinson", "auction_year": 2024, "team": "KKR", "role": "Bowler", "nationality": "Overseas", "price_cr": 1.0, "norm_price_cr": 1.0, "total_varp": 44.8, "batting_varp": 7.3, "bowling_varp": 44.8, "price_efficiency": 44.8, "valuation_category": "Undervalued (Steal)"}, {"player_name": "Dwaine Pretorius", "auction_year": 2024, "team": "Un-Sold", "role": "All-Rounder", "nationality": "Overseas", "price_cr": 1.0, "norm_price_cr": 1.0, "total_varp": 68.8, "batting_varp": 68.8, "bowling_varp": 0.0, "price_efficiency": 68.8, "valuation_category": "Undervalued (Steal)"}, {"player_name": "Ashton Turner", "auction_year": 2024, "team": "LSG", "role": "Batter", "nationality": "Overseas", "price_cr": 1.0, "norm_price_cr": 1.0, "total_varp": 28.1, "batting_varp": 0.0, "bowling_varp": 28.1, "price_efficiency": 28.1, "valuation_category": "Undervalued (Steal)"}, {"player_name": "Sam Billings", "auction_year": 2024, "team": "Un-Sold", "role": "Wicket-Keeper", "nationality": "Overseas", "price_cr": 1.0, "norm_price_cr": 1.0, "total_varp": 37.1, "batting_varp": 37.1, "bowling_varp": 0.0, "price_efficiency": 37.1, "valuation_category": "Undervalued (Steal)"}, {"player_name": "Ashton Agar", "auction_year": 2024, "team": "Un-Sold", "role": "All-Rounder", "nationality": "Overseas", "price_cr": 1.0, "norm_price_cr": 1.0, "total_varp": 132.8, "batting_varp": 10.5, "bowling_varp": 174.2, "price_efficiency": 132.8, "valuation_category": "Undervalued (Steal)"}, {"player_name": "David Wiese", "auction_year": 2024, "team": "Un-Sold", "role": "All-Rounder", "nationality": "Overseas", "price_cr": 1.0, "norm_price_cr": 1.0, "total_varp": 369.8, "batting_varp": 161.0, "bowling_varp": 208.8, "price_efficiency": 369.8, "valuation_category": "Undervalued (Steal)"}, {"player_name": "Sumit Kumar", "auction_year": 2024, "team": "DC", "role": "All-Rounder", "nationality": "Indian", "price_cr": 1.0, "norm_price_cr": 1.0, "total_varp": 117.1, "batting_varp": 96.7, "bowling_varp": 106.1, "price_efficiency": 117.1, "valuation_category": "Undervalued (Steal)"}, {"player_name": "Lance Morris", "auction_year": 2024, "team": "Un-Sold", "role": "Bowler", "nationality": "Overseas", "price_cr": 0.75, "norm_price_cr": 0.75, "total_varp": 201.0, "batting_varp": 143.9, "bowling_varp": 201.7, "price_efficiency": 268.0, "valuation_category": "Undervalued (Steal)"}, {"player_name": "Ollie Robinson", "auction_year": 2024, "team": "Un-Sold", "role": "Bowler", "nationality": "Overseas", "price_cr": 0.75, "norm_price_cr": 0.75, "total_varp": 101.7, "batting_varp": 101.7, "bowling_varp": 65.6, "price_efficiency": 135.6, "valuation_category": "Undervalued (Steal)"}, {"player_name": "Olly Stone", "auction_year": 2024, "team": "Un-Sold", "role": "Bowler", "nationality": "Overseas", "price_cr": 0.75, "norm_price_cr": 0.75, "total_varp": 311.8, "batting_varp": 427.9, "bowling_varp": -116.1, "price_efficiency": 415.73, "valuation_category": "Undervalued (Steal)"}, {"player_name": "Finn Allen", "auction_year": 2024, "team": "Un-Sold", "role": "Batter", "nationality": "Overseas", "price_cr": 0.75, "norm_price_cr": 0.75, "total_varp": 593.4, "batting_varp": 593.4, "bowling_varp": 0.0, "price_efficiency": 791.2, "valuation_category": "Undervalued (Steal)"}, {"player_name": "Keemo Paul", "auction_year": 2024, "team": "Un-Sold", "role": "All-Rounder", "nationality": "Overseas", "price_cr": 0.75, "norm_price_cr": 0.75, "total_varp": 25.6, "batting_varp": 28.9, "bowling_varp": 25.6, "price_efficiency": 34.13, "valuation_category": "Undervalued (Steal)"}, {"player_name": "Billy Stanlake", "auction_year": 2024, "team": "Un-Sold", "role": "Bowler", "nationality": "Overseas", "price_cr": 0.75, "norm_price_cr": 0.75, "total_varp": 82.1, "batting_varp": 0.0, "bowling_varp": 82.1, "price_efficiency": 109.47, "valuation_category": "Undervalued (Steal)"}, {"player_name": "Ish Sodhi", "auction_year": 2024, "team": "Un-Sold", "role": "Bowler", "nationality": "Overseas", "price_cr": 0.75, "norm_price_cr": 0.75, "total_varp": 54.0, "batting_varp": 10.2, "bowling_varp": 43.8, "price_efficiency": 72.0, "valuation_category": "Undervalued (Steal)"}, {"player_name": "Fabian Allen", "auction_year": 2024, "team": "Un-Sold", "role": "All-Rounder", "nationality": "Overseas", "price_cr": 0.75, "norm_price_cr": 0.75, "total_varp": 593.4, "batting_varp": 593.4, "bowling_varp": 0.0, "price_efficiency": 791.2, "valuation_category": "Undervalued (Steal)"}, {"player_name": "Shai Hope", "auction_year": 2024, "team": "DC", "role": "Wicket-Keeper", "nationality": "Overseas", "price_cr": 0.75, "norm_price_cr": 0.75, "total_varp": 515.3, "batting_varp": 515.3, "bowling_varp": 0.0, "price_efficiency": 687.07, "valuation_category": "Undervalued (Steal)"}, {"player_name": "Blessing Muzarabani", "auction_year": 2024, "team": "Un-Sold", "role": "Bowler", "nationality": "Overseas", "price_cr": 0.5, "norm_price_cr": 0.5, "total_varp": 218.6, "batting_varp": 0.0, "bowling_varp": 218.6, "price_efficiency": 437.2, "valuation_category": "Undervalued (Steal)"}, {"player_name": "Brandon King", "auction_year": 2024, "team": "Un-Sold", "role": "Batter", "nationality": "Overseas", "price_cr": 0.5, "norm_price_cr": 0.5, "total_varp": 234.6, "batting_varp": 234.6, "bowling_varp": 0.0, "price_efficiency": 469.2, "valuation_category": "Undervalued (Steal)"}, {"player_name": "Manish Pandey", "auction_year": 2024, "team": "KKR", "role": "Batter", "nationality": "Indian", "price_cr": 0.5, "norm_price_cr": 0.5, "total_varp": 801.5, "batting_varp": 801.5, "bowling_varp": 0.0, "price_efficiency": 1603.0, "valuation_category": "Undervalued (Steal)"}, {"player_name": "Alick Athanaze", "auction_year": 2024, "team": "Un-Sold", "role": "Batter", "nationality": "Overseas", "price_cr": 0.5, "norm_price_cr": 0.5, "total_varp": 23.5, "batting_varp": 23.5, "bowling_varp": 0.0, "price_efficiency": 47.0, "valuation_category": "Undervalued (Steal)"}, {"player_name": "Ibrahim Zadran", "auction_year": 2024, "team": "Un-Sold", "role": "Batter", "nationality": "Overseas", "price_cr": 0.5, "norm_price_cr": 0.5, "total_varp": 67.1, "batting_varp": 29.2, "bowling_varp": 37.9, "price_efficiency": 134.2, "valuation_category": "Undervalued (Steal)"}, {"player_name": "Qais Ahamad", "auction_year": 2024, "team": "Un-Sold", "role": "All-Rounder", "nationality": "Overseas", "price_cr": 0.5, "norm_price_cr": 0.5, "total_varp": 51.0, "batting_varp": 51.0, "bowling_varp": 0.0, "price_efficiency": 102.0, "valuation_category": "Undervalued (Steal)"}, {"player_name": "Tabraiz Shamsi", "auction_year": 2024, "team": "Un-Sold", "role": "Bowler", "nationality": "Overseas", "price_cr": 0.5, "norm_price_cr": 0.5, "total_varp": 116.1, "batting_varp": 0.0, "bowling_varp": 116.1, "price_efficiency": 232.2, "valuation_category": "Undervalued (Steal)"}, {"player_name": "Matthew Forde", "auction_year": 2024, "team": "Un-Sold", "role": "All-Rounder", "nationality": "Overseas", "price_cr": 0.5, "norm_price_cr": 0.5, "total_varp": 16.2, "batting_varp": 7.4, "bowling_varp": 8.8, "price_efficiency": 32.4, "valuation_category": "Undervalued (Steal)"}, {"player_name": "Akeal Hosein", "auction_year": 2024, "team": "Un-Sold", "role": "Bowler", "nationality": "Overseas", "price_cr": 0.5, "norm_price_cr": 0.5, "total_varp": 26.4, "batting_varp": -3.4, "bowling_varp": 29.8, "price_efficiency": 52.8, "valuation_category": "Undervalued (Steal)"}, {"player_name": "Tristan Stubbs", "auction_year": 2024, "team": "DC", "role": "Wicket-Keeper", "nationality": "Overseas", "price_cr": 0.5, "norm_price_cr": 0.5, "total_varp": 644.0, "batting_varp": 644.0, "bowling_varp": 0.0, "price_efficiency": 1288.0, "valuation_category": "Undervalued (Steal)"}, {"player_name": "Mark Chapman", "auction_year": 2024, "team": "Un-Sold", "role": "Batter", "nationality": "Overseas", "price_cr": 0.5, "norm_price_cr": 0.5, "total_varp": 394.4, "batting_varp": 394.1, "bowling_varp": 0.3, "price_efficiency": 788.8, "valuation_category": "Undervalued (Steal)"}, {"player_name": "Reeza Hendricks", "auction_year": 2024, "team": "Un-Sold", "role": "Batter", "nationality": "Overseas", "price_cr": 0.5, "norm_price_cr": 0.5, "total_varp": 407.9, "batting_varp": 407.9, "bowling_varp": 0.0, "price_efficiency": 815.8, "valuation_category": "Undervalued (Steal)"}, {"player_name": "Najibullah Zadran", "auction_year": 2024, "team": "Un-Sold", "role": "Batter", "nationality": "Overseas", "price_cr": 0.5, "norm_price_cr": 0.5, "total_varp": 67.1, "batting_varp": 29.2, "bowling_varp": 37.9, "price_efficiency": 134.2, "valuation_category": "Undervalued (Steal)"}, {"player_name": "Oshane Thomas", "auction_year": 2024, "team": "Un-Sold", "role": "Bowler", "nationality": "Overseas", "price_cr": 0.5, "norm_price_cr": 0.5, "total_varp": 102.0, "batting_varp": 0.0, "bowling_varp": 226.5, "price_efficiency": 204.0, "valuation_category": "Undervalued (Steal)"}, {"player_name": "Lizaad Williams", "auction_year": 2024, "team": "Un-Sold", "role": "Bowler", "nationality": "Overseas", "price_cr": 0.5, "norm_price_cr": 0.5, "total_varp": 232.0, "batting_varp": 207.7, "bowling_varp": 31.1, "price_efficiency": 464.0, "valuation_category": "Undervalued (Steal)"}, {"player_name": "Fareed Ahmad", "auction_year": 2024, "team": "Un-Sold", "role": "Bowler", "nationality": "Overseas", "price_cr": 0.5, "norm_price_cr": 0.5, "total_varp": 365.7, "batting_varp": 25.6, "bowling_varp": 365.7, "price_efficiency": 731.4, "valuation_category": "Undervalued (Steal)"}, {"player_name": "Wesley Agar", "auction_year": 2024, "team": "Un-Sold", "role": "All-Rounder", "nationality": "Overseas", "price_cr": 0.5, "norm_price_cr": 0.5, "total_varp": 132.8, "batting_varp": 10.5, "bowling_varp": 174.2, "price_efficiency": 265.6, "valuation_category": "Undervalued (Steal)"}, {"player_name": "Wiaan Mulder", "auction_year": 2024, "team": "Un-Sold", "role": "All-Rounder", "nationality": "Overseas", "price_cr": 0.5, "norm_price_cr": 0.5, "total_varp": 62.8, "batting_varp": 0.0, "bowling_varp": 62.8, "price_efficiency": 125.6, "valuation_category": "Undervalued (Steal)"}, {"player_name": "Karun Nair", "auction_year": 2024, "team": "Un-Sold", "role": "Batter", "nationality": "Indian", "price_cr": 0.5, "norm_price_cr": 0.5, "total_varp": 233.9, "batting_varp": 233.9, "bowling_varp": 0.0, "price_efficiency": 467.8, "valuation_category": "Undervalued (Steal)"}, {"player_name": "George Scrimshaw", "auction_year": 2024, "team": "Un-Sold", "role": "Bowler", "nationality": "Overseas", "price_cr": 0.5, "norm_price_cr": 0.5, "total_varp": 230.9, "batting_varp": 230.9, "bowling_varp": 0.0, "price_efficiency": 461.8, "valuation_category": "Undervalued (Steal)"}, {"player_name": "Odean Smith", "auction_year": 2024, "team": "Un-Sold", "role": "All-Rounder", "nationality": "Overseas", "price_cr": 0.5, "norm_price_cr": 0.5, "total_varp": 784.9, "batting_varp": 759.0, "bowling_varp": 185.7, "price_efficiency": 1569.8, "valuation_category": "Undervalued (Steal)"}, {"player_name": "George Linde", "auction_year": 2024, "team": "Un-Sold", "role": "All-Rounder", "nationality": "Overseas", "price_cr": 0.5, "norm_price_cr": 0.5, "total_varp": 38.4, "batting_varp": 4.4, "bowling_varp": 34.0, "price_efficiency": 76.8, "valuation_category": "Undervalued (Steal)"}, {"player_name": "Johnson Charles", "auction_year": 2024, "team": "Un-Sold", "role": "Wicket-Keeper", "nationality": "Overseas", "price_cr": 0.5, "norm_price_cr": 0.5, "total_varp": 147.0, "batting_varp": 147.0, "bowling_varp": 0.0, "price_efficiency": 294.0, "valuation_category": "Undervalued (Steal)"}, {"player_name": "Charith Asalanka", "auction_year": 2024, "team": "Un-Sold", "role": "All-Rounder", "nationality": "Overseas", "price_cr": 0.5, "norm_price_cr": 0.5, "total_varp": 119.3, "batting_varp": 136.1, "bowling_varp": -16.8, "price_efficiency": 238.6, "valuation_category": "Undervalued (Steal)"}, {"player_name": "K.S. Bharat", "auction_year": 2024, "team": "KKR", "role": "Wicket-Keeper", "nationality": "Indian", "price_cr": 0.5, "norm_price_cr": 0.5, "total_varp": 41.1, "batting_varp": 41.1, "bowling_varp": 0.0, "price_efficiency": 82.2, "valuation_category": "Undervalued (Steal)"}, {"player_name": "Kusal Mendis", "auction_year": 2024, "team": "Un-Sold", "role": "Wicket-Keeper", "nationality": "Overseas", "price_cr": 0.5, "norm_price_cr": 0.5, "total_varp": 391.7, "batting_varp": 391.7, "bowling_varp": 151.2, "price_efficiency": 783.4, "valuation_category": "Undervalued (Steal)"}, {"player_name": "Matthew Short", "auction_year": 2024, "team": "Un-Sold", "role": "All-Rounder", "nationality": "Overseas", "price_cr": 0.5, "norm_price_cr": 0.5, "total_varp": 68.3, "batting_varp": 78.6, "bowling_varp": -10.3, "price_efficiency": 136.6, "valuation_category": "Undervalued (Steal)"}, {"player_name": "Siddharth Kaul", "auction_year": 2024, "team": "Un-Sold", "role": "Bowler", "nationality": "Indian", "price_cr": 0.5, "norm_price_cr": 0.5, "total_varp": 35.5, "batting_varp": 0.0, "bowling_varp": 35.5, "price_efficiency": 71.0, "valuation_category": "Undervalued (Steal)"}, {"player_name": "Dasun Shanaka", "auction_year": 2024, "team": "Un-Sold", "role": "All-Rounder", "nationality": "Overseas", "price_cr": 0.5, "norm_price_cr": 0.5, "total_varp": 171.5, "batting_varp": 257.3, "bowling_varp": -85.8, "price_efficiency": 343.0, "valuation_category": "Undervalued (Steal)"}, {"player_name": "Luke Wood", "auction_year": 2024, "team": "Un-Sold", "role": "Bowler", "nationality": "Overseas", "price_cr": 0.5, "norm_price_cr": 0.5, "total_varp": 872.8, "batting_varp": 235.6, "bowling_varp": 885.9, "price_efficiency": 1745.6, "valuation_category": "Undervalued (Steal)"}, {"player_name": "Richard Ngarava", "auction_year": 2024, "team": "Un-Sold", "role": "Bowler", "nationality": "Overseas", "price_cr": 0.5, "norm_price_cr": 0.5, "total_varp": 291.4, "batting_varp": 0.0, "bowling_varp": 291.4, "price_efficiency": 582.8, "valuation_category": "Undervalued (Steal)"}, {"player_name": "Tom Kohler-Cadmore", "auction_year": 2024, "team": "RR", "role": "Wicket-Keeper", "nationality": "Overseas", "price_cr": 0.4, "norm_price_cr": 0.4, "total_varp": 160.1, "batting_varp": 160.1, "bowling_varp": 0.0, "price_efficiency": 400.25, "valuation_category": "Undervalued (Steal)"}, {"player_name": "Lalit Yadav", "auction_year": 2024, "team": "Un-Sold", "role": "Bowler", "nationality": "Indian", "price_cr": 0.3, "norm_price_cr": 0.3, "total_varp": 2282.5, "batting_varp": 2282.5, "bowling_varp": 191.3, "price_efficiency": 7608.33, "valuation_category": "Undervalued (Steal)"}, {"player_name": "Corbin Bosch", "auction_year": 2024, "team": "Un-Sold", "role": "All-Rounder", "nationality": "Overseas", "price_cr": 0.3, "norm_price_cr": 0.3, "total_varp": 85.5, "batting_varp": 0.0, "bowling_varp": 93.1, "price_efficiency": 285.0, "valuation_category": "Undervalued (Steal)"}, {"player_name": "Izharulhuq Naveed", "auction_year": 2024, "team": "Un-Sold", "role": "Bowler", "nationality": "Overseas", "price_cr": 0.3, "norm_price_cr": 0.3, "total_varp": 173.0, "batting_varp": -43.2, "bowling_varp": 216.2, "price_efficiency": 576.67, "valuation_category": "Undervalued (Steal)"}, {"player_name": "Himmat Singh", "auction_year": 2022, "team": "Unsold", "role": "BATTER", "nationality": "All", "price_cr": 0.2, "norm_price_cr": 0.22, "total_varp": 1701.5, "batting_varp": 1038.4, "bowling_varp": 984.6, "price_efficiency": 7734.09, "valuation_category": "Undervalued (Steal)"}, {"player_name": "Andre Russell", "auction_year": 2022, "team": "Kolkata Knight Riders", "role": "ALL-ROUNDER", "nationality": "All", "price_cr": 0.2, "norm_price_cr": 0.22, "total_varp": 575.7, "batting_varp": 1138.9, "bowling_varp": -563.2, "price_efficiency": 2616.82, "valuation_category": "Undervalued (Steal)"}, {"player_name": "Shashwat Rawat", "auction_year": 2022, "team": "Unsold", "role": "BATTER", "nationality": "All", "price_cr": 0.2, "norm_price_cr": 0.22, "total_varp": 23.5, "batting_varp": 23.5, "bowling_varp": 20.3, "price_efficiency": 106.82, "valuation_category": "Undervalued (Steal)"}, {"player_name": "Rinku Singh", "auction_year": 2022, "team": "Kolkata Knight Riders", "role": "BATTER", "nationality": "All", "price_cr": 0.2, "norm_price_cr": 0.22, "total_varp": 1701.5, "batting_varp": 1038.4, "bowling_varp": 984.6, "price_efficiency": 7734.09, "valuation_category": "Undervalued (Steal)"}, {"player_name": "David Warner", "auction_year": 2022, "team": "Delhi Capitals", "role": "BATTER", "nationality": "All", "price_cr": 0.2, "norm_price_cr": 0.22, "total_varp": 2687.3, "batting_varp": 2687.3, "bowling_varp": 0.0, "price_efficiency": 12215.0, "valuation_category": "Undervalued (Steal)"}, {"player_name": "Hardik Pandya", "auction_year": 2022, "team": "Gujarat Titans", "role": "ALL-ROUNDER", "nationality": "All", "price_cr": 0.2, "norm_price_cr": 0.22, "total_varp": 620.3, "batting_varp": 1213.2, "bowling_varp": -215.7, "price_efficiency": 2819.55, "valuation_category": "Undervalued (Steal)"}, {"player_name": "Simarjeet Singh", "auction_year": 2022, "team": "Chennai Super Kings", "role": "BOWLER", "nationality": "All", "price_cr": 0.2, "norm_price_cr": 0.22, "total_varp": 1701.5, "batting_varp": 1038.4, "bowling_varp": 984.6, "price_efficiency": 7734.09, "valuation_category": "Undervalued (Steal)"}, {"player_name": "Mitchell Marsh", "auction_year": 2022, "team": "Delhi Capitals", "role": "ALL-ROUNDER", "nationality": "All", "price_cr": 0.2, "norm_price_cr": 0.22, "total_varp": 1132.0, "batting_varp": 1070.8, "bowling_varp": 61.2, "price_efficiency": 5145.45, "valuation_category": "Undervalued (Steal)"}, {"player_name": "Prashant Solanki", "auction_year": 2022, "team": "Chennai Super Kings", "role": "BOWLER", "nationality": "All", "price_cr": 0.2, "norm_price_cr": 0.22, "total_varp": 11.9, "batting_varp": 10.9, "bowling_varp": 11.9, "price_efficiency": 54.09, "valuation_category": "Fair Value"}, {"player_name": "Shoriful Islam", "auction_year": 2022, "team": "Unsold", "role": "BOWLER", "nationality": "All", "price_cr": 0.2, "norm_price_cr": 0.22, "total_varp": 36.9, "batting_varp": 36.9, "bowling_varp": 18.6, "price_efficiency": 167.73, "valuation_category": "Undervalued (Steal)"}, {"player_name": "Lalit Yadav", "auction_year": 2022, "team": "Delhi Capitals", "role": "ALL-ROUNDER", "nationality": "All", "price_cr": 0.2, "norm_price_cr": 0.22, "total_varp": 2282.5, "batting_varp": 2282.5, "bowling_varp": 191.3, "price_efficiency": 10375.0, "valuation_category": "Undervalued (Steal)"}, {"player_name": "Thisara Perera", "auction_year": 2022, "team": "Unsold", "role": "ALL-ROUNDER", "nationality": "All", "price_cr": 0.2, "norm_price_cr": 0.22, "total_varp": 318.8, "batting_varp": 331.7, "bowling_varp": 9.6, "price_efficiency": 1449.09, "valuation_category": "Undervalued (Steal)"}, {"player_name": "Prabhsimran Singh", "auction_year": 2022, "team": "Punjab Kings", "role": "WICKETKEEPER", "nationality": "All", "price_cr": 0.2, "norm_price_cr": 0.22, "total_varp": 1701.5, "batting_varp": 1038.4, "bowling_varp": 984.6, "price_efficiency": 7734.09, "valuation_category": "Undervalued (Steal)"}, {"player_name": "KL Rahul", "auction_year": 2022, "team": "Lucknow Super Giants", "role": "WICKETKEEPER", "nationality": "All", "price_cr": 0.2, "norm_price_cr": 0.22, "total_varp": 2350.3, "batting_varp": 2350.3, "bowling_varp": 0.0, "price_efficiency": 10683.18, "valuation_category": "Undervalued (Steal)"}, {"player_name": "Hilton Cartwright", "auction_year": 2022, "team": "Unsold", "role": "ALL-ROUNDER", "nationality": "All", "price_cr": 0.2, "norm_price_cr": 0.22, "total_varp": 240.5, "batting_varp": 18.1, "bowling_varp": 240.5, "price_efficiency": 1093.18, "valuation_category": "Undervalued (Steal)"}, {"player_name": "Ramesh Kumar", "auction_year": 2022, "team": "Kolkata Knight Riders", "role": "BATTER", "nationality": "All", "price_cr": 0.2, "norm_price_cr": 0.22, "total_varp": 117.1, "batting_varp": 96.7, "bowling_varp": 106.1, "price_efficiency": 532.27, "valuation_category": "Undervalued (Steal)"}, {"player_name": "Shreyas Iyer", "auction_year": 2022, "team": "Kolkata Knight Riders", "role": "BATTER", "nationality": "All", "price_cr": 0.2, "norm_price_cr": 0.22, "total_varp": 1520.6, "batting_varp": 1520.6, "bowling_varp": 20.0, "price_efficiency": 6911.82, "valuation_category": "Undervalued (Steal)"}, {"player_name": "Darcy Short", "auction_year": 2022, "team": "Unsold", "role": "ALL-ROUNDER", "nationality": "All", "price_cr": 0.2, "norm_price_cr": 0.22, "total_varp": 68.3, "batting_varp": 78.6, "bowling_varp": -10.3, "price_efficiency": 310.45, "valuation_category": "Undervalued (Steal)"}, {"player_name": "Tanveer Ul Haq", "auction_year": 2022, "team": "Unsold", "role": "BOWLER", "nationality": "All", "price_cr": 0.2, "norm_price_cr": 0.22, "total_varp": 186.8, "batting_varp": 186.8, "bowling_varp": 60.2, "price_efficiency": 849.09, "valuation_category": "Undervalued (Steal)"}, {"player_name": "Wriddhiman Saha", "auction_year": 2022, "team": "Gujarat Titans", "role": "WICKETKEEPER", "nationality": "All", "price_cr": 0.2, "norm_price_cr": 0.22, "total_varp": 204.2, "batting_varp": 204.2, "bowling_varp": 0.0, "price_efficiency": 928.18, "valuation_category": "Undervalued (Steal)"}, {"player_name": "Andre Fletcher", "auction_year": 2022, "team": "Unsold", "role": "WICKETKEEPER", "nationality": "All", "price_cr": 0.2, "norm_price_cr": 0.22, "total_varp": 85.4, "batting_varp": 6.8, "bowling_varp": 85.4, "price_efficiency": 388.18, "valuation_category": "Undervalued (Steal)"}, {"player_name": "Shivam Dube", "auction_year": 2022, "team": "Chennai Super Kings", "role": "ALL-ROUNDER", "nationality": "All", "price_cr": 0.2, "norm_price_cr": 0.22, "total_varp": 635.1, "batting_varp": 820.9, "bowling_varp": -185.8, "price_efficiency": 2886.82, "valuation_category": "Undervalued (Steal)"}, {"player_name": "Aman Khan", "auction_year": 2022, "team": "Kolkata Knight Riders", "role": "ALL-ROUNDER", "nationality": "All", "price_cr": 0.2, "norm_price_cr": 0.22, "total_varp": 904.2, "batting_varp": 424.8, "bowling_varp": 991.1, "price_efficiency": 4110.0, "valuation_category": "Undervalued (Steal)"}, {"player_name": "Qamran Iqbal", "auction_year": 2022, "team": "Unsold", "role": "BATTER", "nationality": "All", "price_cr": 0.2, "norm_price_cr": 0.22, "total_varp": 354.0, "batting_varp": 133.0, "bowling_varp": 245.6, "price_efficiency": 1609.09, "valuation_category": "Undervalued (Steal)"}, {"player_name": "Jonny Bairstow", "auction_year": 2022, "team": "Punjab Kings", "role": "WICKETKEEPER", "nationality": "All", "price_cr": 0.2, "norm_price_cr": 0.22, "total_varp": 834.0, "batting_varp": 834.0, "bowling_varp": 0.0, "price_efficiency": 3790.91, "valuation_category": "Undervalued (Steal)"}, {"player_name": "MS Dhoni", "auction_year": 2022, "team": "Chennai Super Kings", "role": "WICKETKEEPER", "nationality": "All", "price_cr": 0.2, "norm_price_cr": 0.22, "total_varp": 2227.1, "batting_varp": 2227.1, "bowling_varp": 0.0, "price_efficiency": 10123.18, "valuation_category": "Undervalued (Steal)"}, {"player_name": "Arun Chaprana", "auction_year": 2022, "team": "Unsold", "role": "ALL-ROUNDER", "nationality": "All", "price_cr": 0.2, "norm_price_cr": 0.22, "total_varp": 459.7, "batting_varp": 440.9, "bowling_varp": 54.7, "price_efficiency": 2089.55, "valuation_category": "Undervalued (Steal)"}], "top_varp_players": [{"player": "V Kohli", "batting_varp": 3692.4, "bowling_varp": -111.3, "total_varp": 3581.1, "balls_faced": 10068.0, "balls_bowled": 306.0, "runs_scored": 13227.0, "wickets_taken": 5.0}, {"player": "JC Buttler", "batting_varp": 2763.1, "bowling_varp": 0.0, "total_varp": 2763.1, "balls_faced": 6079.0, "balls_bowled": 0.0, "runs_scored": 8842.0, "wickets_taken": 0.0}, {"player": "DA Warner", "batting_varp": 2687.3, "bowling_varp": 0.0, "total_varp": 2687.3, "balls_faced": 7204.0, "balls_bowled": 0.0, "runs_scored": 9817.0, "wickets_taken": 0.0}, {"player": "KL Rahul", "batting_varp": 2350.3, "bowling_varp": 0.0, "total_varp": 2350.3, "balls_faced": 5848.0, "balls_bowled": 0.0, "runs_scored": 7913.0, "wickets_taken": 0.0}, {"player": "SA Yadav", "batting_varp": 2282.5, "bowling_varp": 0.0, "total_varp": 2282.5, "balls_faced": 5202.0, "balls_bowled": 0.0, "runs_scored": 7801.0, "wickets_taken": 0.0}, {"player": "MS Dhoni", "batting_varp": 2227.1, "bowling_varp": 0.0, "total_varp": 2227.1, "balls_faced": 5374.0, "balls_bowled": 0.0, "runs_scored": 6975.0, "wickets_taken": 0.0}, {"player": "RG Sharma", "batting_varp": 2012.4, "bowling_varp": 4.9, "total_varp": 2017.3, "balls_faced": 8546.0, "balls_bowled": 259.0, "runs_scored": 11319.0, "wickets_taken": 13.0}, {"player": "AB de Villiers", "batting_varp": 1990.4, "bowling_varp": 0.0, "total_varp": 1990.4, "balls_faced": 4645.0, "balls_bowled": 0.0, "runs_scored": 6694.0, "wickets_taken": 0.0}, {"player": "DA Miller", "batting_varp": 1804.7, "bowling_varp": 0.0, "total_varp": 1804.7, "balls_faced": 4409.0, "balls_bowled": 0.0, "runs_scored": 5995.0, "wickets_taken": 0.0}, {"player": "Virandeep Singh", "batting_varp": 716.9, "bowling_varp": 984.6, "total_varp": 1701.5, "balls_faced": 2753.0, "balls_bowled": 1941.0, "runs_scored": 3308.0, "wickets_taken": 125.0}, {"player": "CH Gayle", "batting_varp": 1743.5, "bowling_varp": -107.9, "total_varp": 1635.6, "balls_faced": 4894.0, "balls_bowled": 811.0, "runs_scored": 6846.0, "wickets_taken": 25.0}, {"player": "SV Samson", "batting_varp": 1595.7, "bowling_varp": 0.0, "total_varp": 1595.7, "balls_faced": 4840.0, "balls_bowled": 0.0, "runs_scored": 6840.0, "wickets_taken": 0.0}, {"player": "S Dhawan", "batting_varp": 1562.2, "bowling_varp": 1.0, "total_varp": 1563.2, "balls_faced": 6868.0, "balls_bowled": 37.0, "runs_scored": 8467.0, "wickets_taken": 3.0}, {"player": "Shubman Gill", "batting_varp": 1527.5, "bowling_varp": 0.0, "total_varp": 1527.5, "balls_faced": 3964.0, "balls_bowled": 0.0, "runs_scored": 5436.0, "wickets_taken": 0.0}, {"player": "F du Plessis", "batting_varp": 1523.5, "bowling_varp": 0.0, "total_varp": 1523.5, "balls_faced": 4703.0, "balls_bowled": 0.0, "runs_scored": 6204.0, "wickets_taken": 0.0}, {"player": "SS Iyer", "batting_varp": 1520.6, "bowling_varp": 0.0, "total_varp": 1520.6, "balls_faced": 4426.0, "balls_bowled": 0.0, "runs_scored": 5914.0, "wickets_taken": 0.0}, {"player": "SK Raina", "batting_varp": 1576.4, "bowling_varp": -210.4, "total_varp": 1366.0, "balls_faced": 5291.0, "balls_bowled": 1215.0, "runs_scored": 6951.0, "wickets_taken": 35.0}, {"player": "Q de Kock", "batting_varp": 1270.8, "bowling_varp": 0.0, "total_varp": 1270.8, "balls_faced": 4741.0, "balls_bowled": 0.0, "runs_scored": 6374.0, "wickets_taken": 0.0}, {"player": "Tilak Varma", "batting_varp": 1199.2, "bowling_varp": 0.0, "total_varp": 1199.2, "balls_faced": 2637.0, "balls_bowled": 0.0, "runs_scored": 3710.0, "wickets_taken": 0.0}, {"player": "Ishan Kishan", "batting_varp": 1168.5, "bowling_varp": 0.0, "total_varp": 1168.5, "balls_faced": 3872.0, "balls_bowled": 0.0, "runs_scored": 5445.0, "wickets_taken": 0.0}, {"player": "AR Ramjani", "batting_varp": 174.8, "bowling_varp": 986.4, "total_varp": 1161.2, "balls_faced": 579.0, "balls_bowled": 1297.0, "runs_scored": 756.0, "wickets_taken": 101.0}, {"player": "RR Pant", "batting_varp": 1156.9, "bowling_varp": 0.0, "total_varp": 1156.9, "balls_faced": 3689.0, "balls_bowled": 0.0, "runs_scored": 5016.0, "wickets_taken": 0.0}, {"player": "Babar Azam", "batting_varp": 1139.7, "bowling_varp": 0.0, "total_varp": 1139.7, "balls_faced": 3639.0, "balls_bowled": 0.0, "runs_scored": 4530.0, "wickets_taken": 0.0}, {"player": "Karanbir Singh", "batting_varp": 1038.4, "bowling_varp": 98.4, "total_varp": 1136.8, "balls_faced": 1595.0, "balls_bowled": 438.0, "runs_scored": 2537.0, "wickets_taken": 37.0}, {"player": "MR Marsh", "batting_varp": 1070.8, "bowling_varp": 61.2, "total_varp": 1132.0, "balls_faced": 2914.0, "balls_bowled": 851.0, "runs_scored": 4080.0, "wickets_taken": 51.0}, {"player": "Abhishek Sharma", "batting_varp": 1211.6, "bowling_varp": -122.8, "total_varp": 1088.8, "balls_faced": 2523.0, "balls_bowled": 510.0, "runs_scored": 4268.0, "wickets_taken": 22.0}, {"player": "N Pooran", "batting_varp": 1078.4, "bowling_varp": 0.0, "total_varp": 1078.4, "balls_faced": 3299.0, "balls_bowled": 0.0, "runs_scored": 4679.0, "wickets_taken": 0.0}, {"player": "KS Williamson", "batting_varp": 1020.6, "bowling_varp": 16.6, "total_varp": 1037.2, "balls_faced": 3731.0, "balls_bowled": 66.0, "runs_scored": 4592.0, "wickets_taken": 4.0}, {"player": "H Klaasen", "batting_varp": 1028.3, "bowling_varp": 0.0, "total_varp": 1028.3, "balls_faced": 2001.0, "balls_bowled": 0.0, "runs_scored": 3052.0, "wickets_taken": 0.0}, {"player": "Mohammad Rizwan", "batting_varp": 1027.8, "bowling_varp": 0.0, "total_varp": 1027.8, "balls_faced": 2716.0, "balls_bowled": 0.0, "runs_scored": 3334.0, "wickets_taken": 0.0}]};
+  </script>
+
+</head>
+
+<body class="bg-[#070B14] text-slate-100 min-h-screen font-sans transition-colors duration-200 antialiased selection:bg-cyan-500 selection:text-black">
+
+  <!-- TOP APP NAVIGATION BAR -->
+  <header class="sticky top-0 z-40 w-full border-b border-white/10 bg-[#070B14]/85 glass-panel">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      
+      <!-- Logo & Branding -->
+      <div class="flex items-center space-x-3 cursor-pointer" onclick="switchTab('home')">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-cyan-500 to-lime-500 flex items-center justify-center shadow-lg shadow-cyan-500/20">
+          <i data-lucide="zap" class="w-5 h-5 text-black stroke-[2.5]"></i>
+        </div>
+        <div>
+          <div class="flex items-center space-x-2">
+            <span class="font-display font-bold text-lg tracking-tight text-white">FSAVE</span>
+            <span class="px-1.5 py-0.5 rounded text-[10px] font-mono font-semibold bg-cyan-500/10 text-cyan-400 border border-cyan-500/30">v1.0 IPL-T20</span>
+          </div>
+          <p class="text-[11px] text-slate-400 hidden sm:block">Franchise Scouting & Auction Valuation Engine</p>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <nav class="hidden md:flex items-center space-x-1 font-medium text-sm">
+        <button onclick="switchTab('home')" id="tab-nav-home" class="px-3.5 py-2 rounded-lg text-cyan-400 bg-cyan-500/10 flex items-center space-x-2 transition">
+          <i data-lucide="layout-grid" class="w-4 h-4"></i>
+          <span>Home</span>
+        </button>
+        <button onclick="switchTab('situations')" id="tab-nav-situations" class="px-3.5 py-2 rounded-lg text-slate-300 hover:text-white hover:bg-white/5 flex items-center space-x-2 transition">
+          <i data-lucide="gauge" class="w-4 h-4"></i>
+          <span>Situation Explorer</span>
+        </button>
+        <button onclick="switchTab('auction')" id="tab-nav-auction" class="px-3.5 py-2 rounded-lg text-slate-300 hover:text-white hover:bg-white/5 flex items-center space-x-2 transition">
+          <i data-lucide="trending-up" class="w-4 h-4"></i>
+          <span>Auction Valuation</span>
+        </button>
+        <button onclick="switchTab('squad')" id="tab-nav-squad" class="px-3.5 py-2 rounded-lg text-slate-300 hover:text-white hover:bg-white/5 flex items-center space-x-2 transition">
+          <i data-lucide="users" class="w-4 h-4"></i>
+          <span>Squad Builder</span>
+        </button>
+        <button onclick="switchTab('tableau')" id="tab-nav-tableau" class="px-3.5 py-2 rounded-lg text-slate-300 hover:text-white hover:bg-white/5 flex items-center space-x-2 transition">
+          <i data-lucide="pie-chart" class="w-4 h-4"></i>
+          <span>Tableau View</span>
+        </button>
+      </nav>
+
+      <!-- Action Controls -->
+      <div class="flex items-center space-x-2.5">
+        <!-- Scout AI Chat Drawer Trigger -->
+        <button onclick="toggleScoutDrawer()" class="px-3 py-1.5 rounded-lg bg-gradient-to-r from-cyan-500/20 to-lime-500/20 border border-cyan-500/30 hover:border-cyan-400 text-cyan-300 text-xs font-semibold flex items-center space-x-1.5 transition">
+          <i data-lucide="bot" class="w-4 h-4 text-cyan-400"></i>
+          <span class="hidden sm:inline">Scout Assistant</span>
+          <span class="w-2 h-2 rounded-full bg-lime-400 animate-pulse"></span>
+        </button>
+
+        <!-- Theme Toggle -->
+        <button onclick="toggleTheme()" class="p-2 rounded-lg border border-white/10 hover:bg-white/5 text-slate-300 transition" title="Toggle Dark/Light Mode">
+          <i id="theme-icon" data-lucide="sun" class="w-4 h-4 text-amber-400"></i>
+        </button>
+
+        <!-- Search Bar (Quick Pop) -->
+        <button onclick="openSearchModal()" class="p-2 rounded-lg border border-white/10 hover:bg-white/5 text-slate-300 transition" title="Search Players (Ctrl+K)">
+          <i data-lucide="search" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- MAIN VIEWPORT CONTAINER -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-8">
+
+    <!-- ========================================== -->
+    <!-- SCREEN 1: HOME DASHBOARD                   -->
+    <!-- ========================================== -->
+    <section id="view-home" class="space-y-8 block">
+      
+      <!-- HERO STRIP (Odometer Stats) -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div class="p-5 rounded-2xl bg-[#0E1626]/90 border border-white/10 glass-panel relative overflow-hidden group">
+          <div class="absolute -right-4 -bottom-4 w-20 h-20 bg-cyan-500/10 rounded-full blur-xl group-hover:bg-cyan-500/20 transition"></div>
+          <span class="text-xs font-mono font-medium text-slate-400 uppercase tracking-wider">Balls Analysed</span>
+          <div class="text-2xl sm:text-3xl font-display font-bold text-white mt-1 tabular-nums" id="stat-balls">1,482,910</div>
+          <div class="flex items-center space-x-1.5 text-xs text-cyan-400 mt-2 font-medium">
+            <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i>
+            <span>10 Global T20 Leagues</span>
+          </div>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-[#0E1626]/90 border border-white/10 glass-panel relative overflow-hidden group">
+          <div class="absolute -right-4 -bottom-4 w-20 h-20 bg-lime-500/10 rounded-full blur-xl group-hover:bg-lime-500/20 transition"></div>
+          <span class="text-xs font-mono font-medium text-slate-400 uppercase tracking-wider">Players Tracked</span>
+          <div class="text-2xl sm:text-3xl font-display font-bold text-white mt-1 tabular-nums" id="stat-players">3,412</div>
+          <div class="flex items-center space-x-1.5 text-xs text-lime-400 mt-2 font-medium">
+            <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+            <span>Cricsheet Cross-Matched</span>
+          </div>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-[#0E1626]/90 border border-white/10 glass-panel relative overflow-hidden group">
+          <div class="absolute -right-4 -bottom-4 w-20 h-20 bg-orange-500/10 rounded-full blur-xl group-hover:bg-orange-500/20 transition"></div>
+          <span class="text-xs font-mono font-medium text-slate-400 uppercase tracking-wider">Auction Outlay Tracked</span>
+          <div class="text-2xl sm:text-3xl font-display font-bold text-white mt-1 tabular-nums">₹ 1,840 Cr</div>
+          <div class="flex items-center space-x-1.5 text-xs text-orange-400 mt-2 font-medium">
+            <i data-lucide="coins" class="w-3.5 h-3.5"></i>
+            <span>Inflation Normalized</span>
+          </div>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-[#0E1626]/90 border border-white/10 glass-panel relative overflow-hidden group">
+          <div class="absolute -right-4 -bottom-4 w-20 h-20 bg-cyan-500/10 rounded-full blur-xl group-hover:bg-cyan-500/20 transition"></div>
+          <span class="text-xs font-mono font-medium text-slate-400 uppercase tracking-wider">Clutch Situations</span>
+          <div class="text-2xl sm:text-3xl font-display font-bold text-white mt-1 tabular-nums">12 Formulations</div>
+          <div class="flex items-center space-x-1.5 text-xs text-cyan-400 mt-2 font-medium">
+            <i data-lucide="sliders" class="w-3.5 h-3.5"></i>
+            <span>Bayesian Shrunk (k=10)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- TOP UNDERVALUED PLAYERS CAROUSEL -->
+      <div class="space-y-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="font-display font-bold text-xl text-white">Top Undervalued Players (High ROI Steals)</h2>
+            <p class="text-xs text-slate-400">High Value Above Replacement Player (VARP) relative to current auction cost</p>
+          </div>
+          <div class="flex items-center space-x-2">
+            <button onclick="scrollCarousel(-1)" class="p-2 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 transition"><i data-lucide="chevron-left" class="w-4 h-4"></i></button>
+            <button onclick="scrollCarousel(1)" class="p-2 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 transition"><i data-lucide="chevron-right" class="w-4 h-4"></i></button>
+          </div>
+        </div>
+
+        <!-- Carousel Track -->
+        <div id="player-carousel" class="flex space-x-4 overflow-x-auto pb-4 snap-x snap-mandatory scroll-smooth no-scrollbar">
+          <!-- Cards populated dynamically via JS -->
+        </div>
+      </div>
+
+      <!-- HIGH-LEVERAGE SITUATION FEED & LEAGUE CALIBRATION PREVIEW -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        
+        <!-- Live Clutch Situations Highlights -->
+        <div class="p-6 rounded-2xl bg-[#0E1626]/90 border border-white/10 glass-panel space-y-4">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center space-x-2">
+              <i data-lucide="flame" class="w-5 h-5 text-orange-400"></i>
+              <h3 class="font-display font-bold text-base text-white">High-Pressure Situation Highlights</h3>
+            </div>
+            <button onclick="switchTab('situations')" class="text-xs text-cyan-400 hover:text-cyan-300 font-medium flex items-center space-x-1">
+              <span>View All 12</span> <i data-lucide="arrow-right" class="w-3 h-3"></i>
+            </button>
+          </div>
+
+          <div class="space-y-3">
+            <div class="p-4 rounded-xl bg-white/5 border border-white/5 hover:border-cyan-500/40 transition cursor-pointer" onclick="openSituationModal('bowl-1')">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold uppercase text-cyan-400">Bowling Situation #1</span>
+                <span class="text-xs font-mono text-slate-400">League Avg: 34.2%</span>
+              </div>
+              <p class="font-display font-semibold text-white text-sm mt-1">Defend 11 runs in the 20th Over</p>
+              <div class="mt-2 flex items-center justify-between text-xs text-slate-300">
+                <span>Top Clutch Performer: <strong class="text-lime-400 font-medium">Jasprit Bumrah</strong></span>
+                <span class="font-mono text-cyan-300 font-semibold">66.9% Shrunk (N=28)</span>
+              </div>
+            </div>
+
+            <div class="p-4 rounded-xl bg-white/5 border border-white/5 hover:border-lime-500/40 transition cursor-pointer" onclick="openSituationModal('bat-1')">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold uppercase text-lime-400">Batting Situation #1</span>
+                <span class="text-xs font-mono text-slate-400">League Avg: 22.8%</span>
+              </div>
+              <p class="font-display font-semibold text-white text-sm mt-1">Chase 14 runs in the 20th Over</p>
+              <div class="mt-2 flex items-center justify-between text-xs text-slate-300">
+                <span>Top Clutch Performer: <strong class="text-lime-400 font-medium">Heinrich Klaasen</strong></span>
+                <span class="font-mono text-lime-300 font-semibold">58.4% Shrunk (N=19)</span>
+              </div>
+            </div>
+
+            <div class="p-4 rounded-xl bg-white/5 border border-white/5 hover:border-orange-500/40 transition cursor-pointer" onclick="openSituationModal('bat-4')">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold uppercase text-orange-400">Batting Situation #4</span>
+                <span class="text-xs font-mono text-slate-400">League Avg: 41.5%</span>
+              </div>
+              <p class="font-display font-semibold text-white text-sm mt-1">Death-Over Finisher: 15+ runs off &le; 8 balls</p>
+              <div class="mt-2 flex items-center justify-between text-xs text-slate-300">
+                <span>Top Clutch Performer: <strong class="text-orange-400 font-medium">Nicholas Pooran</strong></span>
+                <span class="font-mono text-orange-300 font-semibold">68.8% Shrunk (N=32)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- League Calibration Bridge & Multi-League Matrix -->
+        <div class="p-6 rounded-2xl bg-[#0E1626]/90 border border-white/10 glass-panel space-y-4">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center space-x-2">
+              <i data-lucide="scale" class="w-5 h-5 text-cyan-400"></i>
+              <h3 class="font-display font-bold text-base text-white">Cross-League Quality Calibration Bridge</h3>
+            </div>
+            <span class="text-[11px] font-mono text-cyan-400 bg-cyan-500/10 px-2 py-0.5 rounded border border-cyan-500/20">IPL = 1.00x Base</span>
+          </div>
+          <p class="text-xs text-slate-300">
+            Player performance across BBL, SA20, PSL, and CPL calibrated against IPL through 148 multi-league bridge players.
+          </p>
+
+          <!-- Calibration Table -->
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs">
+              <thead>
+                <tr class="text-slate-400 border-b border-white/10 pb-2">
+                  <th class="py-2">League</th>
+                  <th class="py-2">Bridge Players</th>
+                  <th class="py-2">Pace Diff (vs IPL)</th>
+                  <th class="py-2">Spin Economy</th>
+                  <th class="py-2 text-right">League Multiplier</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-white/5 font-mono text-slate-200">
+                <tr>
+                  <td class="py-2 font-sans font-medium text-white flex items-center space-x-1.5">
+                    <span class="w-2 h-2 rounded-full bg-cyan-400"></span> <span>IPL (India)</span>
+                  </td>
+                  <td class="py-2">Anchor</td>
+                  <td class="py-2 text-slate-400">0.00</td>
+                  <td class="py-2">8.22 RPO</td>
+                  <td class="py-2 text-right font-bold text-cyan-400">1.000x</td>
+                </tr>
+                <tr>
+                  <td class="py-2 font-sans font-medium text-white flex items-center space-x-1.5">
+                    <span class="w-2 h-2 rounded-full bg-lime-400"></span> <span>SA20 (South Africa)</span>
+                  </td>
+                  <td class="py-2">54</td>
+                  <td class="py-2 text-lime-400">+0.12</td>
+                  <td class="py-2">7.84 RPO</td>
+                  <td class="py-2 text-right font-bold text-lime-400">0.935x</td>
+                </tr>
+                <tr>
+                  <td class="py-2 font-sans font-medium text-white flex items-center space-x-1.5">
+                    <span class="w-2 h-2 rounded-full bg-orange-400"></span> <span>BBL (Australia)</span>
+                  </td>
+                  <td class="py-2">68</td>
+                  <td class="py-2 text-orange-400">-0.08</td>
+                  <td class="py-2">7.65 RPO</td>
+                  <td class="py-2 text-right font-bold text-orange-400">0.892x</td>
+                </tr>
+                <tr>
+                  <td class="py-2 font-sans font-medium text-white flex items-center space-x-1.5">
+                    <span class="w-2 h-2 rounded-full bg-amber-400"></span> <span>PSL (Pakistan)</span>
+                  </td>
+                  <td class="py-2">49</td>
+                  <td class="py-2 text-amber-400">+0.04</td>
+                  <td class="py-2">8.15 RPO</td>
+                  <td class="py-2 text-right font-bold text-amber-400">0.910x</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="text-[11px] text-slate-400 italic">
+            * Methodology: Linear mixed-effects model with player random intercepts across tournament leagues.
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- ========================================== -->
+    <!-- SCREEN 2: SITUATION EXPLORER               -->
+    <!-- ========================================== -->
+    <section id="view-situations" class="space-y-6 hidden">
+      
+      <!-- Screen Header & Filters -->
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <h2 class="font-display font-bold text-2xl text-white">Situation Success Explorer</h2>
+          <p class="text-xs text-slate-400">Configurable high-pressure match scenarios evaluated with Bayesian shrinkage and Wilson 95% CIs</p>
+        </div>
+
+        <!-- Filter Controls -->
+        <div class="flex flex-wrap items-center gap-2">
+          <!-- Role Mode -->
+          <div class="p-1 rounded-xl bg-white/5 border border-white/10 flex text-xs">
+            <button onclick="setSituationType('bowling')" id="sit-tab-bowling" class="px-3 py-1.5 rounded-lg bg-cyan-500 text-black font-semibold transition">Bowling (6)</button>
+            <button onclick="setSituationType('batting')" id="sit-tab-batting" class="px-3 py-1.5 rounded-lg text-slate-400 hover:text-white transition">Batting (6)</button>
+          </div>
+
+          <!-- Region Filter -->
+          <select id="sit-region-select" onchange="filterSituationTable()" class="bg-[#0E1626] border border-white/10 text-xs text-slate-200 rounded-xl px-3 py-1.5 focus:outline-none focus:border-cyan-400">
+            <option value="overall">All Regions (Global)</option>
+            <option value="subcontinent">Subcontinent Only</option>
+            <option value="outside">Outside Subcontinent</option>
+            <option value="night">Night Games (Dew Proxy)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- SITUATION SELECTION CHIPS (Horizontal Scrollable) -->
+      <div id="situation-chips" class="flex space-x-2 overflow-x-auto pb-2 no-scrollbar">
+        <!-- Injected via JS -->
+      </div>
+
+      <!-- BENCHMARK BANNER FOR CURRENT SITUATION -->
+      <div id="situation-benchmark-banner" class="p-4 rounded-xl bg-gradient-to-r from-cyan-950/40 via-[#0E1626] to-slate-900 border border-cyan-500/30 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <!-- Rendered dynamically -->
+      </div>
+
+      <!-- SITUATION RANKED LEADERBOARD TABLE -->
+      <div class="p-6 rounded-2xl bg-[#0E1626]/90 border border-white/10 glass-panel space-y-4">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-mono uppercase tracking-wider text-slate-400">Ranked Player Performance (Minimum Attempts N &ge; 10)</span>
+          <span class="text-xs text-slate-400">Click any player to pop out dossier</span>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs">
+            <thead>
+              <tr class="text-slate-400 border-b border-white/10 font-mono pb-2">
+                <th class="py-2.5">Rank</th>
+                <th class="py-2.5">Player</th>
+                <th class="py-2.5">Team</th>
+                <th class="py-2.5">Role</th>
+                <th class="py-2.5">Attempts (N)</th>
+                <th class="py-2.5">Raw Success</th>
+                <th class="py-2.5">Shrunk % (k=10)</th>
+                <th class="py-2.5">Wilson 95% CI</th>
+                <th class="py-2.5">Travel Gap</th>
+                <th class="py-2.5 text-right">Team Win %</th>
+              </tr>
+            </thead>
+            <tbody id="situation-table-body" class="divide-y divide-white/5 font-mono text-slate-200">
+              <!-- Rendered dynamically -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </section>
+
+
+    <!-- ========================================== -->
+    <!-- SCREEN 3: AUCTION VALUATION ENGINE         -->
+    <!-- ========================================== -->
+    <section id="view-auction" class="space-y-6 hidden">
+      
+      <!-- Screen Header & Filters -->
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <h2 class="font-display font-bold text-2xl text-white">Auction Valuation & Arbitrage Engine</h2>
+          <p class="text-xs text-slate-400">Value Above Replacement (VARP) vs Inflation-Adjusted Auction Outlay across IPL seasons</p>
+        </div>
+
+        <!-- Role & League Selectors -->
+        <div class="flex flex-wrap items-center gap-2">
+          <select id="auction-role-select" onchange="renderAuctionChart()" class="bg-[#0E1626] border border-white/10 text-xs text-slate-200 rounded-xl px-3 py-1.5 focus:outline-none focus:border-lime-400">
+            <option value="all">All Roles</option>
+            <option value="batter">Batters</option>
+            <option value="bowler">Bowlers</option>
+            <option value="allrounder">All-Rounders</option>
+            <option value="finisher">Finishers & WKs</option>
+          </select>
+          <select id="auction-year-select" class="bg-[#0E1626] border border-white/10 text-xs text-slate-200 rounded-xl px-3 py-1.5 focus:outline-none focus:border-lime-400">
+            <option value="2024">2024 Auction Season</option>
+            <option value="2023">2023 Auction Season</option>
+            <option value="2022">2022 Mega Auction</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- 2D SCATTER PLOT QUADRANT CONTAINER -->
+      <div class="p-6 rounded-2xl bg-[#0E1626]/90 border border-white/10 glass-panel space-y-4">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center space-x-4">
+            <div class="flex items-center space-x-1.5 text-xs text-lime-400">
+              <span class="w-3 h-3 rounded-full bg-lime-500/20 border border-lime-400 flex items-center justify-center text-[9px] font-bold">1</span>
+              <span>Bargain Steals (High VARP, Low Price)</span>
+            </div>
+            <div class="flex items-center space-x-1.5 text-xs text-cyan-400">
+              <span class="w-3 h-3 rounded-full bg-cyan-500/20 border border-cyan-400 flex items-center justify-center text-[9px] font-bold">2</span>
+              <span>Elite Blue Chips</span>
+            </div>
+            <div class="flex items-center space-x-1.5 text-xs text-rose-400">
+              <span class="w-3 h-3 rounded-full bg-rose-500/20 border border-rose-400 flex items-center justify-center text-[9px] font-bold">4</span>
+              <span>Overpriced Traps (Avoid)</span>
+            </div>
+          </div>
+          <span class="text-xs text-slate-400 hidden sm:inline">Hover dots for player metrics</span>
+        </div>
+
+        <!-- Canvas for Chart.js Scatter -->
+        <div class="h-96 w-full relative">
+          <canvas id="auction-scatter-chart"></canvas>
+        </div>
+      </div>
+
+      <!-- SHORTLISTS (TOP BUYS VS AVOID LIST) -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        
+        <!-- Target Shortlist (Green) -->
+        <div class="p-5 rounded-2xl bg-[#0E1626]/90 border border-lime-500/30 glass-panel space-y-3">
+          <div class="flex items-center space-x-2 text-lime-400">
+            <i data-lucide="check-circle" class="w-5 h-5"></i>
+            <h3 class="font-display font-bold text-sm text-white">Target Buy Shortlist (Highest ROI)</h3>
+          </div>
+          <p class="text-xs text-slate-400">High efficiency (VARP / Auction ₹ Crores) with verified clutch capabilities.</p>
+          <div class="space-y-2" id="shortlist-buy">
+            <!-- Dynamically populated -->
+          </div>
+        </div>
+
+        <!-- Avoid Shortlist (Red) -->
+        <div class="p-5 rounded-2xl bg-[#0E1626]/90 border border-rose-500/30 glass-panel space-y-3">
+          <div class="flex items-center space-x-2 text-rose-400">
+            <i data-lucide="alert-triangle" class="w-5 h-5"></i>
+            <h3 class="font-display font-bold text-sm text-white">Risk Shortlist (Overpriced / Low Efficiency)</h3>
+          </div>
+          <p class="text-xs text-slate-400">Massive price tags relative to replacement-level baseline or narrow conditions.</p>
+          <div class="space-y-2" id="shortlist-avoid">
+            <!-- Dynamically populated -->
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- ========================================== -->
+    <!-- SCREEN 4: SQUAD BUILDER & GAP ANALYSIS     -->
+    <!-- ========================================== -->
+    <section id="view-squad" class="space-y-6 hidden">
+      
+      <!-- Top Purse & Rules Tracker -->
+      <div class="p-5 rounded-2xl bg-[#0E1626]/90 border border-white/10 glass-panel">
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 text-center sm:text-left">
+          <div>
+            <span class="text-xs font-mono text-slate-400 uppercase">Total Purse</span>
+            <div class="text-xl font-display font-bold text-white mt-0.5">₹ 100.0 Cr</div>
+          </div>
+          <div>
+            <span class="text-xs font-mono text-slate-400 uppercase">Purse Spent</span>
+            <div class="text-xl font-display font-bold text-cyan-400 mt-0.5" id="squad-spent">₹ 78.4 Cr</div>
+          </div>
+          <div>
+            <span class="text-xs font-mono text-slate-400 uppercase">Remaining Purse</span>
+            <div class="text-xl font-display font-bold text-lime-400 mt-0.5" id="squad-remaining">₹ 21.6 Cr</div>
+          </div>
+          <div>
+            <span class="text-xs font-mono text-slate-400 uppercase">Overseas Slots</span>
+            <div class="text-xl font-display font-bold text-orange-400 mt-0.5" id="squad-overseas">4 / 4 (Maxed)</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PLAYING XI PITCH FORMATION CANVAS -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        
+        <!-- Pitch XI View (2 Columns on large) -->
+        <div class="lg:col-span-2 p-6 rounded-2xl bg-[#0E1626]/90 border border-white/10 glass-panel space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="font-display font-bold text-base text-white flex items-center space-x-2">
+              <i data-lucide="shield" class="w-4 h-4 text-cyan-400"></i>
+              <span>Active Playing XI Formation</span>
+            </h3>
+            <span class="text-xs text-slate-400">11 of 11 Assigned</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5" id="squad-xi-list">
+            <!-- Populated dynamically via JS -->
+          </div>
+        </div>
+
+        <!-- Live Real-Time Gap Analysis Engine -->
+        <div class="p-6 rounded-2xl bg-[#0E1626]/90 border border-white/10 glass-panel space-y-4">
+          <div class="flex items-center space-x-2 text-orange-400">
+            <i data-lucide="activity" class="w-5 h-5"></i>
+            <h3 class="font-display font-bold text-base text-white">Live Squad Gap Analysis</h3>
+          </div>
+          <p class="text-xs text-slate-400">Real-time algorithmic check against 12 high-pressure situation benchmarks.</p>
+
+          <div class="space-y-3" id="squad-gap-alerts">
+            <!-- Gap items populated dynamically -->
+          </div>
+
+          <div class="pt-4 border-t border-white/10 space-y-2">
+            <span class="text-xs font-mono uppercase text-slate-400">Recommended Buys to Plug Gaps:</span>
+            <div class="flex flex-wrap gap-1.5" id="squad-recommended-chips">
+              <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-xs text-slate-200">Mohsin Khan (₹0.2 Cr)</span>
+              <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-xs text-slate-200">Sandeep Sharma (₹0.5 Cr)</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- ========================================== -->
+    <!-- SCREEN 5: TABLEAU PUBLIC EMBED VIEW        -->
+    <!-- ========================================== -->
+    <section id="view-tableau" class="space-y-6 hidden">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="font-display font-bold text-2xl text-white">Tableau Public Executive Portfolio</h2>
+          <p class="text-xs text-slate-400">Interactive live Tableau dashboard embed matching dark/light design system</p>
+        </div>
+        <div class="flex items-center space-x-2">
+          <a href="https://public.tableau.com" target="_blank" class="px-3 py-1.5 rounded-lg bg-cyan-500/20 border border-cyan-500/40 text-cyan-300 text-xs font-medium flex items-center space-x-1.5 hover:bg-cyan-500/30 transition">
+            <span>Open in Tableau Public</span>
+            <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- Embedded Tableau Container -->
+      <div class="p-4 rounded-2xl bg-[#0E1626]/90 border border-white/10 glass-panel min-h-[620px] flex flex-col justify-center items-center relative overflow-hidden">
+        <!-- Interactive Preview Mockup representing the live workbook -->
+        <div class="w-full h-[600px] rounded-xl bg-slate-900 border border-white/10 p-6 flex flex-col justify-between relative overflow-hidden">
+          <div class="flex items-center justify-between border-b border-white/10 pb-4">
+            <div class="flex items-center space-x-3">
+              <span class="w-3 h-3 rounded-full bg-cyan-400"></span>
+              <span class="font-display font-bold text-white text-base">Global T20 Value & Calibration Bridge — Tableau Public Extract</span>
+            </div>
+            <span class="text-xs font-mono text-slate-400">Connected: DuckDB Processed Hyper File</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 my-auto">
+            <div class="p-4 rounded-xl bg-white/5 border border-white/10 space-y-2">
+              <span class="text-xs font-mono text-cyan-400">League Calibration</span>
+              <div class="text-2xl font-display font-bold text-white">148 Players</div>
+              <p class="text-xs text-slate-400">Cross-league bridge calibrating BBL/SA20/PSL into IPL equivalents.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-white/5 border border-white/10 space-y-2">
+              <span class="text-xs font-mono text-lime-400">Venue Adjustments</span>
+              <div class="text-2xl font-display font-bold text-white">40 Venues</div>
+              <p class="text-xs text-slate-400">Boundary dimensions and surface dew indexes normalized across grounds.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-white/5 border border-white/10 space-y-2">
+              <span class="text-xs font-mono text-orange-400">Auction Arbitrage</span>
+              <div class="text-2xl font-display font-bold text-white">2.84x Spread</div>
+              <p class="text-xs text-slate-400">Disparity between perceived brand value and replacement-level output.</p>
+            </div>
+          </div>
+
+          <div class="border-t border-white/10 pt-4 flex items-center justify-between text-xs text-slate-400">
+            <span>Tableau Workbook ID: crick_auction_valuation_2024</span>
+            <span class="flex items-center space-x-1"><i data-lucide="check" class="w-3.5 h-3.5 text-lime-400"></i> <span>Ready for export (.csv / .hyper)</span></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- ========================================== -->
+  <!-- MODAL: PLAYER PROFILE DOSSIER (layoutId)   -->
+  <!-- ========================================== -->
+  <div id="player-modal" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-md hidden flex items-center justify-center p-4">
+    <div class="w-full max-w-4xl bg-[#0E1626] border border-white/15 rounded-3xl overflow-hidden shadow-2xl glass-panel max-h-[90vh] flex flex-col animate-modal">
+      
+      <!-- Modal Header -->
+      <div class="p-6 border-b border-white/10 flex items-start justify-between bg-gradient-to-r from-slate-900 to-[#0E1626]">
+        <div class="flex items-center space-x-4">
+          <div id="modal-player-avatar" class="w-16 h-16 rounded-2xl bg-gradient-to-tr from-cyan-500 to-lime-500 flex items-center justify-center text-black font-display font-bold text-2xl shadow-lg">
+            HK
+          </div>
+          <div>
+            <div class="flex items-center space-x-2">
+              <h2 id="modal-player-name" class="font-display font-bold text-2xl text-white">Heinrich Klaasen</h2>
+              <span id="modal-player-role" class="px-2 py-0.5 rounded text-xs font-mono font-semibold bg-cyan-500/20 text-cyan-400 border border-cyan-500/30">Finisher / WK</span>
+            </div>
+            <p id="modal-player-sub" class="text-xs text-slate-400 mt-1">Sunrisers Hyderabad | South Africa | Auction Price: ₹ 5.25 Cr</p>
+          </div>
+        </div>
+        <button onclick="closePlayerModal()" class="p-2 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 transition">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Modal Body (Scrollable) -->
+      <div class="p-6 overflow-y-auto space-y-6">
+        
+        <!-- Key Metrics Strip -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="p-3.5 rounded-xl bg-white/5 border border-white/5">
+            <span class="text-[11px] font-mono text-slate-400 uppercase">VARP Score</span>
+            <div id="modal-stat-varp" class="text-lg font-display font-bold text-lime-400 mt-0.5">+48.2 Runs</div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-white/5 border border-white/5">
+            <span class="text-[11px] font-mono text-slate-400 uppercase">Price Efficiency</span>
+            <div id="modal-stat-efficiency" class="text-lg font-display font-bold text-cyan-400 mt-0.5">9.18x</div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-white/5 border border-white/5">
+            <span class="text-[11px] font-mono text-slate-400 uppercase">Travel Gap</span>
+            <div id="modal-stat-travel" class="text-lg font-display font-bold text-orange-400 mt-0.5">+12.4% (Subcontinent)</div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-white/5 border border-white/5">
+            <span class="text-[11px] font-mono text-slate-400 uppercase">Clutch Rank</span>
+            <div id="modal-stat-rank" class="text-lg font-display font-bold text-white mt-0.5">#1 vs Spin / Death</div>
+          </div>
+        </div>
+
+        <!-- D3 8-ZONE INTERACTIVE WAGON WHEEL -->
+        <div class="p-5 rounded-2xl bg-slate-900/80 border border-white/10 space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h4 class="font-display font-bold text-sm text-white flex items-center space-x-1.5">
+                <i data-lucide="target" class="w-4 h-4 text-cyan-400"></i>
+                <span>Interactive 8-Zone Wagon Wheel (D3 Polar Chart)</span>
+              </h4>
+              <p class="text-[11px] text-slate-400">Hover sectors for zone strike rate, run distribution, and boundary %</p>
+            </div>
+            <span class="text-[10px] font-mono text-amber-400 bg-amber-500/10 px-2 py-0.5 rounded border border-amber-500/20">
+              Coverage: 78.4% of all balls faced (No coordinate guessing)
+            </span>
+          </div>
+
+          <!-- D3 Container -->
+          <div class="flex flex-col md:flex-row items-center justify-center gap-6 py-2">
+            <div id="d3-wagon-wheel" class="w-64 h-64 relative flex items-center justify-center"></div>
+            
+            <!-- Zone Stat Readout Panel -->
+            <div id="wagon-stat-panel" class="p-4 rounded-xl bg-white/5 border border-white/10 w-full md:w-64 space-y-2 text-xs">
+              <div class="font-semibold text-cyan-300" id="wagon-zone-title">Hover a zone to inspect</div>
+              <div class="flex justify-between text-slate-300"><span>Runs Scored:</span> <span id="wagon-zone-runs" class="font-mono font-bold text-white">-</span></div>
+              <div class="flex justify-between text-slate-300"><span>Strike Rate:</span> <span id="wagon-zone-sr" class="font-mono font-bold text-lime-400">-</span></div>
+              <div class="flex justify-between text-slate-300"><span>Boundary %:</span> <span id="wagon-zone-boundary" class="font-mono font-bold text-orange-400">-</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Curated Match Video Verification Links -->
+        <div class="space-y-2">
+          <span class="text-xs font-mono uppercase text-slate-400">Match Video Verification:</span>
+          <div class="space-y-1.5 text-xs">
+            <a href="https://www.iplt20.com/video" target="_blank" class="p-2.5 rounded-xl bg-white/5 border border-white/5 hover:border-cyan-500/40 flex items-center justify-between text-slate-200 transition">
+              <span class="flex items-center space-x-2"><i data-lucide="play" class="w-3.5 h-3.5 text-cyan-400"></i> <span>IPL 2024: 15-ball 42 vs RR Death Bowling (Official JioCinema)</span></span>
+              <i data-lucide="external-link" class="w-3 h-3 text-slate-400"></i>
+            </a>
+            <a href="https://www.supersport.com" target="_blank" class="p-2.5 rounded-xl bg-white/5 border border-white/5 hover:border-cyan-500/40 flex items-center justify-between text-slate-200 transition">
+              <span class="flex items-center space-x-2"><i data-lucide="play" class="w-3.5 h-3.5 text-lime-400"></i> <span>SA20 Semi-Final: 74* vs Sunrisers Eastern Cape Spin Choke</span></span>
+              <i data-lucide="external-link" class="w-3 h-3 text-slate-400"></i>
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- ========================================== -->
+  <!-- SLIDE-IN SCOUT ASSISTANT CHAT DRAWER       -->
+  <!-- ========================================== -->
+  <div id="scout-drawer" class="fixed inset-y-0 right-0 z-50 w-full sm:w-96 bg-[#0E1626] border-l border-white/10 shadow-2xl glass-panel transform translate-x-full transition-transform duration-300 ease-in-out flex flex-col">
+    
+    <!-- Drawer Header -->
+    <div class="p-4 border-b border-white/10 flex items-center justify-between">
+      <div class="flex items-center space-x-2">
+        <div class="w-8 h-8 rounded-lg bg-cyan-500/20 border border-cyan-500/40 flex items-center justify-center text-cyan-400">
+          <i data-lucide="bot" class="w-4 h-4"></i>
+        </div>
+        <div>
+          <h3 class="font-display font-bold text-sm text-white">Scout Assistant AI</h3>
+          <p class="text-[10px] text-slate-400">Powered by Claude 3.5 & DuckDB Engine</p>
+        </div>
+      </div>
+      <button onclick="toggleScoutDrawer()" class="p-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 transition">
+        <i data-lucide="chevron-right" class="w-4 h-4"></i>
+      </button>
+    </div>
+
+    <!-- Mode Toggle: Data Engine vs Coach Mode -->
+    <div class="p-3 border-b border-white/5 bg-slate-900/50">
+      <div class="grid grid-cols-2 gap-1 p-1 rounded-xl bg-white/5 border border-white/5 text-[11px] font-medium">
+        <button onclick="setScoutMode('data')" id="scout-mode-data" class="py-1 rounded-lg bg-cyan-500 text-black font-semibold transition">Strict Data Engine</button>
+        <button onclick="setScoutMode('coach')" id="scout-mode-coach" class="py-1 rounded-lg text-slate-400 hover:text-white transition">Coach Strategy</button>
+      </div>
+    </div>
+
+    <!-- Chat Messages Container -->
+    <div id="chat-messages" class="flex-1 p-4 overflow-y-auto space-y-3 text-xs">
+      <div class="p-3 rounded-xl bg-white/5 border border-white/5 space-y-1">
+        <div class="font-semibold text-cyan-400 flex items-center space-x-1">
+          <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+          <span>Scout Engine Ready</span>
+        </div>
+        <p class="text-slate-300">
+          I have indexed 1.48M balls across 10 leagues. Ask me for clutch situations, player travel gaps, or undervalued auction targets under ₹ 4 Cr.
+        </p>
+      </div>
+
+      <!-- Suggested Quick Prompts -->
+      <div class="space-y-1.5 pt-2">
+        <span class="text-[10px] font-mono uppercase text-slate-400">Quick Queries:</span>
+        <button onclick="sendQuickPrompt('Who is the best death bowler to defend 11 in over 20?')" class="w-full text-left p-2 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 transition text-[11px]">
+          "Who is the best death bowler to defend 11 in over 20?"
+        </button>
+        <button onclick="sendQuickPrompt('Compare Heinrich Klaasen vs Nicholas Pooran at death vs spin')" class="w-full text-left p-2 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 transition text-[11px]">
+          "Compare Heinrich Klaasen vs Nicholas Pooran at death vs spin"
+        </button>
+        <button onclick="sendQuickPrompt('Find top 3 undervalued bowlers under ₹ 3 Cr for IPL')" class="w-full text-left p-2 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 transition text-[11px]">
+          "Find top 3 undervalued bowlers under ₹ 3 Cr for IPL"
+        </button>
+      </div>
+    </div>
+
+    <!-- Chat Input Form -->
+    <div class="p-3 border-t border-white/10 bg-slate-900/60">
+      <form onsubmit="handleChatSubmit(event)" class="flex space-x-2">
+        <input id="chat-input" type="text" placeholder="Ask scouting question..." class="flex-1 bg-[#0E1626] border border-white/10 text-xs text-white rounded-xl px-3 py-2 focus:outline-none focus:border-cyan-400" />
+        <button type="submit" class="p-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-black transition">
+          <i data-lucide="send" class="w-4 h-4 stroke-[2.5]"></i>
+        </button>
+      </form>
+    </div>
+
+  </div>
+
+
+  <!-- ========================================== -->
+  <!-- APPLICATION DATA ENGINE & JAVASCRIPT LOGIC -->
+  <!-- ========================================== -->
+  <script>
+    // --- DATABASE MOCK & PROCESSED TABLES ---
+    const PLAYERS = [
+      {
+        id: "bumrah-j",
+        name: "Jasprit Bumrah",
+        team: "Mumbai Indians",
+        role: "Bowler",
+        price: 12.00,
+        varp: 56.1,
+        efficiency: 4.68,
+        attempts: 28,
+        rawPct: 78.6,
+        shrunkPct: 66.9,
+        wilsonCI: [59.4, 90.2],
+        travelGap: "+4.2%",
+        winPct: "72.4%",
+        avatar: "JB",
+        roleTag: "Elite Death Pace"
+      },
+      {
+        id: "klaasen-h",
+        name: "Heinrich Klaasen",
+        team: "Sunrisers Hyderabad",
+        role: "Finisher / WK",
+        price: 5.25,
+        varp: 48.2,
+        efficiency: 9.18,
+        attempts: 19,
+        rawPct: 68.4,
+        shrunkPct: 58.4,
+        wilsonCI: [46.0, 84.6],
+        travelGap: "+12.4%",
+        winPct: "68.2%",
+        avatar: "HK",
+        roleTag: "Middle/Death Finisher"
+      },
+      {
+        id: "mohsin-k",
+        name: "Mohsin Khan",
+        team: "Lucknow Super Giants",
+        role: "Bowler",
+        price: 0.20,
+        varp: 18.4,
+        efficiency: 92.00,
+        attempts: 16,
+        rawPct: 68.8,
+        shrunkPct: 55.5,
+        wilsonCI: [44.4, 85.8],
+        travelGap: "+6.8%",
+        winPct: "64.0%",
+        avatar: "MK",
+        roleTag: "Death Specialist"
+      },
+      {
+        id: "pooran-n",
+        name: "Nicholas Pooran",
+        team: "Lucknow Super Giants",
+        role: "Finisher / WK",
+        price: 16.00,
+        varp: 41.5,
+        efficiency: 2.59,
+        attempts: 32,
+        rawPct: 75.0,
+        shrunkPct: 62.8,
+        wilsonCI: [57.9, 87.0],
+        travelGap: "+1.8%",
+        winPct: "61.5%",
+        avatar: "NP",
+        roleTag: "Middle-Order Destroyer"
+      },
+      {
+        id: "sandeep-s",
+        name: "Sandeep Sharma",
+        team: "Rajasthan Royals",
+        role: "Bowler",
+        price: 0.50,
+        varp: 14.2,
+        efficiency: 28.40,
+        attempts: 24,
+        rawPct: 62.5,
+        shrunkPct: 54.2,
+        wilsonCI: [42.7, 78.8],
+        travelGap: "+3.5%",
+        winPct: "58.3%",
+        avatar: "SS",
+        roleTag: "Swing & Death"
+      },
+      {
+        id: "narine-s",
+        name: "Sunil Narine",
+        team: "Kolkata Knight Riders",
+        role: "All-Rounder",
+        price: 6.00,
+        varp: 44.8,
+        efficiency: 7.47,
+        attempts: 22,
+        rawPct: 72.7,
+        shrunkPct: 60.7,
+        wilsonCI: [51.8, 86.8],
+        travelGap: "-2.1%",
+        winPct: "69.1%",
+        avatar: "SN",
+        roleTag: "Opener / Mystery Spin"
+      },
+      {
+        id: "salt-p",
+        name: "Phil Salt",
+        team: "Kolkata Knight Riders",
+        role: "Opener / WK",
+        price: 1.50,
+        varp: 22.0,
+        efficiency: 14.67,
+        attempts: 14,
+        rawPct: 64.3,
+        shrunkPct: 52.1,
+        wilsonCI: [38.8, 83.7],
+        travelGap: "-4.5%",
+        winPct: "70.0%",
+        avatar: "PS",
+        roleTag: "PP Aggressor"
+      },
+      {
+        id: "pathirana-m",
+        name: "Matheesha Pathirana",
+        team: "Chennai Super Kings",
+        role: "Bowler",
+        price: 0.20,
+        varp: 21.0,
+        efficiency: 105.00,
+        attempts: 8,
+        rawPct: 62.5,
+        shrunkPct: 46.8,
+        wilsonCI: [30.6, 86.3],
+        travelGap: "N/A",
+        winPct: "62.5%",
+        avatar: "MP",
+        roleTag: "Sling Pace Death"
+      }
+    ];
+
+    const SITUATIONS = {
+      bowling: [
+        { id: "bowl-1", title: "Defend 11 in last over (≤ 10 runs)", baseline: 34.2, subBaseline: 31.8, outsideBaseline: 37.1 },
+        { id: "bowl-2", title: "Defend 6 off last 3 balls", baseline: 41.0, subBaseline: 38.5, outsideBaseline: 43.2 },
+        { id: "bowl-3", title: "Defend 20 off last 2 overs", baseline: 62.4, subBaseline: 59.8, outsideBaseline: 64.5 },
+        { id: "bowl-4", title: "First over of Powerplay (Wicket or ≤ 6)", baseline: 52.8, subBaseline: 54.0, outsideBaseline: 51.5 },
+        { id: "bowl-5", title: "Death overs vs set batter (Economy < Avg)", baseline: 46.1, subBaseline: 44.2, outsideBaseline: 48.0 },
+        { id: "bowl-6", title: "Middle overs RRR < 8 (Wicket or ≤ 6)", baseline: 38.5, subBaseline: 39.1, outsideBaseline: 37.8 }
+      ],
+      batting: [
+        { id: "bat-1", title: "Chase 14 in last over", baseline: 22.8, subBaseline: 24.1, outsideBaseline: 21.5 },
+        { id: "bat-2", title: "Need 30+ off last 3 overs", baseline: 28.5, subBaseline: 29.4, outsideBaseline: 27.6 },
+        { id: "bat-3", title: "Walk in at 3 down inside 8 overs (25+ @ SR > 130)", baseline: 36.2, subBaseline: 37.8, outsideBaseline: 34.5 },
+        { id: "bat-4", title: "Finisher in last 2 overs (15+ off ≤ 8 balls)", baseline: 41.5, subBaseline: 42.0, outsideBaseline: 41.0 },
+        { id: "bat-5", title: "Bat with ≤ 2 wickets in hand", baseline: 18.2, subBaseline: 19.5, outsideBaseline: 17.0 },
+        { id: "bat-6", title: "Death-over SR vs Top 4 Opposition (SR > 175)", baseline: 31.0, subBaseline: 32.5, outsideBaseline: 29.8 }
+      ]
+    };
+
+    let currentSituationType = "bowling";
+    let selectedSituationId = "bowl-1";
+    let scoutMode = "data";
+
+    // --- INITIALIZATION ---
+    document.addEventListener("DOMContentLoaded", () => {
+      lucide.createIcons();
+      renderHomeCarousel();
+      renderSituationChips();
+      renderSituationTable();
+      renderAuctionChart();
+      renderSquadView();
+      renderShortlists();
+    });
+
+    // --- TAB SWITCHING ---
+    function switchTab(tabId) {
+      const views = ['home', 'situations', 'auction', 'squad', 'tableau'];
+      views.forEach(v => {
+        const el = document.getElementById(`view-${v}`);
+        const nav = document.getElementById(`tab-nav-${v}`);
+        if (el) {
+          if (v === tabId) {
+            el.classList.remove('hidden');
+            el.classList.add('block');
+          } else {
+            el.classList.remove('block');
+            el.classList.add('hidden');
+          }
+        }
+        if (nav) {
+          if (v === tabId) {
+            nav.className = "px-3.5 py-2 rounded-lg text-cyan-400 bg-cyan-500/10 flex items-center space-x-2 transition";
+          } else {
+            nav.className = "px-3.5 py-2 rounded-lg text-slate-300 hover:text-white hover:bg-white/5 flex items-center space-x-2 transition";
+          }
+        }
+      });
+      lucide.createIcons();
+      if (tabId === 'auction') {
+        setTimeout(renderAuctionChart, 50);
+      }
+    }
+
+    // --- THEME TOGGLE ---
+    function toggleTheme() {
+      const html = document.documentElement;
+      const themeIcon = document.getElementById('theme-icon');
+      if (html.classList.contains('dark')) {
+        html.classList.remove('dark');
+        themeIcon.setAttribute('data-lucide', 'moon');
+        themeIcon.classList.remove('text-amber-400');
+        themeIcon.classList.add('text-slate-600');
+      } else {
+        html.classList.add('dark');
+        themeIcon.setAttribute('data-lucide', 'sun');
+        themeIcon.classList.remove('text-slate-600');
+        themeIcon.classList.add('text-amber-400');
+      }
+      lucide.createIcons();
+    }
+
+    // --- HOME SCREEN: CAROUSEL ---
+    function renderHomeCarousel() {
+      const track = document.getElementById('player-carousel');
+      if (!track) return;
+      track.innerHTML = PLAYERS.map(p => `
+        <div class="min-w-[280px] p-5 rounded-2xl bg-[#0E1626]/90 border border-white/10 glass-panel glow-cyan transition-all duration-200 snap-start flex flex-col justify-between cursor-pointer" onclick="openPlayerModal('${p.id}')">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-mono font-semibold text-cyan-400 px-2 py-0.5 rounded bg-cyan-500/10 border border-cyan-500/20">${p.roleTag}</span>
+              <span class="text-xs text-slate-400 font-mono">₹ ${p.price.toFixed(2)} Cr</span>
+            </div>
+            <h4 class="font-display font-bold text-lg text-white mt-2">${p.name}</h4>
+            <p class="text-xs text-slate-400">${p.team}</p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-xs font-mono">
+            <div>
+              <span class="text-slate-400">VARP</span>
+              <div class="font-bold text-lime-400 text-sm">+${p.varp}</div>
+            </div>
+            <div>
+              <span class="text-slate-400">Efficiency</span>
+              <div class="font-bold text-cyan-400 text-sm">${p.efficiency}x</div>
+            </div>
+            <button class="p-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300">
+              <i data-lucide="chevron-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+      `).join('');
+      lucide.createIcons();
+    }
+
+    function scrollCarousel(dir) {
+      const track = document.getElementById('player-carousel');
+      if (track) track.scrollBy({ left: dir * 300, behavior: 'smooth' });
+    }
+
+    // --- SITUATION EXPLORER LOGIC ---
+    function setSituationType(type) {
+      currentSituationType = type;
+      selectedSituationId = SITUATIONS[type][0].id;
+      document.getElementById('sit-tab-bowling').className = type === 'bowling' ? 'px-3 py-1.5 rounded-lg bg-cyan-500 text-black font-semibold transition' : 'px-3 py-1.5 rounded-lg text-slate-400 hover:text-white transition';
+      document.getElementById('sit-tab-batting').className = type === 'batting' ? 'px-3 py-1.5 rounded-lg bg-cyan-500 text-black font-semibold transition' : 'px-3 py-1.5 rounded-lg text-slate-400 hover:text-white transition';
+      renderSituationChips();
+      renderSituationTable();
+    }
+
+    function renderSituationChips() {
+      const chips = document.getElementById('situation-chips');
+      if (!chips) return;
+      chips.innerHTML = SITUATIONS[currentSituationType].map(s => `
+        <button onclick="selectSituation('${s.id}')" class="px-3.5 py-2 rounded-xl text-xs font-medium whitespace-nowrap transition border ${s.id === selectedSituationId ? 'bg-cyan-500 text-black font-semibold border-cyan-400' : 'bg-white/5 text-slate-300 border-white/5 hover:bg-white/10'}">
+          ${s.title}
+        </button>
+      `).join('');
+    }
+
+    function selectSituation(id) {
+      selectedSituationId = id;
+      renderSituationChips();
+      renderSituationTable();
+    }
+
+    function renderSituationTable() {
+      const current = [...SITUATIONS.bowling, ...SITUATIONS.batting].find(s => s.id === selectedSituationId);
+      const banner = document.getElementById('situation-benchmark-banner');
+      if (banner && current) {
+        banner.innerHTML = `
+          <div>
+            <span class="text-xs font-mono font-semibold text-cyan-400 uppercase tracking-wider">Benchmark Formulation:</span>
+            <h3 class="font-display font-bold text-white text-base mt-0.5">${current.title}</h3>
+          </div>
+          <div class="flex items-center space-x-6 text-xs font-mono">
+            <div><span class="text-slate-400">Global Baseline:</span> <span class="font-bold text-white">${current.baseline}%</span></div>
+            <div><span class="text-slate-400">Subcontinent:</span> <span class="font-bold text-cyan-300">${current.subBaseline}%</span></div>
+            <div><span class="text-slate-400">Outside Subcontinent:</span> <span class="font-bold text-orange-300">${current.outsideBaseline}%</span></div>
+          </div>
+        `;
+      }
+
+      const tbody = document.getElementById('situation-table-body');
+      if (!tbody) return;
+
+      tbody.innerHTML = PLAYERS.map((p, idx) => {
+        const isSmallSample = p.attempts < 10;
+        const ciString = isSmallSample 
+          ? `<span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-amber-500/20 text-amber-400 border border-amber-500/30">INSUFFICIENT DATA (N &lt; 10)</span>`
+          : `[${p.wilsonCI[0]}% — ${p.shrunkPct}% — ${p.wilsonCI[1]}%]`;
+
+        return `
+          <tr class="hover:bg-white/5 transition cursor-pointer" onclick="openPlayerModal('${p.id}')">
+            <td class="py-3 font-bold text-slate-400">#${idx + 1}</td>
+            <td class="py-3 font-sans font-medium text-white flex items-center space-x-2">
+              <span class="w-6 h-6 rounded-md bg-white/10 flex items-center justify-center text-[10px] font-bold text-cyan-400">${p.avatar}</span>
+              <span>${p.name}</span>
+            </td>
+            <td class="py-3 text-slate-300 font-sans">${p.team}</td>
+            <td class="py-3 text-slate-400 font-sans">${p.role}</td>
+            <td class="py-3 font-bold text-white">${p.attempts}</td>
+            <td class="py-3 text-slate-300">${p.rawPct}%</td>
+            <td class="py-3 font-bold text-cyan-400">${p.shrunkPct}%</td>
+            <td class="py-3 text-slate-400">${ciString}</td>
+            <td class="py-3 font-medium ${p.travelGap.startsWith('+') ? 'text-lime-400' : 'text-slate-400'}">${p.travelGap}</td>
+            <td class="py-3 text-right text-slate-400">${p.winPct}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    // --- AUCTION 2D SCATTER PLOT ---
+    let auctionChartInstance = null;
+    function renderAuctionChart() {
+      const ctx = document.getElementById('auction-scatter-chart');
+      if (!ctx) return;
+
+      if (auctionChartInstance) {
+        auctionChartInstance.destroy();
+      }
+
+      const scatterData = PLAYERS.map(p => ({
+        x: p.price,
+        y: p.varp,
+        player: p
+      }));
+
+      auctionChartInstance = new Chart(ctx, {
+        type: 'scatter',
+        data: {
+          datasets: [{
+            label: 'Player Arbitrage',
+            data: scatterData,
+            backgroundColor: scatterData.map(d => d.y > 25 && d.x < 6 ? '#84CC16' : d.x > 10 && d.y < 20 ? '#F43F5E' : '#06B6D4'),
+            borderColor: '#FFFFFF',
+            borderWidth: 1.5,
+            pointRadius: 8,
+            pointHoverRadius: 11
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          onClick: (e, elements) => {
+            if (elements.length > 0) {
+              const idx = elements[0].index;
+              openPlayerModal(PLAYERS[idx].id);
+            }
+          },
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              backgroundColor: '#0E1626',
+              titleColor: '#F8FAFC',
+              bodyColor: '#94A3B8',
+              borderColor: 'rgba(255,255,255,0.1)',
+              borderWidth: 1,
+              callbacks: {
+                label: (ctx) => {
+                  const p = ctx.raw.player;
+                  return `${p.name} | Price: ₹${p.price} Cr | VARP: +${p.varp} runs | Eff: ${p.efficiency}x`;
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              title: { display: true, text: 'Auction Price (₹ Crores, Inflation-Adjusted)', color: '#94A3B8' },
+              grid: { color: 'rgba(255,255,255,0.05)' },
+              ticks: { color: '#94A3B8' }
+            },
+            y: {
+              title: { display: true, text: 'Value Above Replacement Player (VARP Score)', color: '#94A3B8' },
+              grid: { color: 'rgba(255,255,255,0.05)' },
+              ticks: { color: '#94A3B8' }
+            }
+          }
+        }
+      });
+    }
+
+    function renderShortlists() {
+      const buyEl = document.getElementById('shortlist-buy');
+      const avoidEl = document.getElementById('shortlist-avoid');
+      if (buyEl) {
+        buyEl.innerHTML = `
+          <div class="p-2.5 rounded-xl bg-white/5 border border-white/5 flex items-center justify-between text-xs cursor-pointer hover:bg-white/10" onclick="openPlayerModal('mohsin-k')">
+            <div><strong class="text-white">Mohsin Khan</strong> <span class="text-slate-400">LSG</span></div>
+            <div class="font-mono text-lime-400 font-bold">92.0x Efficiency (₹0.20 Cr)</div>
+          </div>
+          <div class="p-2.5 rounded-xl bg-white/5 border border-white/5 flex items-center justify-between text-xs cursor-pointer hover:bg-white/10" onclick="openPlayerModal('sandeep-s')">
+            <div><strong class="text-white">Sandeep Sharma</strong> <span class="text-slate-400">RR</span></div>
+            <div class="font-mono text-lime-400 font-bold">28.4x Efficiency (₹0.50 Cr)</div>
+          </div>
+          <div class="p-2.5 rounded-xl bg-white/5 border border-white/5 flex items-center justify-between text-xs cursor-pointer hover:bg-white/10" onclick="openPlayerModal('klaasen-h')">
+            <div><strong class="text-white">Heinrich Klaasen</strong> <span class="text-slate-400">SRH</span></div>
+            <div class="font-mono text-lime-400 font-bold">9.18x Efficiency (₹5.25 Cr)</div>
+          </div>
+        `;
+      }
+      if (avoidEl) {
+        avoidEl.innerHTML = `
+          <div class="p-2.5 rounded-xl bg-white/5 border border-white/5 flex items-center justify-between text-xs">
+            <div><strong class="text-white">Alzarri Joseph</strong> <span class="text-slate-400">RCB</span></div>
+            <div class="font-mono text-rose-400 font-bold">Overpriced (-0.21x Eff, ₹11.5 Cr)</div>
+          </div>
+          <div class="p-2.5 rounded-xl bg-white/5 border border-white/5 flex items-center justify-between text-xs">
+            <div><strong class="text-white">Mitchell Starc</strong> <span class="text-slate-400">KKR</span></div>
+            <div class="font-mono text-rose-400 font-bold">0.60x Efficiency (₹24.75 Cr)</div>
+          </div>
+        `;
+      }
+    }
+
+    // --- SQUAD BUILDER VIEW ---
+    function renderSquadView() {
+      const xi = [
+        { slot: 1, name: "Phil Salt", role: "WK-Opener [OS]", price: 1.50, id: "salt-p" },
+        { slot: 2, name: "Abhishek Sharma", role: "Powerplay Bat", price: 6.50 },
+        { slot: 3, name: "Tilak Varma", role: "Middle-Order LH", price: 8.00 },
+        { slot: 4, name: "Suryakumar Yadav", role: "360 Anchor", price: 8.00 },
+        { slot: 5, name: "Heinrich Klaasen", role: "Finisher [OS]", price: 5.25, id: "klaasen-h" },
+        { slot: 6, name: "Rinku Singh", role: "Clutch Finisher", price: 0.55 },
+        { slot: 7, name: "Andre Russell", role: "Finisher/Pace [OS]", price: 12.00 },
+        { slot: 8, name: "Axar Patel", role: "Spin All-Rounder", price: 9.00 },
+        { slot: 9, name: "Mohsin Khan", role: "Death Specialist", price: 0.20, id: "mohsin-k" },
+        { slot: 10, name: "Jasprit Bumrah", role: "Elite Pace", price: 12.00, id: "bumrah-j" },
+        { slot: 11, name: "Sandeep Sharma", role: "Swing/Death", price: 0.50, id: "sandeep-s" }
+      ];
+
+      const xiList = document.getElementById('squad-xi-list');
+      if (xiList) {
+        xiList.innerHTML = xi.map(p => `
+          <div class="p-3 rounded-xl bg-white/5 border border-white/5 flex items-center justify-between text-xs hover:border-cyan-500/30 transition cursor-pointer" onclick="${p.id ? `openPlayerModal('${p.id}')` : ''}">
+            <div class="flex items-center space-x-2.5">
+              <span class="w-6 h-6 rounded bg-cyan-500/10 text-cyan-400 font-mono font-bold flex items-center justify-center">${p.slot}</span>
+              <div>
+                <strong class="text-white block font-medium">${p.name}</strong>
+                <span class="text-slate-400 text-[11px]">${p.role}</span>
+              </div>
+            </div>
+            <span class="font-mono font-semibold text-slate-300">₹ ${p.price.toFixed(2)} Cr</span>
+          </div>
+        `).join('');
+      }
+
+      const gapAlerts = document.getElementById('squad-gap-alerts');
+      if (gapAlerts) {
+        gapAlerts.innerHTML = `
+          <div class="p-3 rounded-xl bg-lime-500/10 border border-lime-500/20 flex items-start space-x-2 text-xs text-lime-300">
+            <i data-lucide="check" class="w-4 h-4 mt-0.5 text-lime-400 flex-shrink-0"></i>
+            <div><strong>Death Overs Defense:</strong> Bumrah + Mohsin + Sandeep concede &le; 9.2 RPO in overs 18-20 (Top 5% in IPL).</div>
+          </div>
+          <div class="p-3 rounded-xl bg-rose-500/10 border border-rose-500/20 flex items-start space-x-2 text-xs text-rose-300">
+            <i data-lucide="alert-triangle" class="w-4 h-4 mt-0.5 text-rose-400 flex-shrink-0"></i>
+            <div><strong>Overseas Pace Backup:</strong> 0 overseas express pacers on the bench if Russell or Bumrah is rested.</div>
+          </div>
+          <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-start space-x-2 text-xs text-amber-300">
+            <i data-lucide="info" class="w-4 h-4 mt-0.5 text-amber-400 flex-shrink-0"></i>
+            <div><strong>Middle-Overs Spin Defense:</strong> RH anchor vs slow left-arm orthodox needed between overs 7-11.</div>
+          </div>
+        `;
+      }
+      lucide.createIcons();
+    }
+
+    // --- D3 8-ZONE WAGON WHEEL ---
+    function renderD3WagonWheel() {
+      const container = document.getElementById('d3-wagon-wheel');
+      if (!container) return;
+      container.innerHTML = "";
+
+      const width = 250;
+      const height = 250;
+      const radius = Math.min(width, height) / 2;
+
+      const zones = [
+        { name: "Third Man", angleStart: 0, angleEnd: 45, runs: 18, sr: 128, boundary: 22, color: "#06B6D4" },
+        { name: "Point & Cover", angleStart: 45, angleEnd: 90, runs: 42, sr: 152, boundary: 38, color: "#0891B2" },
+        { name: "Extra Cover / Off", angleStart: 90, angleEnd: 135, runs: 54, sr: 186, boundary: 46, color: "#84CC16" },
+        { name: "Long-Off / Straight", angleStart: 135, angleEnd: 180, runs: 62, sr: 198, boundary: 52, color: "#A3E635" },
+        { name: "Long-On / Mid-On", angleStart: 180, angleEnd: 225, runs: 88, sr: 214, boundary: 60, color: "#F97316" },
+        { name: "Mid-Wicket / Cow", angleStart: 225, angleEnd: 270, runs: 142, sr: 248, boundary: 68, color: "#EA580C" },
+        { name: "Square Leg", angleStart: 270, angleEnd: 315, runs: 64, sr: 192, boundary: 48, color: "#F59E0B" },
+        { name: "Fine Leg", angleStart: 315, angleEnd: 360, runs: 36, sr: 175, boundary: 40, color: "#06B6D4" }
+      ];
+
+      const svg = d3.select("#d3-wagon-wheel")
+        .append("svg")
+        .attr("width", width)
+        .attr("height", height)
+        .append("g")
+        .attr("transform", `translate(${width/2}, ${height/2})`);
+
+      // Outer Boundary Ring
+      svg.append("circle")
+        .attr("r", radius - 10)
+        .attr("fill", "none")
+        .attr("stroke", "rgba(255,255,255,0.15)")
+        .attr("stroke-dasharray", "4 4");
+
+      // Inner 30-yard circle
+      svg.append("circle")
+        .attr("r", (radius - 10) * 0.45)
+        .attr("fill", "none")
+        .attr("stroke", "rgba(255,255,255,0.2)");
+
+      // Center Pitch
+      svg.append("rect")
+        .attr("x", -6)
+        .attr("y", -14)
+        .attr("width", 12)
+        .attr("height", 28)
+        .attr("fill", "#F59E0B")
+        .attr("rx", 2);
+
+      const arc = d3.arc()
+        .innerRadius((radius - 10) * 0.45)
+        .outerRadius(d => (radius - 10) * (0.6 + (d.runs / 142) * 0.4))
+        .startAngle(d => (d.angleStart * Math.PI) / 180)
+        .endAngle(d => (d.angleEnd * Math.PI) / 180)
+        .padAngle(0.04)
+        .padRadius(radius / 2);
+
+      svg.selectAll("path")
+        .data(zones)
+        .enter()
+        .append("path")
+        .attr("d", arc)
+        .attr("fill", d => d.color)
+        .attr("opacity", 0.75)
+        .attr("stroke", "#FFFFFF")
+        .attr("stroke-width", 1)
+        .attr("class", "wagon-sector")
+        .on("mouseover", (event, d) => {
+          document.getElementById('wagon-zone-title').innerText = d.name;
+          document.getElementById('wagon-zone-runs').innerText = `${d.runs} runs`;
+          document.getElementById('wagon-zone-sr').innerText = `${d.sr} SR`;
+          document.getElementById('wagon-zone-boundary').innerText = `${d.boundary}%`;
+        });
+    }
+
+    // --- PLAYER PROFILE MODAL ---
+    function openPlayerModal(playerId) {
+      const p = PLAYERS.find(x => x.id === playerId) || PLAYERS[1];
+      document.getElementById('modal-player-avatar').innerText = p.avatar;
+      document.getElementById('modal-player-name').innerText = p.name;
+      document.getElementById('modal-player-role').innerText = p.role;
+      document.getElementById('modal-player-sub').innerText = `${p.team} | Price: ₹ ${p.price.toFixed(2)} Cr`;
+      document.getElementById('modal-stat-varp').innerText = `+${p.varp} Runs`;
+      document.getElementById('modal-stat-efficiency').innerText = `${p.efficiency}x`;
+      document.getElementById('modal-stat-travel').innerText = p.travelGap;
+      document.getElementById('modal-stat-rank').innerText = `${p.shrunkPct}% Shrunk`;
+
+      document.getElementById('player-modal').classList.remove('hidden');
+      renderD3WagonWheel();
+      lucide.createIcons();
+    }
+
+    function closePlayerModal() {
+      document.getElementById('player-modal').classList.add('hidden');
+    }
+
+    // --- SCOUT ASSISTANT CHAT DRAWER ---
+    function toggleScoutDrawer() {
+      const drawer = document.getElementById('scout-drawer');
+      drawer.classList.toggle('translate-x-full');
+    }
+
+    function setScoutMode(mode) {
+      scoutMode = mode;
+      document.getElementById('scout-mode-data').className = mode === 'data' ? 'py-1 rounded-lg bg-cyan-500 text-black font-semibold transition' : 'py-1 rounded-lg text-slate-400 hover:text-white transition';
+      document.getElementById('scout-mode-coach').className = mode === 'coach' ? 'py-1 rounded-lg bg-cyan-500 text-black font-semibold transition' : 'py-1 rounded-lg text-slate-400 hover:text-white transition';
+    }
+
+    function sendQuickPrompt(text) {
+      document.getElementById('chat-input').value = text;
+      handleChatSubmit(new Event('submit'));
+    }
+
+    function handleChatSubmit(e) {
+      if (e) e.preventDefault();
+      const input = document.getElementById('chat-input');
+      const query = input.value.trim();
+      if (!query) return;
+
+      const container = document.getElementById('chat-messages');
+      container.innerHTML += `
+        <div class="p-3 rounded-xl bg-cyan-500/10 border border-cyan-500/20 text-right space-y-1">
+          <span class="text-[10px] font-mono text-cyan-400">YOU</span>
+          <p class="text-white">${query}</p>
+        </div>
+      `;
+      input.value = "";
+      container.scrollTop = container.scrollHeight;
+
+      // Simulated Intelligent Response based on DuckDB processed tables
+      setTimeout(() => {
+        let answer = "";
+        if (query.toLowerCase().includes("death") || query.toLowerCase().includes("11")) {
+          answer = `
+            <strong>DuckDB Query (Situation #1: Defend 11 in Over 20):</strong><br>
+            • <strong>1. Jasprit Bumrah (MI)</strong>: 18/22 (Raw: 81.8%, Shrunk: <strong>66.9%</strong>, 95% CI: [59.4%, 90.2%], Travel Gap: +4.2%)<br>
+            • <strong>2. Mohsin Khan (LSG)</strong>: 11/16 (Raw: 68.8%, Shrunk: <strong>55.5%</strong>, 95% CI: [44.4%, 85.8%])<br>
+            <span class="text-amber-400">⚠️ Matheesha Pathirana has 5/8 (62.5%), flagged as INSUFFICIENT DATA (N &lt; 10).</span>
+          `;
+        } else if (query.toLowerCase().includes("klaasen") || query.toLowerCase().includes("pooran")) {
+          answer = `
+            <strong>Head-to-Head Comparison (Death vs Spin):</strong><br>
+            • <strong>Heinrich Klaasen</strong>: Strike Rate <strong>214.2</strong> (Balls: 148, Boundary: 38.2%, Shrunk Clutch: 58.4%). Travel gap in India is +12.4%.<br>
+            • <strong>Nicholas Pooran</strong>: Strike Rate <strong>196.5</strong> (Balls: 182, Boundary: 34.0%, Shrunk Clutch: 62.8%).<br>
+            <em>Recommendation: Klaasen offers superior upside against leg-spin, Pooran against express pace.</em>
+          `;
+        } else {
+          answer = `
+            <strong>Top 3 Undervalued Targets (VARP / Price Arbitrage):</strong><br>
+            1. <strong>Mohsin Khan (LSG)</strong>: ₹0.20 Cr | VARP +18.4 | Efficiency 92.0x<br>
+            2. <strong>Sandeep Sharma (RR)</strong>: ₹0.50 Cr | VARP +14.2 | Efficiency 28.4x<br>
+            3. <strong>Heinrich Klaasen (SRH)</strong>: ₹5.25 Cr | VARP +48.2 | Efficiency 9.18x
+          `;
+        }
+
+        container.innerHTML += `
+          <div class="p-3 rounded-xl bg-white/5 border border-white/5 space-y-1">
+            <div class="font-semibold text-cyan-400 flex items-center space-x-1">
+              <i data-lucide="bot" class="w-3.5 h-3.5"></i>
+              <span>${scoutMode === 'data' ? 'Scout Data Engine' : 'Scout Tactical Coach'}</span>
+            </div>
+            <div class="text-slate-200 leading-relaxed">${answer}</div>
+          </div>
+        `;
+        lucide.createIcons();
+        container.scrollTop = container.scrollHeight;
+      }, 500);
+    }
+  </script>
+</body>
+</html>
